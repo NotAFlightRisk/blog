@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/opening-the-repo-runs-it/"><img src="https://blog.peng.ly/_astro/og.CbZf5aty.png" alt="Opening a repo in Neovim or Helix runs its code" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/opening-the-repo-runs-it/">Opening a repo in Neovim or Helix runs its code</a></b><br />
+      Fake job interviews hide malware in take-home repos. Open one Rust, Ruby or TypeScript file in Neovim or Helix, and its language server runs the repo's code without asking.<br />
+      <sub>30 November 2026 · 5 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/neovim/">#neovim</a> <a href="https://blog.peng.ly/tags/rust/">#rust</a> <a href="https://blog.peng.ly/tags/typescript/">#typescript</a> <a href="https://blog.peng.ly/tags/ruby/">#ruby</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/debian-autoremove-took-auto-updates/"><img src="https://blog.peng.ly/_astro/og.BbQ7GWdl.png" alt="The Debian cleanup that deletes your auto-updates" width="240" /></a>
     </td>
     <td valign="top">

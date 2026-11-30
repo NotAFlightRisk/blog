@@ -1,0 +1,6 @@
+[
+  { "Editor": "Neovim 0.12.6", "Rust": true, "Ruby": true, "TypeScript": true, "Go": false },
+  { "Editor": "Helix 25.07.1", "Rust": true, "Ruby": true, "TypeScript": true, "Go": false },
+  { "Editor": "Helix master", "Rust": true, "Ruby": true, "TypeScript": true, "Go": false },
+  { "Editor": "Helix, none", "Rust": false, "Ruby": false, "TypeScript": false, "Go": false }
+]

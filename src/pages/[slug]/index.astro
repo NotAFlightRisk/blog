@@ -24,7 +24,7 @@ import {
   type Post,
 } from '../../lib/posts';
 import { neighbours, related } from '../../lib/rank';
-import { site } from '../../site';
+import { person, site } from '../../site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -61,7 +61,7 @@ const schema = [
     keywords: tags,
     wordCount: (post.body ?? '').split(/\s+/).filter(Boolean).length,
     inLanguage: site.lang,
-    author: { '@type': 'Person', name: site.author.name, url: site.author.url },
+    author: person,
     publisher: { '@type': 'Person', name: site.author.name, url: site.home.url },
     isPartOf: { '@type': 'Blog', name: site.name, url: absolute('/') },
   },

@@ -9,6 +9,7 @@ export const site = {
     github: 'https://github.com/NotAFlightRisk',
     dev: 'https://dev.to/notaflightrisk',
     mastodon: 'https://mastodon.social/@NotAFlightRisk',
+    bluesky: 'https://bsky.app/profile/peng.ly',
     fediverse: '@NotAFlightRisk@mastodon.social',
   },
   repo: 'https://github.com/NotAFlightRisk/blog',
@@ -23,12 +24,20 @@ export const site = {
   color: '#febc20',
 };
 
+// me, as search engines see me
+export const person = {
+  '@type': 'Person',
+  name: site.author.name,
+  url: site.author.url,
+  sameAs: [site.author.github, site.author.mastodon, site.author.bluesky, site.author.dev],
+};
+
 // how many of the newest posts go on the front page
 export const latest = 50;
 
 export const nav = [
   { label: 'Archive', href: '/archive/' },
   { label: 'Tags', href: '/tags/' },
-  { label: 'Projects', href: 'https://peng.ly/projects' },
+  { label: 'Projects', href: 'https://portfolio.peng.ly' },
   { label: 'Contact', href: 'https://peng.ly/contact' },
 ];

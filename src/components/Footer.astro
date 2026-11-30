@@ -6,6 +6,7 @@ const year = new Date().getFullYear();
 const sections = [...nav, { label: 'RSS', href: '/subscribe/' }];
 const elsewhere = [
   { label: site.home.name, href: site.home.url },
+  { label: 'Security Research', href: 'https://security.peng.ly' },
   { label: 'Source', href: site.repo },
 ];
 ---
@@ -81,7 +82,7 @@ const elsewhere = [
     font-size: inherit;
   }
 
-  @media (width >= 48rem) {
+  @media (width >= 64rem) {
     footer {
       justify-content: space-between;
     }

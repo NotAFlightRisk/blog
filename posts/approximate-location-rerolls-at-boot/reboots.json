@@ -1,0 +1,10 @@
+[
+  { "reboots": "1", "error": 944 },
+  { "reboots": "5", "error": 412 },
+  { "reboots": "10", "error": 288 },
+  { "reboots": "12", "error": 263 },
+  { "reboots": "20", "error": 203 },
+  { "reboots": "24", "error": 185 },
+  { "reboots": "50", "error": 128 },
+  { "reboots": "100", "error": 90 }
+]

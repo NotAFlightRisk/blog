@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/approximate-location-rerolls-at-boot/"><img src="https://blog.peng.ly/_astro/og.DjjXeq41.png" alt="Android's approximate location sharpens every reboot" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/approximate-location-rerolls-at-boot/">Android's approximate location sharpens every reboot</a></b><br />
+      Pick &#34;approximate&#34; for a weather app and Android blurs you to a 2 km square. The blur is redrawn from scratch at every reboot, and a year of updates averages it down to a few hundred metres.<br />
+      <sub>2 December 2026 · 7 min read · <a href="https://blog.peng.ly/tags/android/">#android</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/security/">#security</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/opening-the-repo-runs-it/"><img src="https://blog.peng.ly/_astro/og.CbZf5aty.png" alt="Opening a repo in Neovim or Helix runs its code" width="240" /></a>
     </td>
     <td valign="top">

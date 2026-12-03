@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/old-tag-new-database/"><img src="https://blog.peng.ly/_astro/og.FXKP2-Rb.png" alt="Rolling back a Docker tag won't roll back the database" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/old-tag-new-database/">Rolling back a Docker tag won't roll back the database</a></b><br />
+      I rolled 15 self-hosted apps back after database migrations. Ten started on the newer schema, but Linkding looked healthy and couldn't save a new bundle.<br />
+      <sub>3 December 2026 · 7 min read · <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a> <a href="https://blog.peng.ly/tags/docker/">#docker</a> <a href="https://blog.peng.ly/tags/database/">#database</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/approximate-location-rerolls-at-boot/"><img src="https://blog.peng.ly/_astro/og.DjjXeq41.png" alt="Android's approximate location sharpens every reboot" width="240" /></a>
     </td>
     <td valign="top">

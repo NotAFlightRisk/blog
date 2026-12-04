@@ -1,0 +1,6 @@
+[
+  { "Alice has turned on": "Nothing", "Shared notes": "None yet", "Her own notes": "Safe" },
+  { "Alice has turned on": "An org", "Shared notes": "Alice's", "Her own notes": "Safe" },
+  { "Alice has turned on": "Emergency access", "Shared notes": "Alice's or Bob's", "Her own notes": "Bob's" },
+  { "Alice has turned on": "Account recovery", "Shared notes": "Alice's, Bob's or the org's", "Her own notes": "Bob's or the org's" }
+]

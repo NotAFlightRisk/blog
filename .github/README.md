@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/quantum-skips-the-master-password/"><img src="https://blog.peng.ly/_astro/og.GPa2UXeD.png" alt="A quantum computer won't need your master password" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/quantum-skips-the-master-password/">A quantum computer won't need your master password</a></b><br />
+      AES-256 vaults are quantum-safe, but 1Password and Apple also lock every vault key to an RSA or elliptic-curve key, which a quantum computer can break.<br />
+      <sub>4 December 2026 · 6 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/cryptography/">#cryptography</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/old-tag-new-database/"><img src="https://blog.peng.ly/_astro/og.FXKP2-Rb.png" alt="Rolling back a Docker tag won't roll back the database" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,17 +510,9 @@
       <sub>16 October 2026 · 4 min read · <a href="https://blog.peng.ly/tags/python/">#python</a> <a href="https://blog.peng.ly/tags/pypi/">#pypi</a> <a href="https://blog.peng.ly/tags/uv/">#uv</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/github-cron-two-lanes/"><img src="https://blog.peng.ly/_astro/og.vA0CoTGX.png" alt="Your GitHub cron is 20 minutes late, or six hours" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/github-cron-two-lanes/">Your GitHub cron is 20 minutes late, or six hours</a></b><br />
-      Since a GitHub incident in late August, scheduled Actions runs have split into two lanes, and small repos mostly get the slow one. Here's how to dodge it.<br />
-      <sub>15 October 2026 · 4 min read · <a href="https://blog.peng.ly/tags/github-actions/">#github-actions</a> <a href="https://blog.peng.ly/tags/cron/">#cron</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
-    </td>
-  </tr>
 </table>
+
+[All 51 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

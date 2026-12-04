@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@sparticuz/chromium": "^153.0.0",
+    "@sparticuz/chromium": "^158.0.0",
     "pagefind": "^1.6.0",
     "playwright-core": "^1.65.1",
     "prettier": "^3.10.1",

@@ -22,6 +22,16 @@
   </tr>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/ai-stopped-the-clock/"><img src="https://blog.peng.ly/_astro/og.-_vklMgv.png" alt="Why is 2024-01-15T10:30:00Z in 138,000 GitHub files?" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/ai-stopped-the-clock/">Why is 2024-01-15T10:30:00Z in 138,000 GitHub files?</a></b><br />
+      Nobody had a reason to pick 10:30 on 15 January 2024, yet it's all over GitHub and none of it was typed before 2025. Claude 4 writes it when it doesn't know the date.<br />
+      <sub>5 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/testing/">#testing</a> <a href="https://blog.peng.ly/tags/github/">#github</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/quantum-skips-the-master-password/"><img src="https://blog.peng.ly/_astro/og.GPa2UXeD.png" alt="A quantum computer won't need your master password" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>17 October 2026 · 4 min read · <a href="https://blog.peng.ly/tags/javascript/">#javascript</a> <a href="https://blog.peng.ly/tags/i18n/">#i18n</a> <a href="https://blog.peng.ly/tags/forms/">#forms</a> <a href="https://blog.peng.ly/tags/chrome/">#chrome</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/nvd-cves-reach-dependabot-late/"><img src="https://blog.peng.ly/_astro/og.DBOD6MNp.png" alt="Dependabot's now a month late on Python and Go CVEs" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/nvd-cves-reach-dependabot-late/">Dependabot's now a month late on Python and Go CVEs</a></b><br />
-      Since May, Dependabot's taken a median of 36 days to pick up new Python and Go CVEs from NVD, and criticals are no quicker.<br />
-      <sub>17 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/dependabot/">#dependabot</a> <a href="https://blog.peng.ly/tags/github/">#github</a> <a href="https://blog.peng.ly/tags/python/">#python</a> <a href="https://blog.peng.ly/tags/go/">#go</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 52 posts are in the archive](https://blog.peng.ly/archive/)
+[All 53 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

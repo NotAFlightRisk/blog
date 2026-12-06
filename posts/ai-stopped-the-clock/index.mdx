@@ -1,0 +1,69 @@
+---
+title: Why is 2024-01-15T10:30:00Z in 138,000 GitHub files?
+description: Nobody had a reason to pick 10:30 on 15 January 2024, yet it's all over GitHub and none of it was typed before 2025. Claude 4 writes it when it doesn't know the date.
+date: 2026-12-05
+tags: [ai, opensource, testing, github]
+---
+
+import Chart from '../../src/components/mdx/Chart.astro';
+import january from './january.json';
+
+At 03:31 this morning, a GitHub repo opened an issue called "Hello from Copilot". This is the body, minus a footer:
+
+> The current time is 2024-01-15T10:30:00Z (successfully retrieved using MCP tool)
+
+Nothing was retrieved, and it isn't the current time. The repo is [githubnext/gh-aw-test](https://github.com/githubnext/gh-aw-test), where GitHub Next tests its agent workflows, and that line is a canned sample answer in one of the test files. The first link in its footer goes to run 123456789, which doesn't exist. The test posts it a few times a day, and there are 849 issues in that repo with the timestamp in.
+
+That's one repo though. GitHub's code search reckons `2024-01-15T10:30:00Z` is in about 138,000 files.
+
+## One minute in January
+
+<Chart title="GitHub files with 10:30 UTC on each day, 8 to 22 January 2024" data={january}>
+  GitHub code search counts for each full timestamp on 5 December 2026. They're estimates.
+</Chart>
+
+The next biggest day is the 20th, with 4,688. The same minute in June has 3,800. The rest of 15 January is lifted a bit too (10:00 that morning is in 62,000 files), but nothing else gets near it.
+
+There are bigger timestamps. Midnight on 1 January 2024 is in 305,000 files, but that's a value you'd pick on purpose, to mean "the start of the year". Nobody needs 10:30 on a Monday in January for anything.
+
+## Nobody typed it before 2025
+
+I went back through the history of 180 files that have it, to the commit that added the line. The earliest I found was 20 January 2025, and not one was from 2024, back when it'd have been a sensible "recent" date to type.
+
+That rules out an old spec or library doc that everyone copied, which is how [Wikipedia's old example UUID](/wikipedias-old-uuid/) got everywhere. The dating doesn't single the 15th out on its own, mind, since most 2024 dates on GitHub were typed after 2024 ended. The count does that.
+
+## So who writes it?
+
+Not Claude Code or Codex, at least not today, because they're told the date. I asked both for a JSON example with timestamps this morning, and every one I got back was dated 5 December 2026.
+
+So I needed answers where the model didn't know the date. [LMArena](https://lmarena.ai), where people put two anonymous models up against each other, [publishes its chats](https://huggingface.co/lmarena-ai). I went through about half a million answers from four of its dumps, and only counted timestamps that weren't anywhere in what the user had typed.
+
+In the mid-2024 dump (GPT-4o, Claude 3, Gemini 1.5 and the rest), nobody wrote 15 January at 10:30. In the 2025 one, four answers did, and all four were Claude 4: three from Opus 4 and one from Sonnet 4. Claude 3.5 and 3.7 Sonnet are in that dump too, and never wrote it. Here's one of the Opus 4 answers, to someone asking how to check a Postgres timestamp with zod:
+
+```ts
+// Example usage
+const validData = userInsertSchema.parse({
+  createdAt: '2024-01-15T10:30:00Z',
+  updatedAt: new Date().toISOString(),
+});
+```
+
+Opus 4.1 wrote it too, in a later 2025 dump. And in the newest dump, web apps built in July 2026, Claude Haiku 4.5 wrote it twice, and so did two non-Claude models, Qwen 3.5 and Laguna. I can't tell whether those picked it up from Claude or from GitHub's 138,000 copies.
+
+That's not many answers, and the earliest GitHub copy I found (January 2025) is older than Claude 4 (May 2025), so something else was writing it first. Claude 4 is just where I caught it.
+
+## Gemini has its own minute
+
+The models that made up timestamps mostly had a favourite. Gemini 2.5's is 27 October 2023 at 10:30, in 21 of the 75 answers where it made one up. Gemini 1.5 Pro went for 26 October 2023 at 10:00, and Grok 3 kept going back to the start of October 2023.
+
+Notice it's 10:30 again. Codex this morning, asked for an order, put it at 10:30 on the dot too, just on today's date. If a model needs a time of day, 10:30 seems to be the one a lot of them grab.
+
+Gemini's minute has made it onto GitHub as well: `2023-10-27T10:30:00Z` is in 1,040 files, and the day after is in 38. That's tiny next to the 15 January one, and I'd guess it's because far more code gets written with Claude, but I haven't got a way to check that.
+
+## If it's in your repo
+
+```sh
+git grep -n '2024-01-15T10:30'
+```
+
+About half the copies are in docs, where it's just an example that's nearly three years old. If yours is in a test standing in for "now", freeze the clock or work the date out from today instead. Otherwise the test will go on saying it's 10:30 on 15 January 2024, like the gh-aw-test issue that'll be back tomorrow morning.

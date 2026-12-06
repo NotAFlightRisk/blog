@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/joes-software-emporium/"><img src="https://blog.peng.ly/_astro/og.BKfDEJee.png" alt="Joe's Software Emporium came with your Lenovo" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/joes-software-emporium/">Joe's Software Emporium came with your Lenovo</a></b><br />
+      If your 2016-19 IdeaPad, Legion or Yoga trusts a certificate called Joe's Software Emporium, you didn't put it there. Lenovo did, and a key reset brings it back.<br />
+      <sub>6 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/linux/">#linux</a> <a href="https://blog.peng.ly/tags/firmware/">#firmware</a> <a href="https://blog.peng.ly/tags/lenovo/">#lenovo</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/quantum-skips-the-master-password/"><img src="https://blog.peng.ly/_astro/og.GPa2UXeD.png" alt="A quantum computer won't need your master password" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>17 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/dependabot/">#dependabot</a> <a href="https://blog.peng.ly/tags/github/">#github</a> <a href="https://blog.peng.ly/tags/python/">#python</a> <a href="https://blog.peng.ly/tags/go/">#go</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/new-pypi-picked-hatchling/"><img src="https://blog.peng.ly/_astro/og.xru1ApNr.png" alt="New Python packages picked hatchling, not uv_build" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/new-pypi-picked-hatchling/">New Python packages picked hatchling, not uv_build</a></b><br />
-      Gentoo asked people to stop using uv_build. Hardly anyone does. New PyPI projects doubled, the extra mostly picked hatchling, and so did every model I asked.<br />
-      <sub>16 October 2026 · 4 min read · <a href="https://blog.peng.ly/tags/python/">#python</a> <a href="https://blog.peng.ly/tags/pypi/">#pypi</a> <a href="https://blog.peng.ly/tags/uv/">#uv</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 51 posts are in the archive](https://blog.peng.ly/archive/)
+[All 52 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

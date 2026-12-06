@@ -19,7 +19,7 @@ They were right, and nobody took them at their word. Joe's came from Lenovo. It'
 
 ## Who's Joe?
 
-Nobody. "Joe's Software Emporium" is the name Microsoft's old [`makecert`](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/makecert) tool gives a certificate when you don't give it one, and "Root Agency" is the pretend authority it signs with when you don't name one of those either. This one was made on 21 July 2016, and it's valid until the end of 2039.
+Nobody. "Joe's Software Emporium" is the name Microsoft's old [`makecert`](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/makecert) tool gives a certificate when you don't give it one, and "Root Agency" is the pretend authority it signs with when you don't name one of those either. It's been doing that for a long time: Garfinkel and Spafford's _Web Security, Privacy & Commerce_ was already explaining Joe's in 2001. This one was made on 21 July 2016, and it's valid until the end of 2039.
 
 Secure Boot keeps a list called `db` of certificates the firmware trusts, and anything signed by one of them gets to run before your OS does. On a normal PC that's Microsoft's (one for Windows, one for everything else, like the shim most Linux distros boot through) and maybe one of the laptop maker's own. On these Lenovos, Joe's is in there too, so the laptop will boot whatever is signed with Joe's key.
 
@@ -75,6 +75,8 @@ integrity: Problem loading X.509 certificate -65
 ```
 
 `makecert` signed Joe's using an old identifier for SHA-1 with RSA (`1.3.14.3.2.29`), which the kernel's certificate parser doesn't know, so it gives up with error 65, "package not installed". I fed Joe's to the kernel on my own machine and got the same -65. An IdeaPad Gaming 3 owner asked on the [CachyOS forum](https://discuss.cachyos.org/t/persistent-x-509-65-and-acpi-errors-on-lenovo-ideapad-gaming-3-15imh05/34624) in August whether that error and Joe's were a known Lenovo thing. Nobody's answered.
+
+Linux has been asked about this before. Acer laptops hit the same -65 with two self-signed certificates of their own that use the same old identifier, and in 2019 a SUSE developer [posted a kernel patch](https://lkml.iu.edu/hypermail/linux/kernel/1905.0/00754.html) to print something more helpful. It was reviewed, and never merged, so seven years on, -65 is still all you get.
 
 ## Who's got Joe's key?
 

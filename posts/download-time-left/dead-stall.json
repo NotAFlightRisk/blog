@@ -1,0 +1,104 @@
+[
+  {
+    "Time": "4s",
+    "curl": 27,
+    "wget": 27,
+    "rsync": 26
+  },
+  {
+    "Time": "8s",
+    "curl": 23,
+    "wget": 23,
+    "rsync": 22
+  },
+  {
+    "Time": "12s",
+    "curl": 22,
+    "wget": 22,
+    "rsync": 20
+  },
+  {
+    "Time": "16s",
+    "curl": 30,
+    "wget": 30,
+    "rsync": 20
+  },
+  {
+    "Time": "20s",
+    "curl": 38,
+    "wget": 37,
+    "rsync": 20
+  },
+  {
+    "Time": "24s",
+    "curl": 46,
+    "wget": 45,
+    "rsync": 20
+  },
+  {
+    "Time": "28s",
+    "curl": 54,
+    "wget": 52,
+    "rsync": 20
+  },
+  {
+    "Time": "32s",
+    "curl": 61,
+    "wget": 62,
+    "rsync": 156
+  },
+  {
+    "Time": "36s",
+    "curl": 65,
+    "wget": 66,
+    "rsync": 194
+  },
+  {
+    "Time": "40s",
+    "curl": 68,
+    "wget": 69,
+    "rsync": 190
+  },
+  {
+    "Time": "44s",
+    "curl": 71,
+    "wget": 72,
+    "rsync": 186
+  },
+  {
+    "Time": "48s",
+    "curl": 73,
+    "wget": 74,
+    "rsync": 182
+  },
+  {
+    "Time": "52s",
+    "curl": 75,
+    "wget": 76,
+    "rsync": 178
+  },
+  {
+    "Time": "56s",
+    "curl": 78,
+    "wget": 77,
+    "rsync": 174
+  },
+  {
+    "Time": "60s",
+    "curl": 79,
+    "wget": 78,
+    "rsync": 170
+  },
+  {
+    "Time": "64s",
+    "curl": 28,
+    "wget": 28,
+    "rsync": 5
+  },
+  {
+    "Time": "68s",
+    "curl": 3,
+    "wget": 2,
+    "rsync": 1
+  }
+]

@@ -1,0 +1,99 @@
+---
+title: Ubuntu 26.04's mkdir lock can let two processes in
+description: Ubuntu 26.04, and so GitHub's ubuntu-latest, runs Rust coreutils. A mkdir lock can tell two racing processes they both won, and timeout -k skips its grace period.
+date: 2026-12-08
+tags: [linux, github, opensource, rust]
+---
+
+import Chart from '../../src/components/mdx/Chart.astro';
+import weekly from './weekly.json';
+
+This counter should end on 1,000. Two workers take turns adding one to it, 500 times each, and one of the oldest locks in shell scripting keeps the turns apart: `mkdir` only works for whoever gets there first.
+
+```sh title="counter.sh"
+echo 0 > n
+work() {
+  for i in $(seq 500); do
+    until mkdir lock 2>/dev/null; do
+      :
+    done
+    echo $(( $(cat n) + 1 )) > n
+    rmdir lock
+  done
+}
+work & work & wait
+cat n
+```
+
+I ran it 13 times on GitHub's `ubuntu-latest` this morning, and it never got to 1,000. Most runs finished somewhere between 918 and 999, and two finished on 281 and 33. With `gnumkdir` in place of `mkdir`, on the same runner, it hit 1,000 every time.
+
+## Why mkdir says yes twice
+
+Ubuntu 26.04 swaps most of GNU coreutils for [uutils](https://github.com/uutils/coreutils), a rewrite in Rust, so its `ls`, `sort`, `date`, `timeout` and `mkdir` are the Rust ones. GitHub started moving `ubuntu-latest` to 26.04 on 19 October, aiming to finish by 19 November, and [its notice](https://github.com/actions/runner-images/issues/14748) lists the new kernel, systemd and Java versions without mentioning coreutils at all. `mkdir --version` does, on the runner and on any 26.04 box:
+
+```
+mkdir (uutils coreutils) 0.10.0
+```
+
+A `mkdir` lock works because the kernel's own `mkdir` call is atomic. If two processes ask for the same directory at once, exactly one gets it and the other gets an "already exists" error. uutils 0.10 checks whether the path exists before it asks the kernel, which catches a lock that's already held, so on its own that's fine. The trouble is what it does when the kernel says no:
+
+```rust title="src/uu/mkdir/src/mkdir.rs (0.10.0)"
+Err(_) if path.is_dir() => {
+    // Directory already exists - ...
+    Ok(())
+```
+
+That's meant for `mkdir -p`, where a directory that's already there is fine. Without `-p`, it means that when two processes get past the check at the same moment, the one the kernel turned down looks again, finds the directory its rival has just made, and exits 0 anyway. Both think they've got the lock. While they're both inside, one can read `n` just as the other's `>` has emptied it, and `$(( + 1))` is 1, which is how a run ends on 33.
+
+It was [fixed in uutils 0.11.0](https://github.com/uutils/coreutils/commit/bf423f388d) back in August, where that line became `Err(_) if config.recursive && path.is_dir()`. But 26.04 is an LTS release and it's still on 0.10.0. Someone attached a backport to [Launchpad bug 2171333](https://bugs.launchpad.net/ubuntu/+source/rust-coreutils/+bug/2171333) on 3 November, but on 8 December there's still no fixed package for 26.04.
+
+Until there is, `flock` comes from util-linux rather than coreutils, so it's not part of the swap. This version of the counter got to 1,000 every time in a 26.04 container:
+
+```sh
+flock lock sh -c \
+  'echo $(( $(cat n) + 1 )) > n'
+```
+
+## Who it caught
+
+VS Code, for one. Its integration tests run in parallel lanes, and each lane claims a group of tests with `mkdir claimed-<index>`. On 5 December it [merged a fix](https://github.com/microsoft/vscode/pull/352161) after both lanes grabbed the Emmet tests at the same moment, and the second copy of the editor refused to start because the first was already running.
+
+A lot of the other reports come from tools for AI agents. I read the first hundred GitHub issues and PRs that mention uutils and `mkdir` since the rollout began, and about two in five of the repos with a broken lock make Claude Code plugins, agent orchestrators and the like. If you've got five agents on one box, they need to take turns, and a `mkdir` lock is the first thing you find for that in shell. What it cost them is mostly double starts, like [two Ollama servers](https://github.com/BobbyJoeCool/LoreIQ/issues/95) fighting over one port, or [a second backend](https://github.com/NousResearch/hermes-agent/pull/156375) for Hermes Agent's desktop app.
+
+## timeout skips the grace period
+
+`timeout -s INT -k 60 30m pytest` is a handy trick. At 30 minutes, pytest gets a Ctrl-C, so it stops and tells you which test was stuck, and it's only killed if it's still going a minute later. uutils 0.10 sends the Ctrl-C and the kill together at 30 minutes, so pytest is dead before it can do anything about it.
+
+I gave both versions `-s INT -k 3 1` and a script that, on Ctrl-C, says so, takes a second to tidy up and exits. The Rust one printed nothing from the script at all:
+
+```
+timeout: rc=137 after 1.0s
+```
+
+GNU's:
+
+```
+got INT at 1 s, tidying
+tidied
+gnutimeout: rc=124 after 2.0s
+```
+
+The Rust `timeout` also leaves things running. With `-s KILL`, it kills the command but not anything the command started, so `timeout -s KILL 1 bash -c 'sleep 30 & wait'` left the `sleep` going. Both are filed upstream, as [#16642](https://github.com/uutils/coreutils/issues/16642) (with a fix waiting in [#16716](https://github.com/uutils/coreutils/pull/16716)) and [#15768](https://github.com/uutils/coreutils/issues/15768). Meanwhile `gnutimeout` is right there, since 26.04 ships all the GNU tools with `gnu` on the front.
+
+## The one-liners are fine
+
+Going in, I expected death by a thousand one-liners. So last week I took the workflows of the 1,000 most-starred repos on GitHub, pulled out every `run:` line made only of coreutils and the usual `grep`, `sed` and `awk`, and ran each one under both versions in a 26.04 container. Of the 4,463 that run cleanly on their own, 16 came out differently, and only six of those printed something else (mostly `uname -a` dropping two fields, and `ls -t` sorting files with the same time the other way round). The rest were the same error, worded differently.
+
+People did hit things though. In the weeks before the rollout, between 14 and 78 issues and PRs a week mentioned uutils and 26.04. That jumped to 243 the week it started and peaked at 468 the week of 9 November:
+
+<Chart type="columns" title="GitHub issues and PRs mentioning uutils and 26.04, per week" data={weekly}>
+  Weeks start on a Monday, and the rollout started on 19 October. Counts are from GitHub search on 8 December, leaving out uutils' own repo.
+</Chart>
+
+## And some smaller ones
+
+- `sort -t=` and `paste -d=` lose the `=`. sort refuses with `separator must be exactly one character long: ''`, and paste just joins with nothing. A space before the `=` (`-t '='` or `-d '='`) works.
+- `expr a == a` is a syntax error. GNU takes `==` to mean `=`.
+- `readlink -f ""` prints the current directory and exits 0, where GNU fails.
+- A coreutils binary linked under another name won't run. Link `sleep` as `nap` and you get a `Security violation`.
+- `install --version` doesn't say "GNU", so older OpenWrt SDKs like 23.05 refuse to build, because as far as they're concerned you haven't got `install`. Newer ones look for uutils too.

@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/mkdir-lock-lets-two-in/"><img src="https://blog.peng.ly/_astro/og.wSD369h2.png" alt="Ubuntu 26.04's mkdir lock can let two processes in" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/mkdir-lock-lets-two-in/">Ubuntu 26.04's mkdir lock can let two processes in</a></b><br />
+      Ubuntu 26.04, and so GitHub's ubuntu-latest, runs Rust coreutils. A mkdir lock can tell two racing processes they both won, and timeout -k skips its grace period.<br />
+      <sub>8 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/linux/">#linux</a> <a href="https://blog.peng.ly/tags/github/">#github</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/rust/">#rust</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/download-time-left/"><img src="https://blog.peng.ly/_astro/og.DrV8pTqM.png" alt="apt said 7 hours left, and it was done 37 seconds later" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>18 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/firefox/">#firefox</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/browser-extensions/">#browser-extensions</a> <a href="https://blog.peng.ly/tags/mozilla/">#mozilla</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/self-hosted-apps-can-go-closed/"><img src="https://blog.peng.ly/_astro/og.pioBjE3j.png" alt="37 of the top 50 self-hosted apps can go closed" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/self-hosted-apps-can-go-closed/">37 of the top 50 self-hosted apps can go closed</a></b><br />
-      I read the licences and contributor agreements of the 50 most-starred self-hosted apps. 11 already ship non-open code, 26 could next release, AGPL or not.<br />
-      <sub>18 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/licensing/">#licensing</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 54 posts are in the archive](https://blog.peng.ly/archive/)
+[All 55 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

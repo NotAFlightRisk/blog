@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/download-time-left/"><img src="https://blog.peng.ly/_astro/og.DrV8pTqM.png" alt="apt said 7 hours left, and it was done 37 seconds later" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/download-time-left/">apt said 7 hours left, and it was done 37 seconds later</a></b><br />
+      I stalled one download for 20 seconds under curl, wget, rsync, apt, pip, tqdm and pv. A frozen, huge or creeping &#34;time left&#34; each mean something different.<br />
+      <sub>7 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/linux/">#linux</a> <a href="https://blog.peng.ly/tags/python/">#python</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/networking/">#networking</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/joes-software-emporium/"><img src="https://blog.peng.ly/_astro/og.BKfDEJee.png" alt="Joe's Software Emporium came with your Lenovo" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>18 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/licensing/">#licensing</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/money-parsers-read-5-04-as-504/"><img src="https://blog.peng.ly/_astro/og.pum0ahJb.png" alt="Your money input probably thinks 5,04 is 504" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/money-parsers-read-5-04-as-504/">Your money input probably thinks 5,04 is 504</a></b><br />
-      Type a European 5,04 into Chrome's number box or most popular JavaScript money libraries on an English page and you get 504, with no error.<br />
-      <sub>17 October 2026 · 4 min read · <a href="https://blog.peng.ly/tags/javascript/">#javascript</a> <a href="https://blog.peng.ly/tags/i18n/">#i18n</a> <a href="https://blog.peng.ly/tags/forms/">#forms</a> <a href="https://blog.peng.ly/tags/chrome/">#chrome</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 53 posts are in the archive](https://blog.peng.ly/archive/)
+[All 54 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

@@ -1,0 +1,107 @@
+---
+title: apt said 7 hours left, and it was done 37 seconds later
+description: I stalled one download for 20 seconds under curl, wget, rsync, apt, pip, tqdm and pv. A frozen, huge or creeping "time left" each mean something different.
+date: 2026-12-07
+tags: [linux, python, opensource, networking]
+---
+
+import Chart from '../../src/components/mdx/Chart.astro';
+import Quote from '../../src/components/mdx/Quote.astro';
+import deadStall from './dead-stall.json';
+
+When a download's time left stops moving, is it stuck or nearly done? I wanted to know what each tool's number actually means, so I cut the same 300 MB download off for 20 seconds under seven of them. Twenty-five seconds in, with nothing arriving for the last 15, they said:
+
+```text
+curl   ...   00:24   00:48      0
+wget   ...  --.-KB/s    eta 49s
+rsync  ...   9.99MB/s    0:00:20
+apt    27% [1 bigpkg ... 33%]
+pip    ... 10.0 MB/s eta 0:00:21
+tqdm   ... [00:19<00:20, 10.0MB/s]
+pv     ... [0.00  B/s] ... ETA 0:00:48
+```
+
+I've cut each line down to its end. curl's last three columns are time spent, time left and current speed.
+
+So three of them reckon about 20 seconds, three reckon nearly 50, and apt has stopped saying. The only honest bits on screen are the speeds from curl, wget and pv, because the real answer was "no idea, nothing's coming in".
+
+Six seconds later, with data flowing again at 1 MB/s, apt said this:
+
+```text
+apt    ... 34%]  7565 B/s 7h 18min 22s
+```
+
+The file finished 37 seconds after that. That's partly my doing, since the last 170 MB came at 20 MB/s, but at a steady 1 MB/s it'd still have been about three minutes, not seven hours. apt worked that out itself six seconds later.
+
+The download came from a little proxy of mine, in a container with no network, on one schedule: 10 MB/s for 10 seconds, nothing for 20, 1 MB/s for 30, then 20 MB/s to the end. Each tool is the version Ubuntu 26.04 installs, recorded in its own terminal (tqdm isn't a downloader, so it's wrapped round a few lines of Python). I ran it all twice, then once more with the 20 seconds of nothing swapped for a 10 KB/s trickle.
+
+They're all working out "bytes left divided by speed". What differs is how far back each one looks for the speed.
+
+## A number that won't move
+
+rsync, tqdm and pip only redo the sum when a read finishes, so no bytes means no new estimate. rsync printed `0:00:20` nine seconds in, then nothing at all for 21 seconds. tqdm redrew once in the middle of the stall, still saying `00:20`.
+
+pip is the sneaky one. Its bar redraws five times a second, so it looks alive, but the speed comes from [rich](https://github.com/Textualize/rich)'s progress estimate, which only throws old samples away when the download reports progress. With nothing arriving, that's `10.0 MB/s eta 0:00:21` on a loop.
+
+Firefox's download manager did the same in 2008. [Bug 435380](https://bugzilla.mozilla.org/show_bug.cgi?id=435380), filed that May, has you unplug the network halfway through a download and watch it keep showing the last speed, so "you would not know that your download has stalled." It's still open.
+
+## Then pip gave up
+
+pip didn't wait for the 20 seconds to end. Fifteen seconds after the last byte, its socket timeout went off:
+
+```text
+  WARNING: Connection timed out while
+  downloading.
+error: incomplete-download
+
+× Download failed because not enough
+  bytes were received (99.9 MB/300.0 MB)
+```
+
+That's `eta 0:00:21` for 15 seconds, then a failed download with 200 MB to go, and it did it in both runs. That pip is 25.1.1, which can pick a download back up but only tries if you pass `--resume-retries`. [pip 25.2](https://pip.pypa.io/en/stable/news/#v25-2) started doing it by default in July 2025, a release too late for Ubuntu 26.04.
+
+Current pip (26.3, in a venv) froze on the same `0:00:21` and gave up on the connection at the same point, then carried on from 99.9 MB with a fresh bar: `1.0 MB/s eta 0:03:15`. That bar only knows about the bytes since it resumed, so it was the most sensible number on anyone's screen. Ubuntu's pip with `--resume-retries 5` did the same and finished.
+
+## Stuck or just slow?
+
+Plenty of stalls aren't dead, just painfully slow. Here's every tool at the end of the 20 seconds, on a dead link and on a 10 KB/s trickle:
+
+| Tool  | Dead link             | 10 KB/s trickle |
+| ----- | --------------------- | --------------- |
+| rsync | 0:00:20, no new line  | 5:33:19         |
+| apt   | blank                 | 5h 32min 59s    |
+| pip   | gave up at 25 seconds | 0:00:48         |
+| tqdm  | 00:20                 | 17:51           |
+| curl  | 00:58                 | 00:57           |
+| wget  | 56s                   | 58s             |
+| pv    | 0:00:59               | 0:00:57         |
+
+rsync and apt can tell you which one you've got, and so could tqdm here. rsync works its speed out over [the last five seconds](https://github.com/RsyncProject/rsync/blob/v3.5.2/progress.c#L38), so after five seconds of trickle it thinks 10 KB/s is the speed, and at that rate 200 MB takes about five and a half hours.
+
+apt only [recalculates its speed](https://salsa.debian.org/apt-team/apt/-/blob/3.2.1/apt-pkg/acquire.cc#L1444) every six seconds or so, from whatever arrived in that time, and [hides the time left](https://salsa.debian.org/apt-team/apt/-/blob/3.2.1/apt-private/acqprogress.cc#L290) when that comes out as zero. On the dead link, two six-second stretches in a row were empty, so it showed nothing for 12 seconds. The 7 hours came from the first stretch after the stall, which was nearly all stall and worked out at 7.5 KB/s.
+
+On the trickle, pip sat on 48 seconds because it [reads 256 KB at a time](https://github.com/pypa/pip/blob/25.1.1/src/pip/_internal/network/utils.py#L28), and at 10 KB/s that takes about 26 seconds to fill, so only one read finished in the whole 20 seconds. tqdm depends on whatever's calling it. My script read 64 KB at a time, which at 10 KB/s finishes every six or seven seconds, so tqdm got enough updates to say 17 minutes.
+
+## curl and wget never forget the stall
+
+<Chart title="Time left as shown, in seconds, through the stall and the slow half-minute" data={deadStall} type="line">
+  Nothing arrives from 10 to 30 seconds, then 1 MB/s until 60 and 20 MB/s to the end. wget's line sits right on top of curl's.
+</Chart>
+
+curl and wget divide what's left by the average speed over the whole download, and wget explains why in [a comment](https://cgit.git.savannah.gnu.org/cgit/wget.git/tree/src/progress.c?h=v1.25.0#n1277):
+
+<Quote by="wget's src/progress.c" href="https://cgit.git.savannah.gnu.org/cgit/wget.git/tree/src/progress.c?h=v1.25.0#n1277">
+  If you want to use a speed averaged over a more recent period, replace dl_total_time with hist->total_time and bp->count with hist->total_bytes. I found that doing that results in a very jerky and ultimately unreliable ETA.
+</Quote>
+
+It's certainly not jerky. Every slow second drags the average down a bit more, so over the 30 seconds at 1 MB/s their time left went up, from about a minute to nearly 80 seconds. rsync, going by the last five seconds, said about three minutes, which is right for what was left at 1 MB/s.
+
+The odd bit is that curl and wget both print a recent speed right next to it. curl's current speed column read `976.3k` for those 30 seconds, and wget's said `977KB/s`. Neither of those is the speed the time left is worked out from.
+
+pv sits in the middle, with a 30-second window, and bounced between one and seven minutes as the stall slid out of it.
+
+## So which number do you trust?
+
+The byte counter. If rsync's time left freezes, nothing's arriving, and if it says hours, something is, slowly. apt goes blank for dead and hours for slow. pip freezes either way, and curl and wget carry every hiccup through to the end, so curl's current speed column tells you more than its time left.
+
+And on Ubuntu 26.04, give pip `--resume-retries 5`, or one dead patch of Wi-Fi costs you the whole download.

@@ -1,0 +1,79 @@
+[
+  {
+    "Desktop": "Hyprland",
+    "Hover": false,
+    "Focus": false,
+    "Close": false,
+    "Timer": true
+  },
+  {
+    "Desktop": "GNOME (Wayland)",
+    "Hover": true,
+    "Focus": true,
+    "Close": true,
+    "Timer": false
+  },
+  {
+    "Desktop": "GNOME (X11)",
+    "Hover": false,
+    "Focus": true,
+    "Close": true,
+    "Timer": false
+  },
+  {
+    "Desktop": "KDE (Wayland)",
+    "Hover": false,
+    "Focus": true,
+    "Close": true,
+    "Timer": false
+  },
+  {
+    "Desktop": "KDE (X11)",
+    "Hover": false,
+    "Focus": false,
+    "Close": true,
+    "Timer": false
+  },
+  {
+    "Desktop": "Xfce",
+    "Hover": false,
+    "Focus": false,
+    "Close": true,
+    "Timer": false
+  },
+  {
+    "Desktop": "Openbox",
+    "Hover": false,
+    "Focus": false,
+    "Close": true,
+    "Timer": false
+  },
+  {
+    "Desktop": "sway",
+    "Hover": false,
+    "Focus": false,
+    "Close": false,
+    "Timer": false
+  },
+  {
+    "Desktop": "niri",
+    "Hover": false,
+    "Focus": false,
+    "Close": false,
+    "Timer": false
+  },
+  {
+    "Desktop": "COSMIC",
+    "Hover": false,
+    "Focus": false,
+    "Close": false,
+    "Timer": false
+  },
+  {
+    "Desktop": "labwc",
+    "Hover": false,
+    "Focus": false,
+    "Close": false,
+    "Timer": false
+  }
+]

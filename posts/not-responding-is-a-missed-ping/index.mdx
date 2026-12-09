@@ -1,0 +1,65 @@
+---
+title: Most Linux desktops only spot a frozen app when you poke it
+description: GNOME on Wayland checks a window the moment your pointer crosses it, Xfce only when you close it, and sway, niri and COSMIC never call one frozen at all.
+date: 2026-12-09
+tags: [linux, wayland, opensource]
+---
+
+import Figure from '../../src/components/mdx/Figure.astro';
+import Matrix from '../../src/components/mdx/Matrix.astro';
+import closeShot from './openbox-close.png';
+import desktops from './desktops.json';
+
+When a window greys out and asks whether you want to wait or force quit, it feels like your desktop caught the app misbehaving. On most Linux desktops, nothing was watching. You did something to the window, and that made the desktop send the app a tiny "you there?" message. The app didn't answer within a few seconds, so up came the dialog. What counts as doing something depends on the desktop, and a few of them never ask at all.
+
+<Figure src={closeShot} alt="Openbox with a frozen window titled 'Photo editor - [Not Responding]' and a dialog offering to end the process. A frozen xterm beside it, reading 'this xterm is frozen too', has no warning.">
+  Openbox, eight seconds after I tried to close both of these frozen windows. Only one of them got a warning.
+</Figure>
+
+## A message your toolkit answers for you
+
+On X11 that message is called `_NET_WM_PING`. The window manager sends a window a message with a timestamp in it, and the app sends it straight back. GTK, Qt, SDL and Chromium all do that from inside their event loop, so the app's own code never sees it. Wayland has the same thing, `xdg_wm_base.ping`, and the toolkit answers that too, except there it isn't optional.
+
+If the app's main loop is stuck on a long save or a deadlock, the ping waits in the queue with everything else, and after a few seconds the desktop gives up on it. It also means an app can be useless and still pass. If the main loop is fine and only the real work is stuck, say a spinner waiting on a thread that's never coming back, the toolkit answers every ping and nothing ever gets flagged.
+
+Neither spec says when a desktop should send one, so I read the ping code in nine window managers and compositors, then froze apps with `SIGSTOP` under GNOME's mutter, KDE's KWin, Xfce and Openbox to watch what they did.
+
+## When each desktop asks
+
+<Matrix title="What makes each desktop ping a window" data={desktops}>
+  sway sends one ping when a window opens and never checks for the answer. I ran GNOME (mutter 48.7), KDE on Wayland, Xfce and Openbox, and the rest are from their source code.
+</Matrix>
+
+GNOME on Wayland is the twitchiest. A frozen GTK window sat there for 40 seconds with no ping at all. Then the first time the pointer moved over it, mutter sent one and gave up on it exactly five seconds later:
+
+```
+04:11:48.320: DISPLAY: Sending ping with serial 1234912431 to window W0 (gtkwin)
+04:11:53.321: DISPLAY: Ping 1234912431 on window W0 (gtkwin) timed out
+```
+
+That's when GNOME Shell puts the dialog up, and pressing Wait just starts another five seconds before it asks again. The hover check sits inside a Wayland-only branch, so in a GNOME session on X11 it takes a click or Alt-Tab.
+
+KDE on Wayland pings when a window gets focus and greys it out after two and a half seconds without an answer, but it only offers to kill the app if the ping came from you closing it. KDE on X11, Xfce and Openbox don't ask until you close a window, so until then a frozen app looks perfectly normal.
+
+Hyprland is the only one that doesn't wait for you. It pings every app every 1.5 seconds, and after five missed pings (about seven and a half seconds) it shows its dialog whether you've touched the app or not.
+
+sway, niri, COSMIC and labwc never call an app frozen at all. sway pings each window once when it opens and doesn't listen for the timeout, and the other three have no ping handling. A frozen app there just looks frozen, and you find out by clicking at it.
+
+## Your terminal never gets one
+
+On X11 an app has to opt in, by listing `_NET_WM_PING` among the protocols it supports. xterm doesn't, so no X11 window manager ever pings it, and under Openbox and Xfce a frozen xterm got through everything: left alone, clicked and closed. Hyprland covers for apps like that under Xwayland. If an X11 app hasn't opted in, Hyprland answers the ping itself, and the log line says it's "just sending an instant reply".
+
+Apps that know they'll sometimes be slow can opt out the same way. SDL has a hint, `SDL_VIDEO_X11_NET_WM_PING`, to turn it off "to avoid the window manager thinking the app is hung". Wayland doesn't give apps that option, which is how a GStreamer video window once got [mutter's not responding dialog](https://gitlab.freedesktop.org/gstreamer/gst-plugins-base/-/issues/597): its video element didn't answer pings at all.
+
+## If it keeps nagging you
+
+If GNOME's dialog keeps turning up for an app that's only busy, you can give it longer (30 seconds here), or switch it off with 0:
+
+```sh
+gsettings set org.gnome.mutter \
+  check-alive-timeout 30000
+```
+
+On Hyprland, `misc:enable_anr_dialog = false` turns it off, and `misc:anr_missed_pings` gives it longer, up to 20 misses.
+
+Windows and macOS describe it from the app's side instead. Microsoft's [IsHungAppWindow](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ishungappwindow) calls a window hung once it hasn't checked its message queue for five seconds, and Apple's old [performance guide](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/CodeSpeed/Articles/PerceivedResponse.html) says the beachball turns up when an app "fails to process an event within a few seconds".

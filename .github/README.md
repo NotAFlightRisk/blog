@@ -32,6 +32,16 @@
   </tr>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/not-responding-is-a-missed-ping/"><img src="https://blog.peng.ly/_astro/og.BYZ_mC_w.png" alt="Most Linux desktops only spot a frozen app when you poke it" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/not-responding-is-a-missed-ping/">Most Linux desktops only spot a frozen app when you poke it</a></b><br />
+      GNOME on Wayland checks a window the moment your pointer crosses it, Xfce only when you close it, and sway, niri and COSMIC never call one frozen at all.<br />
+      <sub>9 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/linux/">#linux</a> <a href="https://blog.peng.ly/tags/wayland/">#wayland</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/mkdir-lock-lets-two-in/"><img src="https://blog.peng.ly/_astro/og.wSD369h2.png" alt="Ubuntu 26.04's mkdir lock can let two processes in" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>20 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/hsts/">#hsts</a> <a href="https://blog.peng.ly/tags/browsers/">#browsers</a> <a href="https://blog.peng.ly/tags/web/">#web</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/chat-templates-write-a-system-prompt/"><img src="https://blog.peng.ly/_astro/og.HRHzGbeu.png" alt="Skip the system prompt and the template writes one" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/chat-templates-write-a-system-prompt/">Skip the system prompt and the template writes one</a></b><br />
-      A quarter of the chat templates on Hugging Face's top models tell the model who it is or what day it is, and Llama 3.1's still says July 2024 on vLLM.<br />
-      <sub>19 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/llm/">#llm</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 57 posts are in the archive](https://blog.peng.ly/archive/)
+[All 58 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

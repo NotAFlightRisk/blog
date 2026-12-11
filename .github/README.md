@@ -22,6 +22,16 @@
   </tr>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/next-dev-talks-to-your-agent/"><img src="https://blog.peng.ly/_astro/og.C41QGT0Z.png" alt="Next.js has started talking to your AI agent" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/next-dev-talks-to-your-agent/">Next.js has started talking to your AI agent</a></b><br />
+      A vulnerable Next.js stops your coding agent's build with a script for it to follow, and since 16.5 a note in your repo tells it to obey. I tried it on Claude Code.<br />
+      <sub>10 December 2026 · 6 min read · <a href="https://blog.peng.ly/tags/nextjs/">#nextjs</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/javascript/">#javascript</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/mkdir-lock-lets-two-in/"><img src="https://blog.peng.ly/_astro/og.wSD369h2.png" alt="Ubuntu 26.04's mkdir lock can let two processes in" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>19 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/llm/">#llm</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/sites-that-block-curl/"><img src="https://blog.peng.ly/_astro/og.DM4c41CJ.png" alt="Most sites that block curl only check its name" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/sites-that-block-curl/">Most sites that block curl only check its name</a></b><br />
-      I sent curl to the top 10,000 sites under a dozen names. Two in three that 403 curl let it in as something else, and Chrome isn't the best disguise.<br />
-      <sub>19 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/curl/">#curl</a> <a href="https://blog.peng.ly/tags/scraping/">#scraping</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/web/">#web</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 56 posts are in the archive](https://blog.peng.ly/archive/)
+[All 57 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

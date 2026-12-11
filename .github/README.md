@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/advent-of-code-is-shrinking/"><img src="https://blog.peng.ly/_astro/og.Bg5vKWU0.png" alt="Is AI killing Advent of Code? It's half the size it used to be" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/advent-of-code-is-shrinking/">Is AI killing Advent of Code? It's half the size it used to be</a></b><br />
+      Ten days into Advent of Code 2026, a third fewer people have a star on day 1 than at the same hour last year, and the later puzzles have lost even more.<br />
+      <sub>11 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/adventofcode/">#adventofcode</a> <a href="https://blog.peng.ly/tags/programming/">#programming</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/data/">#data</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/mkdir-lock-lets-two-in/"><img src="https://blog.peng.ly/_astro/og.wSD369h2.png" alt="Ubuntu 26.04's mkdir lock can let two processes in" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>19 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/curl/">#curl</a> <a href="https://blog.peng.ly/tags/scraping/">#scraping</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/web/">#web</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/firefox-add-ons-data-labels/"><img src="https://blog.peng.ly/_astro/og.2tlpfUb4.png" alt="Most big Firefox add-ons still don't say what they collect" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/firefox-add-ons-data-labels/">Most big Firefox add-ons still don't say what they collect</a></b><br />
-      Mozilla said every Firefox add-on would declare its data collection by mid-2026. Most popular ones still don't, and one that did got buried in one-star reviews.<br />
-      <sub>18 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/firefox/">#firefox</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/browser-extensions/">#browser-extensions</a> <a href="https://blog.peng.ly/tags/mozilla/">#mozilla</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 55 posts are in the archive](https://blog.peng.ly/archive/)
+[All 56 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

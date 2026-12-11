@@ -1,0 +1,59 @@
+---
+title: Advent of Code is half the size it was two years ago
+description: Ten days into Advent of Code 2026, a third fewer people have a star on day 1 than at the same hour last year, and the later puzzles have lost even more.
+date: 2026-12-11
+tags: [adventofcode, programming, ai, data]
+---
+
+import Chart from '../../src/components/mdx/Chart.astro';
+import Dots from '../../src/components/mdx/Dots.astro';
+import sameHour from './same-hour.json';
+import everyPuzzle from './every-puzzle.json';
+
+Advent of Code is a programming puzzle a day each December, with two stars to win on each one. It's free, it's been going since 2015, and its [stats page](https://adventofcode.com/2026/stats) counts everyone who's got each star.
+
+On day 1 this year, someone on r/adventofcode [said it felt quiet](https://www.reddit.com/r/adventofcode/comments/1y9v1u0/aoc_amount_of_participants/). Half an hour in, only 3,000 people had both stars, where "last year this would have been 10k". They called it "a bit gut feeling", and 79 comments later nobody had compared it with other years.
+
+So I did. At 4am UK time this morning, 23 hours after day 10 came out, 119,449 accounts had at least one star on day 1. At the same point last year it was 175,190, and in 2024 it was 224,591.
+
+<Chart title="Accounts with a star on day 1, at the same hour each year" data={sameHour}>
+  All at 4am UK time on 11 December. 2026 is the live page and the rest are Internet Archive copies. 2019's only copy is from 13 hours later and 2021's is rough, as its two nearest copies are six days apart. There's no copy of 2020 from that week.
+</Chart>
+
+That's a third down on last year, and nearly half down on 2024. I'd also read it at the same hour on 8 and 9 December, and 2026 came out 32% behind 2025 all three times. So if you run a private leaderboard at work, expect about half the people you had in 2024.
+
+2023 looks like the peak, but only on day 1. From day 2 on, 2024 was roughly level with it, so the slide really starts in 2025.
+
+## The stats page never stops counting
+
+You can't just put this year's page next to last year's, because people keep doing old puzzles all year round. 2025's day 1 has picked up 11% more people since New Year's Day, and 2022's has grown 20% since that December ended. A year that's ten days old will always look small next to one that's had twelve months to fill up.
+
+The Internet Archive has copies of the stats page from most Decembers, and one every six hours for the last three Decembers, so I took the copy from the same hour of the same day in each year.
+
+[Tensorust did the year-end version of this](https://tensorust.com/articles/advent-of-code-players-ai-challenge-gone/) in October, and found 36% fewer people finished day 1 in 2025 than in 2024. 2025 was also the year Advent of Code [went from 25 puzzles to 12](https://adventofcode.com/2026/about), to give its creator Eric Wastl some of his free time back, and dropped the global leaderboard. If 2025's drop was a one-off for a new format, 2026 should've levelled out. It's lost another third.
+
+## The later puzzles lost even more
+
+<Dots title="Accounts with a star on each puzzle, in 2025 and 2026" data={everyPuzzle}>
+  Same hour as before, on 11 December each year. Both years have 12 puzzles, and days 11 and 12 weren't out yet.
+</Dots>
+
+The first three puzzles are down on last year by a fifth to a third, and from day 4 on they're down by 43% to 67%. So fewer people are starting, and the ones who do start seem to be dropping off sooner. The puzzles are different every year, though, and I can't rule out this year's middle ones just being harder.
+
+I'm counting anyone with at least one star rather than both, because the second star moves with the puzzle. Last year's day 1 had a part 2 that left 23% of people stuck on one star, and this year's left 4%. Counting only people with both stars, day 1 looks just 15% down, because last year's part 2 was harder, not because more people turned up.
+
+## It isn't the counting
+
+If Advent of Code had changed how it counts, lost a login option or cleared out old accounts, the stats page would be the only thing to drop. It isn't. On GitHub, 3,988 repos with `advent-of-code-2026` in the name were made in the first ten days of December. The same search over the same ten days of each year finds about 12,000 for 2022 and for 2023, then 10,600 for 2024 and 7,000 for 2025. Repos that have since been deleted don't show up, so if anything the old years are undercounted.
+
+The login page has offered the same four ways in (GitHub, Google, Reddit and Twitter) every year since 2023. And there's no sign of a purge of old accounts, since every old year is still growing past its New Year's Day figure.
+
+## What the players say
+
+The stats page can't tell you, and I can't either. Tensorust's answer is that AI killed the challenge: if a chatbot can clear a puzzle, clearing it doesn't prove anything any more. One person in the day-1 thread said the private leaderboards for their friends, colleagues and university groups are "now super quiet", and put it down to people having "lost the joy of programming" with "all the AI stuff going".
+
+Others in the thread blamed the drop to 12 puzzles, the novelty wearing off, and, from a CS professor, worse job prospects and fewer students. The 12 puzzles can't be the whole story, since 2026 has the same 12-puzzle format as last year and still fell by a third. And the most upvoted reply, by a mile, was from someone who likes it more now, as the one place they still code without AI:
+
+> I specifically disable any and all AI assistants in my IDE when doing AoC. It's nice to finally just do some pure programming again without any AI interference.
+
+The unofficial [Advent of Code survey](https://jeroenheijmans.github.io/advent-of-code-surveys/), which asks people why they take part, came out on 13 December last year, so there may be more to go on by Sunday.

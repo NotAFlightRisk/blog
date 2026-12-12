@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/penguin-font-terminals/"><img src="https://blog.peng.ly/_astro/og.DH-fLHJ2.png" alt="I put penguins in my font to see which terminals use it" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/penguin-font-terminals/">I put penguins in my font to see which terminals use it</a></b><br />
+      Most terminals draw box lines and prompt arrows themselves, whatever font you pick. A font full of penguins shows which ones, and who can skip the Nerd Font.<br />
+      <sub>12 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/terminal/">#terminal</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/linux/">#linux</a> <a href="https://blog.peng.ly/tags/fonts/">#fonts</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/advent-of-code-is-shrinking/"><img src="https://blog.peng.ly/_astro/og.Bg5vKWU0.png" alt="Is AI killing Advent of Code? It's half the size it used to be" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>22 October 2026 · 4 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/hugging-face/">#hugging-face</a> <a href="https://blog.peng.ly/tags/pytorch/">#pytorch</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/one-seller-hsts-preload-list/"><img src="https://blog.peng.ly/_astro/og.BB2VSE8W.png" alt="One domain seller is 6% of the HSTS preload list" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/one-seller-hsts-preload-list/">One domain seller is 6% of the HSTS preload list</a></b><br />
-      5,691 entries on Chromium's HSTS preload list are one seller's domains for sale. Chromium cut them twice, they came back twice, and Firefox kept losing them.<br />
-      <sub>20 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/hsts/">#hsts</a> <a href="https://blog.peng.ly/tags/browsers/">#browsers</a> <a href="https://blog.peng.ly/tags/web/">#web</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 58 posts are in the archive](https://blog.peng.ly/archive/)
+[All 59 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

@@ -1,0 +1,97 @@
+---
+title: I put penguins in my font to see which terminals use it
+description: Most terminals draw box lines and prompt arrows themselves, whatever font you pick. A font full of penguins shows which ones, and who can skip the Nerd Font.
+date: 2026-12-12
+tags: [terminal, opensource, linux, fonts]
+---
+
+import Figure from '../../src/components/mdx/Figure.astro';
+import Matrix from '../../src/components/mdx/Matrix.astro';
+import creepIn from './penguins-creep-in.png';
+import gaps from './gaps.png';
+import noNerdFont from './no-nerd-font.png';
+import orNot from './penguins-or-not.png';
+import terminals from './terminals.json';
+
+A terminal is a grid of characters, and I'd always assumed my font drew every one of them. To check, I made a font where every box line, block, braille dot and prompt arrow is a penguin, and left the letters alone. Then I printed the same few lines of text in 13 terminals.
+
+<Figure src={orNot} alt="The same text in two terminals. In macOS Terminal.app the box, the bars and the prompt arrows are all rows of little penguins. In kitty there are no penguins, just a clean rounded box with bars, dots and arrows.">
+  Both of these are using my penguin font.
+</Figure>
+
+macOS's own Terminal.app did what I expected them all to do. kitty took the letters from my font, then drew everything else itself, out of its own rectangles, curves and dots.
+
+## Where the penguins turned up
+
+<Matrix title="Which characters came from my font" data={terminals}>
+  A penguin means it came from my font, and a dash means the terminal ignored the font and drew its own. They're all on default settings, and the arrows are the Powerline ones in shell prompts.
+</Matrix>
+
+Only Terminal.app used the font for everything, on both macOS 15 and 26. On their default settings kitty, Ghostty, WezTerm and VS Code never showed me a penguin, and the rest draw the line somewhere in between:
+
+<Figure src={creepIn} alt="Four terminals with the penguin font. Windows Terminal has penguins for braille only. GNOME and Xfce's VTE has them for braille and arrows. iTerm2 adds two in the shaded part of a bar. xterm has drawn plain lines for the box, with a penguin at each corner and penguins for everything inside.">
+  Windows Terminal only uses the font for braille. In xterm, the penguins are holding the box up. (VTE is the library inside GNOME's and Xfce's terminals, and I ran Xfce's.)
+</Figure>
+
+xterm is my favourite, because it checks your font's work. It measures the font's eleven basic line characters, and if any of them wouldn't join up, xterm draws all eleven itself. Penguins don't join up, so I got xterm's lines. Rounded corners aren't among the eleven though, so those still came from the font.
+
+VS Code only draws its own when the terminal is using the GPU. When I set `terminal.integrated.gpuAcceleration` to `off`, everything turned into penguins.
+
+## Why terminals don't trust your font
+
+A box only looks like a box if every piece touches the next one, and a font can't promise that. Its lines are made to fit its own line height, so if you turn the line spacing up, they stop meeting:
+
+<Figure src={gaps} alt="The same box twice in Alacritty. On the left, with lines from the font, there are gaps between the pieces of each side. On the right, with lines drawn by Alacritty, the sides are unbroken.">
+  Ordinary DejaVu Sans Mono in Alacritty, with extra line spacing.
+</Figure>
+
+The terminal knows exactly how big each cell is, so its own lines always reach the edges.
+
+That catches people out when they change the font on purpose. One kitty user [cut three characters down to half height](https://github.com/kovidgoyal/kitty/discussions/3972) to get a slimmer progress bar in their music player. Other apps showed the new shapes, but kitty kept showing the old ones. Its maintainer explained that kitty draws those itself, because fonts can't line up every time "given the limitations of existing font tech".
+
+Windows Terminal's first version used the font on purpose, because [a few fonts](https://github.com/microsoft/terminal/issues/5897) like Monofur have their own style of box. In 2024 that changed, and Windows Terminal now draws its own by default.
+
+kitty now draws 1,098 characters itself. Some of those are so new that your font probably hasn't got them at all, and [Are We Legacy Computing Yet?](https://arewelegacycomputingyet.com/) keeps score of how well five terminals fill them in.
+
+In Terminal.app it's still up to the font, so if your boxes have gaps there, try another font or put the line spacing back to normal.
+
+## You might not need a Nerd Font
+
+A lot of people install a Nerd Font to get the arrows in their prompt. I tried again with an ordinary font that hasn't got those arrows in it, and kitty, Ghostty, WezTerm, VS Code, Alacritty and Windows Terminal all drew them anyway.
+
+The icons are different. kitty and Ghostty come with those built in as well, so if you use either, you can probably skip the Nerd Font altogether. The other four couldn't show me the GitHub, folder or Python ones. WezTerm's [docs](https://wezterm.org/config/fonts.html) say it comes with the icons too, but the Arch Linux package I ran didn't have them.
+
+<Figure src={noNerdFont} alt="A prompt and four icons in two terminals with no Nerd Font. kitty shows the arrows and the branch, GitHub, folder and Python icons. Alacritty shows the arrows and the branch, with empty boxes for the other three.">
+  Ordinary DejaVu Sans Mono again, with no Nerd Font installed.
+</Figure>
+
+## If you like your font's version better
+
+Most terminals have a setting for that. With each of these, the boxes came out as penguins:
+
+- Alacritty: `builtin_box_drawing = false`, under `[font]`
+- foot: `box-drawings-uses-font-glyphs=yes`
+- Ghostty: `font-codepoint-map = U+2500-U+259F=Your Font`
+- iTerm2: "Use your typeface's box-drawing characters", in the advanced settings
+- Konsole: "Use line characters contained in font", in the profile's appearance settings
+- urxvt: start it with `-sbg`
+- VS Code: `"terminal.integrated.customGlyphs": false`
+- WezTerm: `custom_block_glyphs = false`
+- Windows Terminal: `"builtinGlyphs": false`, inside the profile's `font`
+
+I couldn't find a setting like that for GNOME's and Xfce's terminals, and kitty hasn't got one. The person with the progress bar moved their characters to a spare bit of Unicode that kitty leaves alone. That worked, except two of them didn't quite line up.
+
+## Try it on yours
+
+Here's [the penguin font](/penguin-font-terminals/PenguinMono.ttf) (37 KB). Install it, set your terminal's font to PenguinMono, and paste this in:
+
+```sh
+cat <<'END'
+╭─ rookery ──╮
+│ ████▌░ ⣀⣤⣿ │
+╰────────────╯
+END
+printf '~/ice \ue0b0\n'
+```
+
+Any penguins you see are the characters your terminal still gets from your font.

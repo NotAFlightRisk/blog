@@ -87,7 +87,7 @@
     <td valign="top">
       <b><a href="https://blog.peng.ly/quantum-skips-the-master-password/">A quantum computer won't need your master password</a></b><br />
       AES-256 vaults are quantum-safe, but 1Password and Apple also lock every vault key to an RSA or elliptic-curve key, which a quantum computer can break.<br />
-      <sub>4 December 2026 · 6 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/cryptography/">#cryptography</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a></sub>
+      <sub>4 December 2026 · 7 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/cryptography/">#cryptography</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a></sub>
     </td>
   </tr>
   <tr>

@@ -53,8 +53,8 @@ const { headings } = Astro.props;
   const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 1;
 
   function mark() {
-    const current =
-      hrefs[headings.findLastIndex((heading) => heading.getBoundingClientRect().top < line)];
+    const passed = headings.map((heading) => heading.getBoundingClientRect().top < line);
+    const current = hrefs[passed.lastIndexOf(true)];
     for (const link of links) {
       link.ariaCurrent = link.getAttribute('href') === current ? 'location' : null;
     }

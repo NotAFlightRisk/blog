@@ -1,0 +1,80 @@
+[
+  {
+    "Terminal": "kitty",
+    "Boxes": "-",
+    "Braille": "-",
+    "Arrows": "-"
+  },
+  {
+    "Terminal": "Ghostty",
+    "Boxes": "-",
+    "Braille": "-",
+    "Arrows": "-"
+  },
+  {
+    "Terminal": "WezTerm",
+    "Boxes": "-",
+    "Braille": "-",
+    "Arrows": "-"
+  },
+  {
+    "Terminal": "VS Code",
+    "Boxes": "-",
+    "Braille": "-",
+    "Arrows": "-"
+  },
+  {
+    "Terminal": "foot",
+    "Boxes": "-",
+    "Braille": "-",
+    "Arrows": "🐧"
+  },
+  {
+    "Terminal": "Alacritty",
+    "Boxes": "-",
+    "Braille": "🐧",
+    "Arrows": "-"
+  },
+  {
+    "Terminal": "Windows Terminal",
+    "Boxes": "-",
+    "Braille": "🐧",
+    "Arrows": "-"
+  },
+  {
+    "Terminal": "Konsole",
+    "Boxes": "-",
+    "Braille": "🐧",
+    "Arrows": "🐧"
+  },
+  {
+    "Terminal": "GNOME and Xfce",
+    "Boxes": "-",
+    "Braille": "🐧",
+    "Arrows": "🐧"
+  },
+  {
+    "Terminal": "urxvt",
+    "Boxes": "-",
+    "Braille": "🐧",
+    "Arrows": "🐧"
+  },
+  {
+    "Terminal": "iTerm2",
+    "Boxes": "🐧 shading",
+    "Braille": "🐧",
+    "Arrows": "🐧"
+  },
+  {
+    "Terminal": "xterm",
+    "Boxes": "🐧 mostly",
+    "Braille": "🐧",
+    "Arrows": "🐧"
+  },
+  {
+    "Terminal": "Terminal.app",
+    "Boxes": "🐧",
+    "Braille": "🐧",
+    "Arrows": "🐧"
+  }
+]

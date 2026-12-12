@@ -2,6 +2,7 @@
 title: A quantum computer won't need your master password
 description: AES-256 vaults are quantum-safe, but 1Password and Apple also lock every vault key to an RSA or elliptic-curve key, which a quantum computer can break.
 date: 2026-12-04
+updated: 2026-12-12
 tags: [security, privacy, cryptography, self-hosting]
 ---
 
@@ -78,4 +79,4 @@ Not very, yet. Nobody's built a quantum computer anywhere near that size, and th
 
 A password you change before then is fine, since the copy stolen today only holds the old one. If you're on 1Password or Apple Passwords there's no setting that helps, because it's down to them to re-encrypt those keys with something post-quantum. The trouble is the stuff that never changes: crypto seed phrases, 2FA recovery codes, the TOTP secret behind a 2FA code you set up once and never re-enrolled, a private SSH key. Those are worth keeping somewhere with no public key involved, like a KeePassXC file or a Bitwarden account with no emergency access and no account recovery. And when password managers do switch to post-quantum keys, that only protects copies taken afterwards. Anything already copied stays encrypted the old way.
 
-NIST published [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) in August 2024, and 1Password already uses it for its [own web traffic](https://1password.com/blog/post-quantum-cryptography). Its white paper still says no post-quantum algorithm "is yet suitably mature to be of use to us now".
+Bitwarden and 1Password are both planning that switch for 2027. Bitwarden [says](https://bitwarden.com/blog/delivering-post-quantum-cryptography/) sharing and emergency access will move from RSA to a hybrid key exchange that uses [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), the post-quantum standard NIST published in August 2024, and existing accounts will be upgraded automatically. 1Password is [aiming to finish](https://1password.com/blog/what-nsas-post-quantum-guidance-means-for-1password-customers) its whole post-quantum migration that year, but its post doesn't mention the vault keys specifically. It already uses ML-KEM for its [own web traffic](https://1password.com/blog/post-quantum-cryptography), though its white paper still says no post-quantum algorithm "is yet suitably mature to be of use to us now".

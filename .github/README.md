@@ -37,7 +37,7 @@
     <td valign="top">
       <b><a href="https://blog.peng.ly/advent-of-code-is-shrinking/">Is AI killing Advent of Code? It's half the size it used to be</a></b><br />
       Ten days into Advent of Code 2026, a third fewer people have a star on day 1 than at the same hour last year, and the later puzzles have lost even more.<br />
-      <sub>11 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/adventofcode/">#adventofcode</a> <a href="https://blog.peng.ly/tags/programming/">#programming</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/data/">#data</a></sub>
+      <sub>11 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/adventofcode/">#adventofcode</a> <a href="https://blog.peng.ly/tags/programming/">#programming</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/data/">#data</a></sub>
     </td>
   </tr>
   <tr>

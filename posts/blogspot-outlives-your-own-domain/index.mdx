@@ -1,0 +1,77 @@
+---
+title: Old Blogspot links outlived the ones on personal domains
+description: Own your domain, the advice goes, so your writing outlives the platforms. I checked which old Hacker News links still work, and the blogs that took the advice broke far more.
+date: 2026-12-13
+tags: [blogging, webdev, data, indieweb]
+---
+
+import Stats from '../../src/components/mdx/Stats.astro';
+import Chart from '../../src/components/mdx/Chart.astro';
+import byPeriod from './by-period.json';
+
+> The only way to make sure your blog will "last forever" is if you personally own the domain name it's on.
+
+Brett Slatkin [wrote that in 2013](https://www.onebigfluke.com/2013/02/blog-platforms-will-not-last-forever.html), and it's been the standard advice for as long as I've been reading blogs. Hosts shut down and take your posts with them. Posterous did, and Typepad [switched off on 30 September 2025](https://wiki.archiveteam.org/index.php/Typepad), with every blog on it.
+
+Mike Caulfield [argued against it in 2017](https://hapgood.us/2017/06/26/the-persistence-argument-for-running-your-own-server-is-wrong/), from his own servers: "none of that content has survived for 13 years". But I'd never seen anyone count it, and I happened to have the data. [Hacker Afterlife](https://afterlife.peng.ly) is my crawl of every link that's done well on Hacker News since 2007, a quarter of a million of them, each checked to see if it still works. So I pulled out the personal blogs that made it between 2007 and 2010, and split them by where they lived:
+
+<Stats>
+
+- **83%** of the links still work on the average Blogspot or WordPress.com blog
+- **67%** across all the blog hosts, with the closed ones like Posterous and Typepad counted as dead
+- **34%** on the average blog with its own domain
+
+</Stats>
+
+So even with the closed hosts counted at zero, the hosted blogs did twice as well.
+
+Those are personal blogs only, sorted from the company and news sites without knowing which ones still worked, since a startup's blog dies with the startup and that's a different story. A second, blind sort by Codex made the gap bigger, not smaller.
+
+## The domains mostly didn't lapse
+
+My guess was that people had stopped paying for their domains, and some did. But for nearly three quarters of the personal blogs in my sample with a dead link, the site's still up and just answers 404. Most of those front pages are still plainly the same person's. And even among the ones that don't answer at all, most of the domains still have nameservers, so somebody's still paying for them.
+
+Outside my sample, one well-known programming blog is 193 dead HN links on its own. It moved to a `blog.` subdomain, and the old `www` address stopped resolving. The blog's still going at the new address, but none of those 193 links will get you there.
+
+## About half the posts just moved
+
+So I went looking for the missing posts on the owners' sites, in their sitemaps, archive pages and search boxes. Of the 28 where I could tell either way, 14 are still there at a new address, with nothing to send the old one on. These are some of them. I checked them all again today, and each old address is a 404 and each new one loads:
+
+```text
+/2013/12/21/is-ruby-dying.html
+  -> /is-ruby-dying/
+/2007/10/should-i-flip-o.html
+  -> /should-i-flip-o/
+/2014/08/12/Option-Monads-in-Rust/
+  -> /blog/option-monads-in-rust/
+/blog/btrees-are-the-new-black/
+  -> /post/btrees-are-the-new-black/
+/news-redux.php
+  -> /news-redux.html
+/posts/dont-do-drugs-kids/
+  -> /posts/dont-do-drugs-kids
+```
+
+That last one lost nothing but its trailing slash. The rest look like what happens when someone moves to a new blog engine, which has its own idea of what an address should look like. A Blogspot post from 2007 is still at `/2007/06/title.html`, whatever theme its owner has picked since.
+
+If I give the personal domains credit for posts that moved like this, they go from 34% to a little over 50%. That's still well behind the 83% on Blogspot and WordPress.com.
+
+## The gap shrinks for newer posts
+
+<Chart title="Links that still work on the average personal blog, by when it made Hacker News" data={byPeriod} type="line" unit="%">
+  A rougher, bigger cut than the numbers above, without the sorting: here an own domain is one that starts with a first name, like `janesmith.com`, and company blogs on the hosts are left out. It gives the same 34% for 2007-10. Every blog host counts the closed ones like Posterous and Typepad as dead.
+</Chart>
+
+Part of that is just that a 2020 post has had less time to break, and by 2023-26 nearly everything still works, wherever it lives.
+
+A personal domain can obviously last. All 351 links to Paul Graham's site that made HN still load. It's just that most people's didn't.
+
+And not every host is Blogspot. Tumblr blogs from 2007-10 are at 49%. GitHub Pages [moved from github.com to github.io](https://github.blog/news-insights/the-library/new-github-pages-domain-github-io/) in 2013, and 364 HN links to old `user.github.com` addresses are dead because of it. About two thirds of the ones I tried load if you just change `.com` to `.io`.
+
+## Two companies hold a lot of what's left
+
+Blogspot and WordPress.com were about a fifth of the personal-blog links from 2007-10, and they're nearly two fifths of the ones that still work. If Google switched Blogger off tomorrow, it'd break about as many of those old links as Posterous and Typepad did put together. And it's slipped before: in 2020 Google [seemed to lose control of blogspot.in](https://thenextweb.com/news/millions-of-sites-are-inaccessible-as-google-appears-to-have-lost-control-of-blogspot-in), and blogs on that address only loaded if you swapped `.in` for `.com`.
+
+So if you're moving your blog to something new, redirect the old addresses. [Afterlife's domain page](https://afterlife.peng.ly/domain/paulgraham.com) lists every link to a site that did well on HN and whether it still loads, so swap your domain into the address and see what people are still clicking on.
+
+Slatkin's own post is still at the address it had in 2013, by the way. It's on his own domain, and Blogger serves it.

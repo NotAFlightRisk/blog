@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/blogspot-outlives-your-own-domain/"><img src="https://blog.peng.ly/_astro/og.BCam68o2.png" alt="Old Blogspot links outlived the ones on personal domains" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/blogspot-outlives-your-own-domain/">Old Blogspot links outlived the ones on personal domains</a></b><br />
+      Own your domain, the advice goes, so your writing outlives the platforms. I checked which old Hacker News links still work, and the blogs that took the advice broke far more.<br />
+      <sub>13 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/blogging/">#blogging</a> <a href="https://blog.peng.ly/tags/webdev/">#webdev</a> <a href="https://blog.peng.ly/tags/data/">#data</a> <a href="https://blog.peng.ly/tags/indieweb/">#indieweb</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/penguin-font-terminals/"><img src="https://blog.peng.ly/_astro/og.DH-fLHJ2.png" alt="I put penguins in my font to see which terminals use it" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>23 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/php/">#php</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/nginx/">#nginx</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/new-hf-models-still-pickle/"><img src="https://blog.peng.ly/_astro/og.ruaJPdIx.png" alt="Pickle-only uploads to Hugging Face doubled since 2024" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/new-hf-models-still-pickle/">Pickle-only uploads to Hugging Face doubled since 2024</a></b><br />
-      About one in eight people uploading model weights to Hugging Face now upload only pickles, twice 2024's share. I opened 114 to see which load safely.<br />
-      <sub>22 October 2026 · 4 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/hugging-face/">#hugging-face</a> <a href="https://blog.peng.ly/tags/pytorch/">#pytorch</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 59 posts are in the archive](https://blog.peng.ly/archive/)
+[All 60 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

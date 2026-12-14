@@ -1,6 +1,6 @@
 ---
 title: After a call freezes, Chrome plays your mate back fast
-description: When the network holds up a call for a second, the words aren't lost. Chrome spends the next several seconds trimming tiny slices out of the voice to catch up.
+description: When the network holds up a call, the words aren't lost. Chrome plays them late, then trims tiny slices out of the voice until it's caught up, at up to 1.5 times normal speed.
 date: 2026-12-14
 tags: [webrtc, chrome, networking, webdev]
 ---
@@ -13,52 +13,54 @@ import heard from './clip-heard.mp3';
 import both from './clip-both.mp3';
 import behind from './behind.json';
 
-This is Linus Torvalds telling you how he says Linux, from [a recording](https://mirrors.edge.kernel.org/pub/linux/kernel/SillySounds/) that's been on kernel.org since 1994, played on a loop down a call. The first clip is what went in. The second is what Chrome played at the other end, after I held the call up for one second, four and a half seconds in. The third is both at once.
+This is Michael Sirois reading "The Baptism of the Penguins" from [Penguin Island for LibriVox](https://archive.org/details/penguin_island_ms_librivox), down a call. The first clip is what went in. The second is what Chrome played at the other end, after I held the call up for three seconds, three seconds in. That's about how long mobile connections tend to stall for, more on which below.
 
 <Clip src={sent} title="What went into the call">[Listen to what went in](./clip-sent.mp3)</Clip>
 
 <Clip src={heard} title="What Chrome played at the other end">[Listen to what came out](./clip-heard.mp3)</Clip>
 
-<Clip src={both} title="Both at once">[Listen to both together](./clip-both.mp3)</Clip>
+<Clip src={both} title="Or both at once, if you like" folded>[Listen to both together](./clip-both.mp3)</Clip>
 
 <Waves>
 The top row is what went in, the bottom row what Chrome played. Each dotted line joins the same moment in both, and it leans for as long as the listener's behind.
 </Waves>
 
-He gets through his line once at normal speed, then the call freezes mid-sentence and he stops. When he comes back he's a second behind, and Chrome squeezes the next couple of goes into less time until he's back in step. Played together, that's two Linuses a second apart, sliding back into one. Both clips end on the same word, and nothing he says goes missing.
+He stops mid-sentence, and three seconds later he carries on from exactly where he left off. Then he gabbles. Chrome squeezes the next eleven or so seconds of him into eight, cutting up to half a second out of every second, until he's back in step. Both clips end on the same word, and nothing he says goes missing.
 
-The usual picture of a glitch is that you lose a few words, and the rest comes through as said. GetStream's [explainer on jitter buffers](https://getstream.io/blog/jitter-buffer-video-calls/) from September says much the same: a packet that "arrives after its slot has already played gets discarded". That's true when the network throws packets away. But networks often hold on to them instead, so the whole second turns up at once, late, and Chrome would rather play it than bin it.
+The usual picture of a glitch is that you lose a few words, and the rest comes through as said. GetStream's [explainer on jitter buffers](https://getstream.io/blog/jitter-buffer-video-calls/) from September says much the same: a packet that "arrives after its slot has already played gets discarded". That's true when the network throws packets away. But networks often hold on to them instead, so the whole lot turns up at once, late, and Chrome would rather play it than bin it.
 
-Both ends of each call ran in one headless Chrome 156, with the audio going through a little relay on my machine that sat on every packet for one second, ten seconds into the call, then let them all go. I recorded what went in and what the listener's Chrome played, and lined the two up to find where it had been cut. As well as Linus there's Ruth Golding reading [Sherlock Holmes for LibriVox](https://archive.org/details/adventures_sherlock_holmes_rg_librivox), a LibriVox Pride and Prejudice, a NASA podcast and JFK's "ask not" speech on a loop, 16 calls in all on 12 and 14 December. Every time, Chrome went on to cut 0.90 to 0.95 seconds out of the voice by its own count, so nearly all of the late second.
+Both ends of each call ran in one headless Chrome 156, with the audio going through a little relay on my machine that sat on every packet for a while, ten seconds into the call, then let them all go. I recorded what went in and what the listener's Chrome played, and lined the two up to find where it had been cut. Most of the calls held it up for one second: 12 of them, on 12 and 14 December, with Ruth Golding reading [Sherlock Holmes for LibriVox](https://archive.org/details/adventures_sherlock_holmes_rg_librivox), a LibriVox Pride and Prejudice, a NASA podcast and JFK's "ask not" speech on a loop. Every time, Chrome went on to cut 0.90 to 0.95 seconds out of the voice by its own count, so nearly all of the late second. Penguin Island got one, two and three second holds, and Chrome cut 0.92, 1.96 and 2.92 to 2.93 seconds.
 
 ## Catching up takes a while
 
 <Chart type="line" title="How far behind the listener was, in ms" data={behind}>
-Seconds since the held-up second arrived, one call per voice, recorded on 14 December. JFK's still 80 ms behind at 16 seconds, and the rest settle within a few tens.
+Penguin Island, one call per hold, recorded on 14 December. Seconds since the held-up audio arrived.
 </Chart>
 
-For the first couple of seconds Chrome just plays everything a second late. It keeps [two seconds' memory](https://webrtc.googlesource.com/src/+/HEAD/modules/audio_coding/neteq/decision_logic.cc) of how late packets have been, and won't speed up while the late second is still in it. Then it cuts until it's nearly live again. The Austen reading was 90% of the way back after 5 seconds, and JFK took 15 or 16.
+For the first couple of seconds Chrome just plays everything late. It keeps [two seconds' memory](https://webrtc.googlesource.com/src/+/HEAD/modules/audio_coding/neteq/decision_logic.cc) of how late packets have been, and won't speed up while the late ones are still in it. Then it cuts until it's nearly live again, and the further behind it is, the harder it cuts. It was 90% of the way back about 5 seconds after a one second hold, 7 after two, and 8 after three. In the busiest second, counting only the words, he ran at 1.45, 1.5 and 1.55 times normal speed.
 
-I think the difference is the pauses. Chrome cuts anything close to its idea of background noise without checking it first, and more than half of the Austen cuts came out of pauses, against 2% or 3% of JFK's. His speech was given outdoors to a crowd, so I'd guess his pauses don't sound like background to it.
+Eldar Rello [worked out on a W3C thread](https://lists.w3.org/Archives/Public/public-webrtc-logs/2024Mar/0094.html) in 2024 that it'd take 5 to 10 seconds to get over a one second delay, from Chrome being allowed to cut 100 milliseconds a second. At that rate three seconds would take half a minute, so whatever that limit is, it isn't the one I saw.
 
-While it's cutting, the words run 8% to 20% fast, and about 1.3 times normal speed in the busiest second. People can hear a change in tempo of [about 5%](https://cspeech.ucd.ie/rppw/rppw10/quene/abstract.html), and the authors of [a 2016 study of WebRTC](https://komunikacie.uniza.sk/pdfs/csl/2016/01/03.pdf) found anything over 15% "evident and perceptible". So it's there to hear, you'd just blame the person talking. Eldar Rello [worked out on a W3C thread](https://lists.w3.org/Archives/Public/public-webrtc-logs/2024Mar/0094.html) in 2024 that it'd take 5 to 10 seconds to get over a one second delay, from how fast Chrome's allowed to speed up.
+On a one second hold, how long it takes depends a lot on the voice. The Austen reading was 90% of the way back after 5 seconds, and JFK took 15 or 16. I think the difference is the pauses. Chrome cuts anything close to its idea of background noise without checking it first, and more than half of the Austen cuts came out of pauses, against 2% or 3% of JFK's. His speech was given outdoors to a crowd, so I'd guess his pauses don't sound like background to it.
 
-I'd still rather hear my mate gabble for ten seconds than lose a second of what they said. I'd just like to know it's happening.
+While it's cutting after a one second hold, the words run 8% to 20% fast, and after three seconds about a third fast. People can hear a change in tempo of [about 5%](https://cspeech.ucd.ie/rppw/rppw10/quene/abstract.html), and the authors of [a 2016 study of WebRTC](https://komunikacie.uniza.sk/pdfs/csl/2016/01/03.pdf) found anything over 15% "evident and perceptible". So it's there to hear, you'd just blame the person talking.
+
+I'd still rather hear my mate gabble for ten seconds than lose three seconds of what they said. I'd just like to know it's happening.
 
 ## Chrome trims the vowels
 
-Play a recording 1.3 times faster and the pitch goes up by over a third of an octave. Chrome's version didn't move the pitch at all: in my recordings the typical shift was under 1 cent, a hundredth of a semitone.
+Play a recording 1.5 times faster and the pitch goes up by more than half an octave. Chrome's version didn't move the pitch at all: in my recordings the typical shift was under 1 cent, a hundredth of a semitone.
 
-That's because it never speeds anything up. A voice is a wobble that repeats a hundred or so times a second, and [`accelerate.cc`](https://webrtc.googlesource.com/src/+/HEAD/modules/audio_coding/neteq/accelerate.cc) looks for a stretch where one wobble looks like the next. When it finds one, it cuts a wobble or a few out, up to 15 milliseconds' worth, and blends the join. Catching up on one second took roughly 60 to 95 of those cuts.
+That's because it never speeds anything up. A voice is a wobble that repeats a hundred or so times a second, and [`accelerate.cc`](https://webrtc.googlesource.com/src/+/HEAD/modules/audio_coding/neteq/accelerate.cc) looks for a stretch where one wobble looks like the next. When it finds one, it cuts a wobble or a few out, up to 15 milliseconds' worth, and blends the join. Catching up on one second took roughly 60 to 95 of those cuts, and on three seconds about 185.
 
-The steady, repeating bits of a voice are its vowels, so that's mostly where the cuts went. On four of the voices, 75% to 98% of the cuts in speech landed on voiced sound, which is only 50% to 67% of what they said. The Austen recording lined up too badly to tell.
+The steady, repeating bits of a voice are its vowels, so that's mostly where the cuts went. On three of the one second voices, 80% to 98% of the cuts in speech landed on voiced sound, which is only 50% to 67% of what they said. The Austen recording lined up too badly to tell.
 
 ## Only late packets get caught up
 
-I ran the same freeze again with the relay throwing the packets away instead of holding them. By Chrome's own count it cut nothing afterwards. The second's gone, so there's nothing to catch up on.
+I ran a two second freeze again with the relay throwing the packets away instead of holding them. By Chrome's own count it cut nothing afterwards. Those two seconds are gone, so there's nothing to catch up on.
 
 So which happens on a real network? Mobile networks hold on to packets a lot. A [2015 study](https://users.caida.org/~amogh/papers/delays-ATC15.pdf) of 200-odd Norwegian mobile connections kept seeing them held for 2 to 4 seconds and then let go together, from handovers and the radio resending. A [2025 study of WebRTC calls over 5G](https://olivermichel.github.io/doc/domino-imc25.pdf) traced the audio pauses back to delay, from resends, queues and the radio changing state. Rello's thread calls one second jumps "reality in busy WIFI networks" too.
 
-Google Meet, and any other call that runs on WebRTC in Chrome, goes through the same code. To see it on yours, open `chrome://webrtc-internals` in another tab before you join, type `inbound-rtp` into the stats filter and find the audio one. `removedSamplesForAcceleration` counts what's been cut out of the other person, at 48,000 to the second, and after a freeze like mine it climbs by about 45,000 over the next few seconds.
+Google Meet, and any other call that runs on WebRTC in Chrome, goes through the same code. To see it on yours, open `chrome://webrtc-internals` in another tab before you join, type `inbound-rtp` into the stats filter and find the audio one. `removedSamplesForAcceleration` counts what's been cut out of the other person, at 48,000 to the second, and after a one second hold it climbs by about 45,000 over the next few seconds.
 
 Last month someone filed a bug on the [selkies remote desktop](https://github.com/selkies-project/selkies/issues/620) about audio that "plays back sped up for a moment, like fast-forwarding a rewound tape".

@@ -2,14 +2,30 @@
 interface Props {
   src: string;
   title: string;
+  folded?: boolean;
 }
 
-const { src, title } = Astro.props;
+const { src, title, folded = false } = Astro.props;
 ---
 
 <figure>
-  <figcaption>{title}</figcaption>
-  <audio controls preload="metadata" {src} {title}><slot /></audio>
+  {
+    folded ? (
+      <details>
+        <summary>{title}</summary>
+        <audio controls preload="none" {src} {title}>
+          <slot />
+        </audio>
+      </details>
+    ) : (
+      <>
+        <figcaption>{title}</figcaption>
+        <audio controls preload="metadata" {src} {title}>
+          <slot />
+        </audio>
+      </>
+    )
+  }
 </figure>
 
 <style>
@@ -27,8 +43,17 @@ const { src, title } = Astro.props;
     width: 100%;
   }
 
-  figcaption {
+  figcaption,
+  summary {
     font-weight: var(--weight-strong);
+  }
+
+  details[open] summary {
+    margin-bottom: var(--space-xs);
+  }
+
+  summary {
+    cursor: pointer;
   }
 
   @media print {

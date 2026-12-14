@@ -1,114 +1,74 @@
 [
  {
   "after": "1 s",
-  "Linus": 925,
-  "Austen": 976,
-  "NASA": 968,
-  "JFK": 938
+  "1 s held": 936,
+  "2 s held": 1946,
+  "3 s held": 2819
  },
  {
   "after": "2 s",
-  "Linus": 925,
-  "Austen": 976,
-  "NASA": 968,
-  "JFK": 938
+  "1 s held": 936,
+  "2 s held": 1946,
+  "3 s held": 2695
  },
  {
   "after": "3 s",
-  "Linus": 712,
-  "Austen": 490,
-  "NASA": 816,
-  "JFK": 876
+  "1 s held": 702,
+  "2 s held": 1704,
+  "3 s held": 2408
  },
  {
   "after": "4 s",
-  "Linus": 472,
-  "Austen": 251,
-  "NASA": 621,
-  "JFK": 790
+  "1 s held": 261,
+  "2 s held": 1264,
+  "3 s held": 2037
  },
  {
   "after": "5 s",
-  "Linus": 349,
-  "Austen": 134,
-  "NASA": 536,
-  "JFK": 765
+  "1 s held": 147,
+  "2 s held": 802,
+  "3 s held": 1540
  },
  {
   "after": "6 s",
-  "Linus": 257,
-  "Austen": 56,
-  "NASA": 308,
-  "JFK": 543
+  "1 s held": 31,
+  "2 s held": 284,
+  "3 s held": 1019
  },
  {
   "after": "7 s",
-  "Linus": 192,
-  "Austen": 42,
-  "NASA": 261,
-  "JFK": 456
+  "1 s held": 16,
+  "2 s held": 178,
+  "3 s held": 642
  },
  {
   "after": "8 s",
-  "Linus": 121,
-  "Austen": 42,
-  "NASA": 236,
-  "JFK": 395
+  "1 s held": 16,
+  "2 s held": 92,
+  "3 s held": 291
  },
  {
   "after": "9 s",
-  "Linus": 72,
-  "Austen": 42,
-  "NASA": 167,
-  "JFK": 348
+  "1 s held": 16,
+  "2 s held": 34,
+  "3 s held": 166
  },
  {
   "after": "10 s",
-  "Linus": 16,
-  "Austen": 42,
-  "NASA": 91,
-  "JFK": 291
+  "1 s held": 16,
+  "2 s held": 34,
+  "3 s held": 39
  },
  {
   "after": "11 s",
-  "Linus": 16,
-  "Austen": 42,
-  "NASA": 35,
-  "JFK": 209
+  "1 s held": 16,
+  "2 s held": 34,
+  "3 s held": 20
  },
  {
   "after": "12 s",
-  "Linus": 16,
-  "Austen": 42,
-  "NASA": 28,
-  "JFK": 193
- },
- {
-  "after": "13 s",
-  "Linus": 16,
-  "Austen": 42,
-  "NASA": 28,
-  "JFK": 172
- },
- {
-  "after": "14 s",
-  "Linus": 15,
-  "Austen": 42,
-  "NASA": 28,
-  "JFK": 129
- },
- {
-  "after": "15 s",
-  "Linus": 12,
-  "Austen": 42,
-  "NASA": 28,
-  "JFK": 119
- },
- {
-  "after": "16 s",
-  "Linus": 9,
-  "Austen": 42,
-  "NASA": 28,
-  "JFK": 80
+  "1 s held": 16,
+  "2 s held": 34,
+  "3 s held": 20
  }
 ]

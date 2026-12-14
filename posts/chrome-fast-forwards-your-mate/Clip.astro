@@ -1,0 +1,65 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  folded?: boolean;
+}
+
+// the words inside a Clip are for the .md copy, the page links the built file
+const { src, title, folded = false } = Astro.props;
+---
+
+<figure>
+  {
+    folded ? (
+      <details>
+        <summary>{title}</summary>
+        <audio controls preload="none" {src} {title}>
+          <a href={src}>Listen to it</a>
+        </audio>
+      </details>
+    ) : (
+      <>
+        <figcaption>{title}</figcaption>
+        <audio controls preload="metadata" {src} {title}>
+          <a href={src}>Listen to it</a>
+        </audio>
+      </>
+    )
+  }
+</figure>
+
+<style>
+  figure {
+    display: grid;
+    gap: var(--space-xs);
+    margin: var(--space-m) 0;
+    padding: var(--space-s);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--panel-shadow);
+  }
+
+  audio {
+    width: 100%;
+  }
+
+  figcaption,
+  summary {
+    font-weight: var(--weight-strong);
+  }
+
+  details[open] summary {
+    margin-bottom: var(--space-xs);
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  @media print {
+    figure {
+      display: none;
+    }
+  }
+</style>

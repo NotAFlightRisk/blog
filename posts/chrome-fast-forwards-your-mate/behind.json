@@ -1,0 +1,74 @@
+[
+ {
+  "after": "1 s",
+  "1 s held": 936,
+  "2 s held": 1946,
+  "3 s held": 2819
+ },
+ {
+  "after": "2 s",
+  "1 s held": 936,
+  "2 s held": 1946,
+  "3 s held": 2695
+ },
+ {
+  "after": "3 s",
+  "1 s held": 702,
+  "2 s held": 1704,
+  "3 s held": 2408
+ },
+ {
+  "after": "4 s",
+  "1 s held": 261,
+  "2 s held": 1264,
+  "3 s held": 2037
+ },
+ {
+  "after": "5 s",
+  "1 s held": 147,
+  "2 s held": 802,
+  "3 s held": 1540
+ },
+ {
+  "after": "6 s",
+  "1 s held": 31,
+  "2 s held": 284,
+  "3 s held": 1019
+ },
+ {
+  "after": "7 s",
+  "1 s held": 16,
+  "2 s held": 178,
+  "3 s held": 642
+ },
+ {
+  "after": "8 s",
+  "1 s held": 16,
+  "2 s held": 92,
+  "3 s held": 291
+ },
+ {
+  "after": "9 s",
+  "1 s held": 16,
+  "2 s held": 34,
+  "3 s held": 166
+ },
+ {
+  "after": "10 s",
+  "1 s held": 16,
+  "2 s held": 34,
+  "3 s held": 39
+ },
+ {
+  "after": "11 s",
+  "1 s held": 16,
+  "2 s held": 34,
+  "3 s held": 20
+ },
+ {
+  "after": "12 s",
+  "1 s held": 16,
+  "2 s held": 34,
+  "3 s held": 20
+ }
+]

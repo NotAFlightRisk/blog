@@ -1,0 +1,39 @@
+---
+interface Props {
+  src: string;
+  title: string;
+}
+
+const { src, title } = Astro.props;
+---
+
+<figure>
+  <figcaption>{title}</figcaption>
+  <audio controls preload="metadata" {src} {title}><slot /></audio>
+</figure>
+
+<style>
+  figure {
+    display: grid;
+    gap: var(--space-xs);
+    margin: var(--space-m) 0;
+    padding: var(--space-s);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--panel-shadow);
+  }
+
+  audio {
+    width: 100%;
+  }
+
+  figcaption {
+    font-weight: var(--weight-strong);
+  }
+
+  @media print {
+    figure {
+      display: none;
+    }
+  }
+</style>

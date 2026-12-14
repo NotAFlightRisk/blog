@@ -5,6 +5,7 @@ interface Props {
   folded?: boolean;
 }
 
+// the words inside a Clip are for the .md copy, the page links the built file
 const { src, title, folded = false } = Astro.props;
 ---
 
@@ -14,14 +15,14 @@ const { src, title, folded = false } = Astro.props;
       <details>
         <summary>{title}</summary>
         <audio controls preload="none" {src} {title}>
-          <slot />
+          <a href={src}>Listen to it</a>
         </audio>
       </details>
     ) : (
       <>
         <figcaption>{title}</figcaption>
         <audio controls preload="metadata" {src} {title}>
-          <slot />
+          <a href={src}>Listen to it</a>
         </audio>
       </>
     )

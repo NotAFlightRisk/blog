@@ -10,28 +10,31 @@ import Clip from './Clip.astro';
 import Waves from './Waves.astro';
 import sent from './clip-sent.mp3';
 import heard from './clip-heard.mp3';
+import both from './clip-both.mp3';
 import behind from './behind.json';
 
-These are the same 16 seconds of Ruth Golding reading [Sherlock Holmes for LibriVox](https://archive.org/details/adventures_sherlock_holmes_rg_librivox). The first is what went into a call. The second is what Chrome played at the other end, after I held the call up for one second, three seconds into the clip.
+This is Linus Torvalds telling you how he says Linux, from [a recording](https://mirrors.edge.kernel.org/pub/linux/kernel/SillySounds/) that's been on kernel.org since 1994, played on a loop down a call. The first clip is what went in. The second is what Chrome played at the other end, after I held the call up for one second, four and a half seconds in. The third is both at once.
 
 <Clip src={sent} title="What went into the call">[Listen to what went in](./clip-sent.mp3)</Clip>
 
 <Clip src={heard} title="What Chrome played at the other end">[Listen to what came out](./clip-heard.mp3)</Clip>
 
+<Clip src={both} title="Both at once">[Listen to both together](./clip-both.mp3)</Clip>
+
 <Waves>
 The top row is what went in, the bottom row what Chrome played. Each dotted line joins the same moment in both, and it leans for as long as the listener's behind.
 </Waves>
 
-The freeze lands in a pause, so at the other end the pause just runs a second long. Then the next sentence starts a second late, and Chrome squeezes it and the ones after into less time until she's back in step. Both clips end on the same word, and nothing she says goes missing.
+He gets through his line once at normal speed, then the call freezes mid-sentence and he stops. When he comes back he's a second behind, and Chrome squeezes the next couple of goes into less time until he's back in step. Played together, that's two Linuses a second apart, sliding back into one. Both clips end on the same word, and nothing he says goes missing.
 
 The usual picture of a glitch is that you lose a few words, and the rest comes through as said. GetStream's [explainer on jitter buffers](https://getstream.io/blog/jitter-buffer-video-calls/) from September says much the same: a packet that "arrives after its slot has already played gets discarded". That's true when the network throws packets away. But networks often hold on to them instead, so the whole second turns up at once, late, and Chrome would rather play it than bin it.
 
-Both ends of each call ran in one headless Chrome 156, with the audio going through a little relay on my machine that sat on every packet for one second, ten seconds into the call, then let them all go. I recorded what went in and what the listener's Chrome played, and lined the two up to find where it had been cut. As well as Golding there's a LibriVox Pride and Prejudice, a NASA podcast and JFK's "ask not" speech on a loop, three calls each, on 12 and 14 December. Every time, Chrome went on to cut 0.87 to 0.96 seconds out of the voice, so nearly all of the late second.
+Both ends of each call ran in one headless Chrome 156, with the audio going through a little relay on my machine that sat on every packet for one second, ten seconds into the call, then let them all go. I recorded what went in and what the listener's Chrome played, and lined the two up to find where it had been cut. As well as Linus there's Ruth Golding reading [Sherlock Holmes for LibriVox](https://archive.org/details/adventures_sherlock_holmes_rg_librivox), a LibriVox Pride and Prejudice, a NASA podcast and JFK's "ask not" speech on a loop, 16 calls in all on 12 and 14 December. Every time, Chrome went on to cut 0.90 to 0.95 seconds out of the voice by its own count, so nearly all of the late second.
 
 ## Catching up takes a while
 
 <Chart type="line" title="How far behind the listener was, in ms" data={behind}>
-Seconds since the held-up second arrived, one call per voice, recorded on 14 December. Each settles a few tens of milliseconds above where it started.
+Seconds since the held-up second arrived, one call per voice, recorded on 14 December. JFK's still 80 ms behind at 16 seconds, and the rest settle within a few tens.
 </Chart>
 
 For the first couple of seconds Chrome just plays everything a second late. It keeps [two seconds' memory](https://webrtc.googlesource.com/src/+/HEAD/modules/audio_coding/neteq/decision_logic.cc) of how late packets have been, and won't speed up while the late second is still in it. Then it cuts until it's nearly live again. The Austen reading was 90% of the way back after 5 seconds, and JFK took 15 or 16.
@@ -48,7 +51,7 @@ Play a recording 1.3 times faster and the pitch goes up by over a third of an oc
 
 That's because it never speeds anything up. A voice is a wobble that repeats a hundred or so times a second, and [`accelerate.cc`](https://webrtc.googlesource.com/src/+/HEAD/modules/audio_coding/neteq/accelerate.cc) looks for a stretch where one wobble looks like the next. When it finds one, it cuts a wobble or a few out, up to 15 milliseconds' worth, and blends the join. Catching up on one second took roughly 60 to 95 of those cuts.
 
-The steady, repeating bits of a voice are its vowels, so that's mostly where the cuts went. On three of the voices, 80% to 98% of the cuts in speech landed on voiced sound, which is only 50% to 67% of what they said. The Austen recording lined up too badly to tell.
+The steady, repeating bits of a voice are its vowels, so that's mostly where the cuts went. On four of the voices, 75% to 98% of the cuts in speech landed on voiced sound, which is only 50% to 67% of what they said. The Austen recording lined up too badly to tell.
 
 ## Only late packets get caught up
 

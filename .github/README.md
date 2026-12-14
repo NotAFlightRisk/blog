@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/chrome-fast-forwards-your-mate/"><img src="https://blog.peng.ly/_astro/og.BFhZV78h.png" alt="After a call freezes, Chrome plays your mate back fast" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/chrome-fast-forwards-your-mate/">After a call freezes, Chrome plays your mate back fast</a></b><br />
+      When the network holds up a call, the words aren't lost. Chrome plays them late, then trims tiny slices out of the voice until it's caught up, at up to 1.5 times normal speed.<br />
+      <sub>14 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/webrtc/">#webrtc</a> <a href="https://blog.peng.ly/tags/chrome/">#chrome</a> <a href="https://blog.peng.ly/tags/networking/">#networking</a> <a href="https://blog.peng.ly/tags/webdev/">#webdev</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/blogspot-outlives-your-own-domain/"><img src="https://blog.peng.ly/_astro/og.BCam68o2.png" alt="Old Blogspot links outlived the ones on personal domains" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>24 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/python/">#python</a> <a href="https://blog.peng.ly/tags/pillow/">#pillow</a> <a href="https://blog.peng.ly/tags/django/">#django</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/proxies-cannot-count-parts/"><img src="https://blog.peng.ly/_astro/og.D_6qnupF.png" alt="PHP says to count form parts at the proxy. It can't" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/proxies-cannot-count-parts/">PHP says to count form parts at the proxy. It can't</a></b><br />
-      PHP's advice for PHP2Shell is to cap form fields, parts and headers at the proxy. nginx, Apache, Caddy, HAProxy and Traefik can't, and Apache skips php-fpm.<br />
-      <sub>23 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/php/">#php</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/nginx/">#nginx</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 60 posts are in the archive](https://blog.peng.ly/archive/)
+[All 61 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

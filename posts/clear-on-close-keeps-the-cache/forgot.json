@@ -1,0 +1,22 @@
+[
+  {
+    "Browser": "Chromium",
+    "Cookie": false,
+    "Old ID": false
+  },
+  {
+    "Browser": "Chromium, clear on close",
+    "Cookie": true,
+    "Old ID": false
+  },
+  {
+    "Browser": "Plus the cache policy",
+    "Cookie": true,
+    "Old ID": true
+  },
+  {
+    "Browser": "Firefox, clear on close",
+    "Cookie": true,
+    "Old ID": true
+  }
+]

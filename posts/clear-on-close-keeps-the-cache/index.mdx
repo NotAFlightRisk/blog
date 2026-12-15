@@ -1,0 +1,83 @@
+---
+title: Chrome clears cookies on close, and the cache puts them back
+description: Chrome's setting to delete site data when you close it leaves the HTTP cache alone, and Alibaba's analytics uses that to hand your old ID back. Firefox's version doesn't.
+date: 2026-12-15
+tags: [privacy, chrome, security, browsers]
+---
+
+import Matrix from '../../src/components/mdx/Matrix.astro';
+import Steps from '../../src/components/mdx/Steps.astro';
+import forgot from './forgot.json';
+
+My own [privacy guide](https://awesomeprivacy.peng.ly/guides/browser-privacy/#clear-on-close) tells Chrome users to dig into Site settings and pick "Delete data sites have saved to your device when you close all windows". Google's [help page](https://support.google.com/chrome/answer/14114868) says sites are then "less likely to remember you from one visit to the next", and as far as cookies go, that's true. Close every window and they're gone.
+
+The HTTP cache stays, though, and that's enough for a site to put the cookie back. I turned the setting on in Chromium 156 (the open-source base of Chrome, with the same code for this), went to Alibaba's wholesale site [1688.com](https://www.1688.com/), quit the browser, opened it again and went back. With no cookie left to send, the browser asked Alibaba's stats server for this:
+
+```http
+GET https://log.mmstat.com/eg.js
+If-None-Match: "36unI21sWWICAcb0lvBdYz+Z"
+```
+
+And got this:
+
+```http
+HTTP/2 200
+etag: "36unI21sWWICAcb0lvBdYz+Z"
+stag: 0
+set-cookie: cna=36unI21sWWICAcb0lvBdYz+Z; expires=Fri, 12-Dec-36 04:11:37 GMT; ...
+```
+
+That string is an ID Alibaba gave me on my first visit, before I closed anything. Now it's back in a cookie that runs to 2036, and going by every other answer I got from it, `stag: 0` is how the server marks an ID it's brought back.
+
+## The cache is a second cookie jar
+
+When a server sends a file, it can tag it with an ETag, a label for that version of the file, often a hash of what's in it. The browser keeps the file and the tag in its cache, and the next time it wants the file it sends the tag back in `If-None-Match`, so the server can say "not modified" rather than send the whole thing again.
+
+Nothing says what the label has to be, though. Give every visitor a different tag, and each browser with the file cached sends its own ID back every time it asks for the file. It's an old trick: a Berkeley study [caught KISSmetrics using it](https://ashkansoltani.org/2011/08/11/respawn-redux-flash-cookies/) in 2011 to bring back cookies people had deleted.
+
+So a setting that deletes site data on close needs to clear the cache too, or it's only throwing away one copy of the ID. Chrome's doesn't. When the last window closes, [the code that does the deleting](https://github.com/chromium/chromium/blob/48f273beb0511bfdd6f5d6d86b8c0b18a2b33f36/chrome/browser/sessions/session_data_deleter.cc) clears local storage, IndexedDB, service workers and the rest of each forgotten site's storage, then its cookies, then a few newer bits like trust tokens and compression dictionaries. The HTTP cache isn't any of those. (There's a "cache storage" on the list, but that's the one service workers use, not the browser's own.)
+
+To check that's really how it plays out, I made a tiny site that gives each new browser a random ID as the ETag on a script, and logged what came back. Each setting got three visits, with the browser quit properly in between:
+
+<Matrix title="Forgotten after a restart" data={forgot}>
+A tick means the site never saw it again. Chromium 156 and Firefox ESR 153, 15 December.
+</Matrix>
+
+I tried "Continue where you left off" too, since that one keeps some cookies across a restart, and it made no difference to the ETag. Firefox's "Clear cookies and site data every time you close Firefox" box [switches on its cache clearing too](https://github.com/mozilla-firefox/firefox/blob/67ab82195465fd5573f65164595f8f641ee8f2a1/browser/components/preferences/config/privacy.mjs), so it sent nothing back.
+
+## Alibaba's analytics does it
+
+A trick that works on my own little site doesn't mean anyone uses it, so I went looking. I took the homepages of the 300 biggest sites on the [Tranco list](https://tranco-list.eu/), plus 38 common tracking tags, and fetched the 4,037 links I could pull out of them twice each, with no cookies. Only one clearly gave every visitor its own ETag and recognised it when it came back: Alibaba's `eg.js`. So it's one company, as far as I can see, but a big one.
+
+`eg.js` is there for aplus, the analytics script on Alibaba's sites, and this is how the two fit together:
+
+<Steps>
+1. aplus looks for its `cna` cookie. If there isn't one, it loads `log.mmstat.com/eg.js`.
+2. `eg.js` is one line, `goldlog.Etag="<your ID>"`, and its ETag is the same ID. It's marked `no-cache`, which means the browser keeps it but checks with the server before each use.
+3. aplus saves the ID as the site's `cna` cookie, and a copy in localStorage under `__ETAG__CNA__ID__`.
+4. Chrome's setting deletes the cookie and the localStorage copy when you close it, and leaves `eg.js` in the cache. On your next visit there's no cookie, so aplus asks for `eg.js` again, the browser sends your old ID in `If-None-Match`, and the server hands it back for aplus to save all over again.
+</Steps>
+
+The server isn't just repeating whatever it's sent. An ID it had given me the afternoon before came back with `stag: 0` and the cookie set again, while one I'd made up got a brand new ID and `stag: 4`.
+
+It's on Taobao as well as 1688. Youku and Alibaba Cloud only ask for `eg.js` with a random query string on the end, which skips the cache, so nothing comes back that way there. 1688 sends one of those too, alongside the plain one, and the page's cookie doesn't always end up with the old ID: after one restart it did, and after the other it got a new one. The server was sent my old ID both times, though, and that's the bit that matters.
+
+A [cookie policy on Alibaba's terms site](https://terms.alicdn.com/legal-agreement/terms/privacy_other/20260818114459431/20260818114459431.html), for a supplier platform called SkyVendor, files the localStorage copy under strictly necessary, for caching "the cna client ID and the ETag cache validation value" (my translation).
+
+## Only the same site, mind
+
+Chrome [splits its cache by the site you're on](https://developer.chrome.com/blog/http-cache-partitioning), so 1688's copy of `eg.js` only tells Alibaba it's you while you're on 1688. It doesn't follow you to Taobao or anywhere else. And a site that really wants to know it's you can fingerprint your browser anyway. Still, remembering you from one visit to the next is the exact thing this setting is meant to stop, and the cache lets a site do it.
+
+## Clearing the cache too
+
+Chrome hasn't got a box for clearing the cache on close ([someone asked for a way](https://issues.chromium.org/issues/478409720) back in January), but it does have a [policy](https://chromeenterprise.google/policies/#ClearBrowsingDataOnExitList). On Linux, save this as `/etc/opt/chrome/policies/managed/clear-cache.json`, or in `/etc/chromium/policies/managed/` for Chromium:
+
+```json
+{
+  "ClearBrowsingDataOnExitList": [
+    "cached_images_and_files"
+  ]
+}
+```
+
+The policy page shows how to set it on other systems, and says it only clears things when Chrome closes properly, so not after a crash. With it set, my test site never saw an old ID again, and Alibaba handed me a new one on every visit. Settings will also tell you your browser is managed by your organisation, which is you.

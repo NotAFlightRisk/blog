@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/clear-on-close-keeps-the-cache/"><img src="https://blog.peng.ly/_astro/og.Y7LwIQkc.png" alt="Chrome clears cookies on close, and the cache puts them back" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/clear-on-close-keeps-the-cache/">Chrome clears cookies on close, and the cache puts them back</a></b><br />
+      Chrome's setting to delete site data when you close it leaves the HTTP cache alone, and Alibaba's analytics uses that to hand your old ID back. Firefox's version doesn't.<br />
+      <sub>15 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/chrome/">#chrome</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/browsers/">#browsers</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/chrome-fast-forwards-your-mate/"><img src="https://blog.peng.ly/_astro/og.BFhZV78h.png" alt="After a call freezes, Chrome plays your mate back fast" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>25 October 2026 · 4 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/mcp/">#mcp</a> <a href="https://blog.peng.ly/tags/javascript/">#javascript</a> <a href="https://blog.peng.ly/tags/python/">#python</a> <a href="https://blog.peng.ly/tags/npm/">#npm</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/pillow-formats-allowlist/"><img src="https://blog.peng.ly/_astro/og.CD4PLkP1.png" alt="Pillow will open your avatar.png as a Photoshop file" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/pillow-formats-allowlist/">Pillow will open your avatar.png as a Photoshop file</a></b><br />
-      Pillow picks the decoder from a file's bytes, not its name. An allowlist keeps out 18 of 24 upload-reachable bugs from this year's flood, but not the two worst.<br />
-      <sub>24 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/python/">#python</a> <a href="https://blog.peng.ly/tags/pillow/">#pillow</a> <a href="https://blog.peng.ly/tags/django/">#django</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 61 posts are in the archive](https://blog.peng.ly/archive/)
+[All 62 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

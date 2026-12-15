@@ -3,7 +3,7 @@ export const site = {
   url: 'https://blog.peng.ly',
   home: { name: 'Peng.ly', url: 'https://peng.ly' },
   author: {
-    name: 'Iain',
+    name: 'Pengly',
     handle: 'NotAFlightRisk',
     url: 'https://peng.ly/about',
     github: 'https://github.com/NotAFlightRisk',

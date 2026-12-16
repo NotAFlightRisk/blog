@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/ai-fake-customers-are-real-people/"><img src="https://blog.peng.ly/_astro/og.AP1kkFek.png" alt="AI's favourite fake customers are twelve real people" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/ai-fake-customers-are-real-people/">AI's favourite fake customers are twelve real people</a></b><br />
+      Ask Claude or GPT for testimonials with Unsplash photos and nearly every face comes from the same dozen. One of them was on twenty bank sites in a single day.<br />
+      <sub>16 December 2026 · 6 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/webdev/">#webdev</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/clear-on-close-keeps-the-cache/"><img src="https://blog.peng.ly/_astro/og.Y7LwIQkc.png" alt="Chrome clears cookies on close, and the cache puts them back" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>26 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/github/">#github</a> <a href="https://blog.peng.ly/tags/dependabot/">#dependabot</a> <a href="https://blog.peng.ly/tags/npm/">#npm</a> <a href="https://blog.peng.ly/tags/python/">#python</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/cached-mcp-servers-ask-npm-first/"><img src="https://blog.peng.ly/_astro/og.Qk5Lwe7-.png" alt="Your cached MCP server still asks npm first" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/cached-mcp-servers-ask-npm-first/">Your cached MCP server still asks npm first</a></b><br />
-      Pinning your MCP server doesn't stop npx asking npm on every launch. When npm's down, it waits 70 seconds, and Claude gives up at 30.<br />
-      <sub>25 October 2026 · 4 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/mcp/">#mcp</a> <a href="https://blog.peng.ly/tags/javascript/">#javascript</a> <a href="https://blog.peng.ly/tags/python/">#python</a> <a href="https://blog.peng.ly/tags/npm/">#npm</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 62 posts are in the archive](https://blog.peng.ly/archive/)
+[All 63 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

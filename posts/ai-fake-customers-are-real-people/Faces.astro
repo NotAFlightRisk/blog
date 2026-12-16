@@ -1,15 +1,20 @@
-<!-- a list of portraits, each item a photo then the names it got -->
-<div class="faces">
+---
+const { small = false } = Astro.props;
+---
+
+<!-- a list of portraits, small squeezes them into a grid of thumbnails -->
+<div class:list={['faces', { small }]}>
   <slot />
 </div>
 
 <style>
   .faces {
+    --face: 9rem;
     margin-block: var(--space-xl);
 
     & :global(ul) {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--face)), 1fr));
       gap: var(--space-l) var(--space-m);
       margin: 0;
       padding: 0;
@@ -33,7 +38,7 @@
     & :global(img) {
       display: block;
       width: 100%;
-      max-width: 9rem;
+      max-width: var(--face);
       height: auto;
       aspect-ratio: 1;
       margin-bottom: var(--space-xs);
@@ -48,6 +53,25 @@
       font-weight: var(--weight-title);
       letter-spacing: var(--tracking-title);
       line-height: var(--leading-title);
+    }
+
+    &.small {
+      --face: 5rem;
+      container-type: inline-size;
+
+      & :global(ul) {
+        --cols: 4;
+        grid-template-columns: repeat(var(--cols), minmax(0, var(--face)));
+        gap: var(--space-m);
+
+        @container (min-width: 30rem) {
+          --cols: 6;
+        }
+      }
+
+      & :global(img) {
+        margin-bottom: 0;
+      }
     }
   }
 </style>

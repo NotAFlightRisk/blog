@@ -6,12 +6,12 @@ tags: [ai, privacy, security, webdev]
 ---
 
 import Waffle from '../../src/components/mdx/Waffle.astro';
+import Faces from './Faces.astro';
 import faces from './faces.json';
 
 Yesterday, between twenty past nine and twenty to five, the same man turned up on the home pages of twenty banks and money firms. One of them had registered its web address less than two hours before.
 
-He doesn't work at any of them. He's a portrait on Unsplash, the free stock photo site, and this morning Claude Opus made him "James Okafor", a happy client of an estate agent who sold his house in nine days. I'll call him the banker. He's one of twelve faces that AI models reach for nearly every time you ask for testimonials with Unsplash photos, and those twelve people are now fake customers and fake staff all over the web. I'm not showing any of them here, for obvious reasons.
-
+He doesn't work at any of them. He's a portrait on Unsplash, the free stock photo site, and this morning Claude Opus made him "James Okafor", a happy client of an estate agent who sold his house in nine days. I'll call him the banker. He's one of twelve faces that AI models reach for nearly every time you ask for testimonials with Unsplash photos, and those twelve people are now fake customers and fake staff all over the web.
 ## Four faces do most of the work
 
 This morning I asked Claude Haiku, Sonnet and Opus 5.5, and GPT-5.6 through Codex, for the same four things: reviews for a dental clinic, testimonials for a software company, a team page for an accountancy firm and reviews for an estate agent, each with photos from Unsplash. Claude had no tools and Codex was told not to search the web, so every photo address came from memory.
@@ -20,7 +20,29 @@ This morning I asked Claude Haiku, Sonnet and Opus 5.5, and GPT-5.6 through Code
   A square per photo, from Claude Haiku, Sonnet and Opus 5.5 and GPT-5.6, on 16 December 2026.
 </Waffle>
 
-Out of 68 photos, 63 were from the same twelve portraits, and just four of those made up 51. It was the same story when I first tried it in November.
+Out of 68 photos, 63 were from the same twelve portraits, and just four of those made up 51. It was the same story when I first tried it in November. These are the four, with the names Claude and GPT gave them across all my runs since then. The banker's second.
+
+<Faces>
+
+- ![A laughing woman with long dark hair, red lipstick and a red jumper](./photo-1494790108377.jpg)
+
+  **Sarah Mitchell** 15 times, otherwise Priya Raman, Maya Chen, Margaret Ellison or Olivia Bennett
+
+- ![A smiling man with short dark hair and a beard, in a white T-shirt](./photo-1507003211169.jpg)
+
+  **James Okafor** five times, James Carter three, then David Chen, Tom Hartley or Leo Martins
+
+- ![A young woman with a red-brown bob, in front of a blurred lake](./photo-1438761681033.jpg)
+
+  **Priya Raman** three times, Priya Shah and Priya Patel twice, then Emily Chen, Elena Novak or Sophie Laurent
+
+- ![A man with dark hair in a grey jumper and a collared shirt, smiling slightly](./photo-1500648767791.jpg)
+
+  **Daniel Okafor** three times, Daniel Brooks and David Okafor twice, then James Carter, Marcus Bell or Tom Reilly
+
+</Faces>
+
+The names stick almost as well as the faces. Both women have been Priya Raman, both men have been James Carter, and the men share the Okafors between them. Yes, I'm using their photos too, but at least here they're not vouching for anyone.
 
 Opus is the funny one, because it knows. All four times, it left a note saying the people were placeholders to swap for real ones, and then it used them anyway. This is the one above its estate agent reviews:
 

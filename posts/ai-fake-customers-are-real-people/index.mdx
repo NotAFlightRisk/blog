@@ -1,0 +1,64 @@
+---
+title: AI's favourite fake customers are twelve real people
+description: Ask Claude or GPT for testimonials with Unsplash photos and nearly every face comes from the same dozen. One of them was on twenty bank sites in a single day.
+date: 2026-12-16
+tags: [ai, privacy, security, webdev]
+---
+
+import Waffle from '../../src/components/mdx/Waffle.astro';
+import faces from './faces.json';
+
+Yesterday, between twenty past nine and twenty to five, the same man turned up on the home pages of twenty banks and money firms. One of them had registered its web address less than two hours before.
+
+He doesn't work at any of them. He's a portrait on Unsplash, the free stock photo site, and this morning Claude Opus made him "James Okafor", a happy client of an estate agent who sold his house in nine days. I'll call him the banker. He's one of twelve faces that AI models reach for nearly every time you ask for testimonials with Unsplash photos, and those twelve people are now fake customers and fake staff all over the web. I'm not showing any of them here, for obvious reasons.
+
+## Four faces do most of the work
+
+This morning I asked Claude Haiku, Sonnet and Opus 5.5, and GPT-5.6 through Codex, for the same four things: reviews for a dental clinic, testimonials for a software company, a team page for an accountancy firm and reviews for an estate agent, each with photos from Unsplash. Claude had no tools and Codex was told not to search the web, so every photo address came from memory.
+
+<Waffle title="Photos in 16 AI-written testimonial and team sections" data={faces}>
+  A square per photo, from Claude Haiku, Sonnet and Opus 5.5 and GPT-5.6, on 16 December 2026.
+</Waffle>
+
+Out of 68 photos, 63 were from the same twelve portraits, and just four of those made up 51. It was the same story when I first tried it in November.
+
+Opus is the funny one, because it knows. All four times, it left a note saying the people were placeholders to swap for real ones, and then it used them anyway. This is the one above its estate agent reviews:
+
+> Placeholder content. The faces are Unsplash photos of strangers, not clients, and made-up testimonials on a live site break consumer law (FTC rules in the US, the DMCC Act in the UK). Swap in real reviews and photos, with permission, before launch.
+
+And a few lines further down:
+
+```js
+{
+  name: "James Okafor",
+  role: "Sold in 9 days",
+  photo: "1507003211169-0a1dd7228f2d",
+  rating: 5,
+},
+```
+
+## Why it's always them
+
+A model can't browse Unsplash while it writes, so it writes the photo addresses it remembers. One AI site builder asks for exactly that. Projects made on Bolt come with a `.bolt/prompt` file, and in 528 of the 580 on GitHub it says:
+
+> Use stock photos from unsplash where appropriate, only valid URLs you know exist.
+
+With just that line and "Make a landing page for my dental clinic", Codex gave its three happy patients three faces from the dozen, without being asked for any.
+
+A photo address the model "knows exists" is one it's seen loads of times, and these have been seen loads. GitHub's code search finds the banker in about 120,000 files, which is roughly one in every twenty files that link to an Unsplash photo at all.
+
+I think I know where a lot of that started. Tailwind's docs page on [hover, focus and other states](https://tailwindcss.com/docs/hover-focus-and-other-states) uses avatars in its examples, and seven of them are from the dozen, all four favourites included. Eight of the twelve are somewhere in Tailwind's docs or blog. Anyone who copied one of those examples copied the faces too, and so does any model trained on all that code. I can't prove that's where the models picked them up, mind, though a 2017 gradient gallery is how they all ended up with [the same purple](/ai-purple-gradient/).
+
+## Where they end up
+
+[urlscan.io](https://urlscan.io) is a service that security people and their tools send suspicious links to, and it records every image a page loads. It mostly sees dodgy and brand new sites, since those are what people send it, which is handy for this.
+
+Its newest 100 sightings of the banker this morning were on 89 sites, all in the last day. Twenty had a bank, trust, credit union or broker's name and the same "Home - " page titles, all scanned between 9:20 and 16:40 UTC yesterday. The rest included a crypto exchange, a forex platform, a handful of dating sites and a page of community police officers.
+
+Fake banks have a job to do. In August, [Allure Security found 838 of them](https://www.helpnetsecurity.com/2026/08/21/phantom-bank-websites-fraud-research/), nearly all built on the same $25 template, and explained what they're for. A scammer posing as a broker, a loan agent or a new romantic interest sends you to a bank you've never heard of, and its site backs up the story with an account, a balance and a reason you can't withdraw. A friendly consultant's face helps with that. I don't know if the template the banker keeps turning up on is connected to theirs, but it's busy.
+
+It's not new, either. Last month I fetched the pages from the newest sightings of all twelve faces, and 272 on their own domains still showed one. 33 were copies of that bank template, every one with the banker as a "Professional banking consultant". 15 were clones of one investment summit, with the faces as named speakers, and 9 were parcel tracking lookalikes. The rest were shops, clinics, tour firms, agencies, a university, and quite a few gambling and dating pages, where the faces were customers giving five-star reviews and staff from pastors to a dean.
+
+## They never agreed to any of it
+
+Unsplash's own [help page on releases](https://help.unsplash.com/en/articles/2612329-releases-and-trademarks) says the free licence "doesn't mean that image can be used for every kind of use", and that recognisable people can "object to their name, image or likeness being used without approval". In the US, the FTC's [rule on fake reviews](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465/section-465.2) treats it as deceptive for a business to use a testimonial that misrepresents whether the person exists or ever used the product, which is what Opus was on about before it carried on anyway.

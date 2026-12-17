@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/restic-cant-find-nas-local/"><img src="https://blog.peng.ly/_astro/og.DxE22imp.png" alt="Why restic can't find nas.local when ping can" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/restic-cant-find-nas-local/">Why restic can't find nas.local when ping can</a></b><br />
+      Go tools downloaded from GitHub skip Avahi, so .local names fail where Debian's builds of the same tools work. One small systemd-resolved file fixes them all.<br />
+      <sub>17 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/linux/">#linux</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a> <a href="https://blog.peng.ly/tags/networking/">#networking</a> <a href="https://blog.peng.ly/tags/go/">#go</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/ai-fake-customers-are-real-people/"><img src="https://blog.peng.ly/_astro/og.AP1kkFek.png" alt="AI's favourite fake customers are twelve real people" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>27 October 2026 · 4 min read · <a href="https://blog.peng.ly/tags/home-assistant/">#home-assistant</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/iot/">#iot</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/advisories-wait-unless-youre-big/"><img src="https://blog.peng.ly/_astro/og.CbdSOcRb.png" alt="Unless your package is huge, your advisory waits" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/advisories-wait-unless-youre-big/">Unless your package is huge, your advisory waits</a></b><br />
-      It's now taking months for Dependabot and npm audit to flag known vulnerabilities, unless the package is one of the giants.<br />
-      <sub>26 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/github/">#github</a> <a href="https://blog.peng.ly/tags/dependabot/">#dependabot</a> <a href="https://blog.peng.ly/tags/npm/">#npm</a> <a href="https://blog.peng.ly/tags/python/">#python</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 63 posts are in the archive](https://blog.peng.ly/archive/)
+[All 64 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

@@ -1,0 +1,118 @@
+---
+title: Why restic can't find nas.local when ping can
+description: Go tools downloaded from GitHub skip Avahi, so .local names fail where Debian's builds of the same tools work. One small systemd-resolved file fixes them all.
+date: 2026-12-17
+tags: [linux, self-hosting, networking, go]
+---
+
+import Lookups from './Lookups.astro';
+
+Same machine, same NAS, a few seconds apart:
+
+```
+$ ping -c1 nas.local
+PING nas.local (10.89.0.1) 56(84) bytes of data.
+64 bytes from 10.89.0.1: icmp_seq=1 ttl=64 time=0.122 ms
+
+$ restic -r rest:http://nas.local:8000/repo/ --insecure-no-password snapshots
+Stat(<config/>) returned error, retrying after 693.771372ms:
+Head "http://:***@nas.local:8000/repo/config": dial tcp:
+lookup nas.local on 127.0.0.53:53: server misbehaving
+```
+
+The "machine" is a Debian 13 container with Avahi and systemd-resolved set up like Ubuntu's, and the NAS is another container announcing itself as `nas.local`, both on my one box. The restic that failed is 0.20.0 from its GitHub releases page. Debian's own restic, on the same machine, lists the snapshot on the NAS like nothing's wrong.
+
+The NAS is fine, and so is restic, sort of. The difference is how each copy was built, and nearly every Go tool you'd download from a releases page is built the way that can't see `.local` names.
+
+## Two ways to look up a name
+
+When ping wants an address, it asks glibc, and glibc works down the `hosts:` line in `/etc/nsswitch.conf`. On a Debian or Ubuntu desktop with Avahi, that line looks like this:
+
+```
+hosts: files mdns4_minimal [NOTFOUND=return] dns
+```
+
+So a name ending in `.local` goes to nss-mdns, which asks Avahi, which shouts the question across your network and waits for the NAS to answer. That's mDNS, and normal DNS never gets a look in.
+
+Go has its own resolver, written in Go, which reads `/etc/hosts` and `/etc/resolv.conf` and talks plain DNS. It doesn't do mDNS, and Go's own source says so. If a program's built with cgo (Go's bridge to C), Go reads `nsswitch.conf` too, spots the mdns entry and hands `.local` names over to glibc:
+
+```go title="src/net/conf.go"
+// Per RFC 6762, the ".local" TLD is special. And
+// because Go's native resolver doesn't do mDNS or
+// similar local resolution mechanisms, assume that
+// libc might (via Avahi, etc) and use cgo.
+return hostLookupCgo, dnsConf
+```
+
+Build it with `CGO_ENABLED=0` and there's no glibc to hand over to. You get one static file that runs on any Linux, which is exactly why release builds do it, and `.local` names go to whichever DNS server `resolv.conf` names. On Ubuntu that's systemd-resolved at `127.0.0.53`, which has its own mDNS switched off, so it answers with an error and Go calls that "server misbehaving".
+
+<Lookups>
+- **ping, or Debian's restic**
+  - glibc reads `nsswitch.conf`
+  - nss-mdns asks Avahi
+  - Avahi asks the network
+  - `nas.local` is 10.89.0.1
+- **restic from GitHub**
+  - Go reads `resolv.conf`
+  - It asks resolved at `127.0.0.53`
+  - resolved has mDNS off
+  - "server misbehaving"
+</Lookups>
+
+A stock Debian desktop doesn't run resolved at all, so there the question goes to whichever DNS server your network handed out, usually the router, which won't know the name either unless you've told it. And Go's switch for forcing the C path doesn't help, because a static build hasn't got one. Here it is on a tiny Go program of mine, built the same way:
+
+```
+$ GODEBUG=netdns=cgo+1 ./lookup nas.local
+go package net: ignoring GODEBUG=netdns=cgo as the binary was
+compiled without support for the cgo resolver
+FAIL lookup nas.local on 127.0.0.53:53: server misbehaving
+```
+
+## Which copies can see it
+
+I downloaded the latest 64-bit Linux release of 17 Go tools you'd find on a homelab box, like rclone, Tailscale, Caddy, Syncthing, Traefik and kubectl, and read how each one was built with `go version -m`. Every one is static and uses Go's own resolver. Tailscale and Syncthing do use cgo for other things, but they're built with the `netgo` tag, which keeps names on Go's resolver anyway.
+
+Debian packages seven of those 17, and builds all seven from source with cgo on and no `netgo`, so they ask glibc like ping does. I ran Debian's restic and rclone against the NAS to be sure, and both found it.
+
+The catch is that Debian's copies are old. Its rclone is 1.60.1, from November 2022, while rclone's own is on 1.76.1. And a vendor's apt repo isn't the same as Debian's: the gh and Tailscale packages from their own repos are the same static binaries as the downloads. To tell what you've got, ask `file`:
+
+```
+$ file -L $(command -v gh)
+/usr/bin/gh: ELF 64-bit LSB executable, x86-64, version 1 (SYSV),
+statically linked, Go BuildID=...
+```
+
+Every Go binary I found that says "statically linked" was on Go's own resolver, so that's a quick tell. To be sure, `go version -m` on the file shows `CGO_ENABLED` and any `netgo` tag.
+
+## The obvious fix does nothing
+
+systemd-resolved can do mDNS itself. With `MulticastDNS=resolve` it looks `.local` names up without announcing anything, so Avahi still does the announcing. On Ubuntu, every static binary already sends its questions to resolved at `127.0.0.53`, so that one setting fixes all of them at once.
+
+The obvious place for it is `/etc/systemd/resolved.conf`. I put it there, and restic still said "server misbehaving". `resolvectl status` still showed `-mDNS`, because Debian 13 and Ubuntu 26.04 ship this:
+
+```ini title="/usr/lib/systemd/resolved.conf.d/00-disable-mdns.conf"
+[Resolve]
+MulticastDNS=no
+```
+
+Files in a `resolved.conf.d` folder beat the main `resolved.conf`, whatever it says. Debian [added this one in April 2025](https://metadata.ftp-master.debian.org/changelogs/main/s/systemd/stable_systemd-resolved.NEWS), and Ubuntu 26.04 has it too.
+
+## A drop-in does it
+
+So the setting has to go in a drop-in as well, with a name that sorts after `00`:
+
+```sh
+sudo mkdir -p /etc/systemd/resolved.conf.d
+printf '[Resolve]\nMulticastDNS=resolve\n' |
+  sudo tee /etc/systemd/resolved.conf.d/99-mdns.conf
+sudo systemctl restart systemd-resolved
+resolvectl status | grep mDNS
+```
+
+Now `resolvectl status` says `mDNS=resolve`, and the GitHub restic lists the snapshot same as Debian's. On a stock Debian desktop you'll need `sudo apt install systemd-resolved` first, and that's a bigger change than it sounds: it swaps `/etc/resolv.conf` for a link to resolved's stub, so all your DNS goes through resolved from then on. It also brings the same `00` file with it.
+
+Debian's [own advice](https://metadata.ftp-master.debian.org/changelogs/main/s/systemd/stable_systemd-resolved.NEWS) for Debian 13 is to blank out that file instead, which turns resolved's mDNS fully on, answering as well as asking. That's the setup in a [CachyOS bug](https://github.com/CachyOS/CachyOS-Settings/issues/284), where resolved and Avahi kept clashing over the laptop's own address, and Avahi changed the laptop's `.local` name 32 times in 15 days. With `MulticastDNS=resolve` it didn't change once in the 8 days after. On my containers, Avahi grumbles that there's "another mDNS stack running on this host", then carries on announcing, and with resolved and Avahi both asking at the same moment, both found the NAS every time.
+
+Two side effects. resolved also hands back the NAS's IPv6 link-local address without the network interface on the end, so `getent hosts nas.local` now prints an `fe80::` address you can't use. Go tries it, fails straight away and moves on to the IPv4 one. And anything on your network can answer a `.local` question, so every static tool now trusts those answers like ping already did. Worth remembering before you point one at `nas.local` with a password.
+
+Or skip mDNS and give the NAS a name in your router's DNS. [RFC 8375](https://www.rfc-editor.org/rfc/rfc8375) set `home.arpa` aside for exactly that, and plain DNS is the one thing every build can do.

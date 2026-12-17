@@ -1,0 +1,76 @@
+<!-- a list of lookups, each drawn as a column of steps from the app down to its answer -->
+<div class="lookups">
+  <slot />
+</div>
+
+<style>
+  .lookups {
+    margin-block: var(--space-xl);
+
+    & > :global(ul) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: var(--space-xl) var(--space-l);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    & :global(li) {
+      margin: 0;
+    }
+
+    & > :global(ul > li) {
+      display: grid;
+      align-content: start;
+      gap: var(--space-s);
+    }
+
+    & :global(strong) {
+      font-size: var(--text-large);
+      font-weight: var(--weight-title);
+      letter-spacing: var(--tracking-title);
+      line-height: var(--leading-title);
+    }
+
+    & :global(li ul) {
+      display: grid;
+      gap: var(--space-l);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    & :global(li li) {
+      position: relative;
+      padding: var(--space-xs) var(--space-s);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-size: var(--text-small);
+      line-height: var(--leading);
+    }
+
+    & :global(li li + li)::before {
+      content: '\2193' / '';
+      position: absolute;
+      inset: calc(-1 * var(--space-l)) 0 100%;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+    }
+
+    & :global(li li:last-child) {
+      border-width: 2px;
+      font-weight: var(--weight-strong);
+    }
+
+    & :global(ul > li:first-child li:last-child) {
+      border-color: var(--good);
+    }
+
+    & :global(ul > li:last-child li:last-child) {
+      border-color: var(--danger);
+    }
+  }
+</style>

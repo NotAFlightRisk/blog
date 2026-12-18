@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/did-anyone-vote-for-the-em-dash/"><img src="https://blog.peng.ly/_astro/og.DMoLpu3s.png" alt="Did anyone actually vote for the em dash?" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/did-anyone-vote-for-the-em-dash/">Did anyone actually vote for the em dash?</a></b><br />
+      Sam Altman says ChatGPT got its em dashes because users liked them. In over 100,000 blind chatbot votes, dashy answers do win, but it's the model and the length doing the winning.<br />
+      <sub>18 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/llm/">#llm</a> <a href="https://blog.peng.ly/tags/chatgpt/">#chatgpt</a> <a href="https://blog.peng.ly/tags/data/">#data</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/restic-cant-find-nas-local/"><img src="https://blog.peng.ly/_astro/og.DxE22imp.png" alt="Why restic can't find nas.local when ping can" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>28 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/github/">#github</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/home-assistant-cloud-drop/"><img src="https://blog.peng.ly/_astro/og.CvnnXEtN.png" alt="Home Assistant's cloud drop is mostly one version check" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/home-assistant-cloud-drop/">Home Assistant's cloud drop is mostly one version check</a></b><br />
-      Home Assistant's analytics show installs leaning less on the cloud since 2021. Most of that is one retired update check, which on most installs still runs.<br />
-      <sub>27 October 2026 · 4 min read · <a href="https://blog.peng.ly/tags/home-assistant/">#home-assistant</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/iot/">#iot</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 64 posts are in the archive](https://blog.peng.ly/archive/)
+[All 65 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

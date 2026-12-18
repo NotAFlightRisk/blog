@@ -1,0 +1,242 @@
+[
+  {
+    "model": "o3",
+    "Answers with an em dash": 69,
+    "Win chance": 65
+  },
+  {
+    "model": "Gemini 03-25",
+    "Answers with an em dash": 1,
+    "Win chance": 65
+  },
+  {
+    "model": "gemini-2.5-pro",
+    "Answers with an em dash": 27,
+    "Win chance": 63
+  },
+  {
+    "model": "chatgpt-4o-latest-20250326",
+    "Answers with an em dash": 62,
+    "Win chance": 62
+  },
+  {
+    "model": "grok-4-0709",
+    "Answers with an em dash": 69,
+    "Win chance": 60
+  },
+  {
+    "model": "deepseek-r1-0528",
+    "Answers with an em dash": 19,
+    "Win chance": 59
+  },
+  {
+    "model": "o4-mini-2025-04-16",
+    "Answers with an em dash": 74,
+    "Win chance": 59
+  },
+  {
+    "model": "kimi-k2-0711-preview",
+    "Answers with an em dash": 51,
+    "Win chance": 59
+  },
+  {
+    "model": "gpt-4.1-2025-04-14",
+    "Answers with an em dash": 27,
+    "Win chance": 57
+  },
+  {
+    "model": "minimax-m1",
+    "Answers with an em dash": 19,
+    "Win chance": 57
+  },
+  {
+    "model": "gemini-2.5-pro-preview-05-06",
+    "Answers with an em dash": 2,
+    "Win chance": 57
+  },
+  {
+    "model": "deepseek-v3-0324",
+    "Answers with an em dash": 34,
+    "Win chance": 56
+  },
+  {
+    "model": "claude-opus-4-20250514-thinking-16k",
+    "Answers with an em dash": 5,
+    "Win chance": 56
+  },
+  {
+    "model": "claude-opus-4-20250514",
+    "Answers with an em dash": 4,
+    "Win chance": 56
+  },
+  {
+    "model": "claude-sonnet-4-20250514-thinking-32k",
+    "Answers with an em dash": 4,
+    "Win chance": 55
+  },
+  {
+    "model": "gemini-2.5-flash",
+    "Answers with an em dash": 2,
+    "Win chance": 55
+  },
+  {
+    "model": "qwen3-235b-a22b-no-thinking",
+    "Answers with an em dash": 58,
+    "Win chance": 55
+  },
+  {
+    "model": "grok-3-preview-02-24",
+    "Answers with an em dash": 31,
+    "Win chance": 54
+  },
+  {
+    "model": "mistral-medium-2505",
+    "Answers with an em dash": 29,
+    "Win chance": 54
+  },
+  {
+    "model": "llama-4-maverick-03-26-experimental",
+    "Answers with an em dash": 12,
+    "Win chance": 52
+  },
+  {
+    "model": "qwen3-235b-a22b",
+    "Answers with an em dash": 32,
+    "Win chance": 52
+  },
+  {
+    "model": "hunyuan-turbos-20250416",
+    "Answers with an em dash": 70,
+    "Win chance": 52
+  },
+  {
+    "model": "gemini-2.5-flash-preview-04-17",
+    "Answers with an em dash": 1,
+    "Win chance": 52
+  },
+  {
+    "model": "claude-3-7-sonnet-20250219-thinking-32k",
+    "Answers with an em dash": 5,
+    "Win chance": 51
+  },
+  {
+    "model": "claude-sonnet-4-20250514",
+    "Answers with an em dash": 3,
+    "Win chance": 51
+  },
+  {
+    "model": "gpt-4.1-mini-2025-04-14",
+    "Answers with an em dash": 27,
+    "Win chance": 50
+  },
+  {
+    "model": "claude-3-7-sonnet-20250219",
+    "Answers with an em dash": 5,
+    "Win chance": 50
+  },
+  {
+    "model": "gemini-2.5-flash-lite-preview-06-17-thinking",
+    "Answers with an em dash": 2,
+    "Win chance": 50
+  },
+  {
+    "model": "qwen-max-2025-01-25",
+    "Answers with an em dash": 28,
+    "Win chance": 49
+  },
+  {
+    "model": "claude-3-5-sonnet-20241022",
+    "Answers with an em dash": 1,
+    "Win chance": 49
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "Answers with an em dash": 1,
+    "Win chance": 48
+  },
+  {
+    "model": "mistral-small-2506",
+    "Answers with an em dash": 26,
+    "Win chance": 47
+  },
+  {
+    "model": "qwq-32b",
+    "Answers with an em dash": 25,
+    "Win chance": 45
+  },
+  {
+    "model": "grok-3-mini-beta",
+    "Answers with an em dash": 54,
+    "Win chance": 45
+  },
+  {
+    "model": "grok-3-mini-high",
+    "Answers with an em dash": 55,
+    "Win chance": 45
+  },
+  {
+    "model": "gemini-2.0-flash-001",
+    "Answers with an em dash": 1,
+    "Win chance": 45
+  },
+  {
+    "model": "command-a-03-2025",
+    "Answers with an em dash": 14,
+    "Win chance": 44
+  },
+  {
+    "model": "o3-mini",
+    "Answers with an em dash": 52,
+    "Win chance": 42
+  },
+  {
+    "model": "llama-4-scout-17b-16e-instruct",
+    "Answers with an em dash": 2,
+    "Win chance": 42
+  },
+  {
+    "model": "qwen3-30b-a3b",
+    "Answers with an em dash": 23,
+    "Win chance": 41
+  },
+  {
+    "model": "llama-4-maverick-17b-128e-instruct",
+    "Answers with an em dash": 1,
+    "Win chance": 40
+  },
+  {
+    "model": "gemma-3n-e4b-it",
+    "Answers with an em dash": 0,
+    "Win chance": 39
+  },
+  {
+    "model": "magistral-medium-2506",
+    "Answers with an em dash": 4,
+    "Win chance": 39
+  },
+  {
+    "model": "claude-3-5-haiku-20241022",
+    "Answers with an em dash": 2,
+    "Win chance": 38
+  },
+  {
+    "model": "llama-3.3-70b-instruct",
+    "Answers with an em dash": 1,
+    "Win chance": 38
+  },
+  {
+    "model": "amazon-nova-experimental-chat-05-14",
+    "Answers with an em dash": 16,
+    "Win chance": 35
+  },
+  {
+    "model": "mistral-small-3.1-24b-instruct-2503",
+    "Answers with an em dash": 3,
+    "Win chance": 34
+  },
+  {
+    "model": "amazon.nova-pro-v1:0",
+    "Answers with an em dash": 7,
+    "Win chance": 34
+  }
+]

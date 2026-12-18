@@ -1,0 +1,69 @@
+---
+title: Did anyone actually vote for the em dash?
+description: Sam Altman says ChatGPT got its em dashes because users liked them. In over 100,000 blind chatbot votes, dashy answers do win, but it's the model and the length doing the winning.
+date: 2026-12-18
+tags: [ai, llm, chatgpt, data]
+---
+
+import Chart from '../../src/components/mdx/Chart.astro';
+import Scatter from '../../src/components/mdx/Scatter.astro';
+import models from './models.json';
+import worth from './worth.json';
+
+In July 2025, Theo Von asked Sam Altman why ChatGPT has "that hyphen thing". Here's Altman, from the [episode's transcript](https://rosetta.to/u/theovon/sam-altman-this-past-weekend-w-theo-von-599):
+
+> A lot of users like em dashes, so we added more em dashes. And now I think we have too many em dashes. But that's the answer is it was just like users liked it, we put more in.
+
+That's the only explanation I've found from someone who actually makes one of these models. Everyone else is guessing: old books in the training data, Medium's auto-formatting, the people paid to rate answers. Sean Goedecke, whose [write-up](https://www.seangoedecke.com/em-dashes/) is the one that gets passed around, leans towards the books, and says of the raters theory that he doesn't know how you'd prove or disprove it. And now the labs are taking them out again: Arena counted [0.8 em dashes per 1,000 words](https://www.bleepingcomputer.com/news/artificial-intelligence/claude-opus-55-uses-95-percent-fewer-em-dashes-but-its-answers-are-getting-longer/) from Claude Opus 5.5, down from 15.2 for Opus 5.
+
+The users bit can be checked, though. [LMArena](https://lmarena.ai/) shows people two anonymous answers to their own question, asks which is better, and publishes batches of the votes. So I counted the em dashes in them, meaning the long one (U+2014), not hyphens or en dashes.
+
+## The dashes do win
+
+Arena's [2025 release](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k) has votes from April to July 2025, when about one answer in five had an em dash in it. Leaving out ties and the "both are bad" votes, that's 51,664 English battles. In 15,360 of them only one answer had a dash, and that answer won 58.8% of the time.
+
+That looks like it backs Altman up. But the dashes weren't spread evenly across the models.
+
+<Scatter title="Arena models in 2025: em dashes against how often they win" data={models} name={['o3', 'Gemini 03-25']} unit="%">
+The 48 models with 500 or more answers in the English votes. Win chance is how often each would beat an average model, from the fit in the next section. Gemini 03-25 is Gemini 2.5 Pro's March preview.
+</Scatter>
+
+o3 put an em dash in 69% of its answers and ChatGPT-4o in 62%, and both were near the top that spring. Across all 48, the models that dashed more tended to win more, if only loosely, so a dashy answer was often just a better model's answer. Gemini 2.5 Pro's March preview shows dashing wasn't what made a model good, though. It was level with o3, and it dashed in 1% of its answers.
+
+## Hold the model still
+
+The fairer question is whether the same model does better when it uses a dash. So I fitted a [Bradley-Terry model](https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model), which is more or less Elo: each model gets a strength, and the fit works out what a dash, the length, bold text and headers add on top. Arena's own [style control](https://arena.ai/blog/style-control/) does the same, minus the dash.
+
+With the model held still, a dash is worth 0.2 points, somewhere between -0.9 and +1.2. The points go on top of a 50% chance, so +8.6 means an answer wins 58.6% of the time. Nearly all of the raw advantage was length. Hold just the model and a dash is worth 2.7 points, but allow for length as well and it's 0.3, because dashes mostly turn up in longer answers, and people like longer answers.
+
+<Chart title="What each thing adds to an answer's chance of winning" data={worth} unit=" pts">
+Points on top of a 50% chance, from 2025's English votes, with each model's strength held fixed. The em dash's could be anywhere from -0.9 to +1.2.
+</Chart>
+
+The same fit finds that people really do like length, bold and headers, so it isn't blind to style. It just can't find anything for the dash, and the obvious objections (one vote per prompt, leaving out each dashy model in turn, and so on) never moved it outside -0.1 to +0.6.
+
+## What about when they trained it in?
+
+The 2025 votes came after the habit was already there. If users put it there, it happened in 2024. Arena's oldest set, from 2023 into early 2024, has em dashes in 0.7% of answers, and by summer 2024 it's 2.3%, with chatgpt-4o-latest at 12%. Its March 2025 build was up to 62%.
+
+So 2024 is the real test of Altman's answer. Arena's three public sets of 2024 votes have 76,979 battles between them (in every language, to get enough), and the dash is worth 0.2 points there too, somewhere between -1.6 and +1.9. In the battles with a GPT-4o model in them, ChatGPT's own model at the time, the dash side did slightly worse: -3.1 points, only just clear of zero.
+
+## Except in stories
+
+Creative writing is about 8% of the English votes, and it's the one place the dash pays. The same model wins 4 to 5 points more often when its story has an em dash in it, and nearly all of that is stories with dialogue, where it's about 9 points. In stories with no dialogue, I can't find any effect.
+
+Here's what that looks like, from a chapter Claude 3.7 Sonnet wrote in one of the battles, about two exes meeting in a café:
+
+> "Are you?" Elena leaned forward. "Because she said—"
+>
+> "I know what she said."
+
+That's what the em dash is for in fiction: someone getting cut off. I don't think people are voting for the character itself, though. Ellipses and spaced hyphens win in stories too, and do nothing much anywhere else, so it looks more like people enjoy a storytelling voice that happens to use dashes. Take stories out and the dash is worth -0.2.
+
+## Whose votes these are
+
+Arena voters are users, which is who Altman said liked them, but they aren't ChatGPT's users. The thumbs up and down inside ChatGPT is data only OpenAI has. And this is counting what people picked, not an experiment where I swapped dashes in and out.
+
+The paid raters theory stays open too. NVIDIA's [HelpSteer3](https://huggingface.co/datasets/nvidia/HelpSteer3) has 40,476 pairs of answers judged by paid annotators, and where only one answer had an em dash, they preferred it 69% of the time. But it doesn't say which model wrote what, and if I don't hold the model fixed in the Arena votes either, the dash looks like it's worth 5.2 points instead of 0.2. So there's no telling the dash from the model there.
+
+What NVIDIA's HelpSteer sets do have is the raters' written reasons, 150,436 of them. 14,533 say an answer was too long, too brief or nicely concise. None mention an em dash.

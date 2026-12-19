@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/zone-identifier-empties-windows-clones/"><img src="https://blog.peng.ly/_astro/og.DX6flH2N.png" alt="35,000 GitHub repos check out empty on Windows" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/zone-identifier-empties-windows-clones/">35,000 GitHub repos check out empty on Windows</a></b><br />
+      WSL turns Windows' download notes into files, and people commit them. Git for Windows then won't check the repo out, and the notes say where your files came from.<br />
+      <sub>19 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/git/">#git</a> <a href="https://blog.peng.ly/tags/windows/">#windows</a> <a href="https://blog.peng.ly/tags/wsl/">#wsl</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/did-anyone-vote-for-the-em-dash/"><img src="https://blog.peng.ly/_astro/og.DMoLpu3s.png" alt="Did anyone actually vote for the em dash?" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>28 October 2026 · 9 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/llm/">#llm</a> <a href="https://blog.peng.ly/tags/machine-learning/">#machine-learning</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/github-keeps-photo-gps/"><img src="https://blog.peng.ly/_astro/og.DJrNe-Av.png" alt="GitHub keeps the GPS in photos you attach to issues" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/github-keeps-photo-gps/">GitHub keeps the GPS in photos you attach to issues</a></b><br />
-      Are you doxing yourself when attaching images in GitHub issues?<br />
-      <sub>28 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/github/">#github</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 65 posts are in the archive](https://blog.peng.ly/archive/)
+[All 66 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

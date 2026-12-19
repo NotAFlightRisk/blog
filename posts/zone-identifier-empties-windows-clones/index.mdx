@@ -1,0 +1,95 @@
+---
+title: 35,000 GitHub repos check out empty on Windows
+description: WSL turns Windows' download notes into files, and people commit them. Git for Windows then won't check the repo out, and the notes say where your files came from.
+date: 2026-12-19
+tags: [git, windows, wsl, security, opensource]
+---
+
+import Chart from '../../src/components/mdx/Chart.astro';
+import chatbots from './chatbots.json';
+
+Here's a file from a public repo on GitHub. It's called `main.py:Zone.Identifier`, and it sits right next to `main.py`:
+
+```ini title="main.py:Zone.Identifier"
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://claude.ai/chat/...
+HostUrl=https://claude.ai/.../download-file?path=...%2Foutputs%2Fmain.py
+```
+
+Windows wrote that. Whenever you download something on Windows, a note like this gets pinned to the file, saying it came from the internet (that's zone 3) and usually where from. Here, it's a chat with Claude. It's called the Mark of the Web, and it's how Office knows to [block the macros](https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked) in a document you downloaded.
+
+You don't normally see it, because it isn't a file. It's an alternate data stream, a hidden extra bit of a file that only NTFS has, and `main.py:Zone.Identifier` is literally how Windows spells "the `Zone.Identifier` stream of `main.py`". But copy the file into WSL's Linux file system through `\\wsl$` and the stream comes out the other side as a separate file, with that colon in its name. WSL has done this since at least 2019, and the two issues about it ([#4609](https://github.com/microsoft/WSL/issues/4609) and [#7456](https://github.com/microsoft/WSL/issues/7456)) are both still open, with 577 reactions between them.
+
+Then you run `git add .`, and the note goes up to GitHub with everything else.
+
+## Windows can't check it out
+
+A colon isn't allowed in a Windows file name, and Git for Windows [checks every path](https://github.com/git-for-windows/git/blob/main/compat/mingw.c) before it writes anything to disk. So when somebody on Windows clones that repo, they get this:
+
+```text
+error: invalid path 'main.py:Zone.Identifier'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git status'
+```
+
+Git doesn't skip the one bad file. It gives up on the whole checkout, so you're left with a `.git` folder and nothing else.
+
+To see how reliably that happens, I picked 22 repos at random from ones with a colon in a stamp's name, and cloned them on a GitHub Actions Windows runner on 18 December, using Git for Windows 2.56.1 with its default settings. All 22 came out as an empty folder, including one with a single stamp among six files. (My first go failed on every repo for a different reason. The list of repos had come down with Windows line endings, so each URL ended in a carriage return.)
+
+Some stamp files have a lookalike character where the colon should be, U+F03A, which is what WSL writes instead of a colon on a Windows drive. Windows doesn't mind that one, and six repos that only had that kind all checked out fine.
+
+## How many repos
+
+GitHub's code search finds about 1.2 million files called `Zone.Identifier`. Most of them sit in a few big piles, though: 60% are in repos with over 1,000 stamps each. So I sampled stamps from right across the results and counted per repo instead.
+
+That came to about 44,000 repos, and 81% of them have at least one stamp with a real colon, so about 35,000 repos that check out empty on Windows. It's a sample, so the real figure could be anywhere from about 26,000 to 45,000, and it's probably an undercount, since code search only looks at default branches and may skip very large repos.
+
+Most of them are somebody's homework or weekend project, and 78% have no stars, so you're unlikely to trip over one by accident. Bigger projects get caught too, though. [Activepieces](https://github.com/activepieces/activepieces), with 26,000 stars, had two stamps on screenshots in its docs. Someone [reported](https://github.com/activepieces/activepieces/issues/11105) in February that it wouldn't clone on Windows, and a [PR in June](https://github.com/activepieces/activepieces/pull/13545) deleted them.
+
+## What the notes give away
+
+The stamp is a record of where a file came from, so committing it publishes that. In 77% of these repos, at least one stamp has the address the file was downloaded from.
+
+In 21%, one names a folder under `C:\Users`, which usually means the Windows account name. Files you unzip in Explorer get a note pointing back at the zip:
+
+```ini
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=C:\Users\(name)\Downloads\agency-jekyll-theme (1).zip
+```
+
+That's also where the big piles come from. Unzip a 5,000-file project, copy it into WSL, commit it, and you've published 5,000 notes, each with your user name in.
+
+And in at least 859 repos, a stamp says the file was downloaded from a chatbot.
+
+<Chart title="Repos with a stamp naming a chatbot" data={chatbots}>
+  Repos where at least one stamp points at that chatbot's site. ChatGPT's search hit GitHub's
+  1,000-result limit, so its bar is a minimum, and a few more repos name other chatbots.
+</Chart>
+
+The ChatGPT files are mostly images. The Claude ones are mostly code, with the address of the chat and where the file sat in Claude's sandbox (`/mnt/user-data/outputs/main.py`). So anyone who looks can see that `main.py` came out of a chat with Claude, even if the README says nothing about it.
+
+## Clearing them out
+
+To check a repo of yours:
+
+```sh
+git ls-files '*Zone.Identifier'
+```
+
+To get rid of them and keep them out:
+
+```sh
+git rm '*Zone.Identifier'
+echo '*Zone.Identifier' >> .gitignore
+```
+
+Leaving the colon out of the pattern catches the U+F03A ones as well.
+
+If it's someone else's repo that comes out empty, the fix you'll find online is to turn off `core.protectNTFS`, the [setting](https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreprotectNTFS) behind that path check. That works, but remember the colon is how NTFS names a stream. With the check off, Git writes `main.py:Zone.Identifier` straight into `main.py`'s hidden stream, and you've got the Mark of the Web back on the real file. I checked one file in each of the 22 repos and it was there every time, and `git status` then showed the stamps as changed.
+
+That's more than cosmetic. In a test repo cloned that way, a stamped `run.ps1` wouldn't run under PowerShell's RemoteSigned policy, while an unstamped `clean.ps1` next to it ran fine.
+
+If you've got WSL, clone it in there instead, where a colon is just a character, and send the owner the two lines above as a PR.

@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/who-repeats-a-held-key/"><img src="https://blog.peng.ly/_astro/og.7hQdxEaE.png" alt="Chromium and Firefox disagree about the key you're holding" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/who-repeats-a-held-key/">Chromium and Firefox disagree about the key you're holding</a></b><br />
+      GNOME 49 and Plasma 6.5 now handle key repeat themselves. If an app freezes while you're holding down a key, Chromium types every queued character when it wakes up, whereas Firefox types just one.<br />
+      <sub>20 December 2026 · 3 min read · <a href="https://blog.peng.ly/tags/linux/">#linux</a> <a href="https://blog.peng.ly/tags/wayland/">#wayland</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/firefox/">#firefox</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/zone-identifier-empties-windows-clones/"><img src="https://blog.peng.ly/_astro/og.DX6flH2N.png" alt="35,000 GitHub repos check out empty on Windows" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>29 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/python/">#python</a> <a href="https://blog.peng.ly/tags/hugging-face/">#hugging-face</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/ai-keeps-getting-smarter/"><img src="https://blog.peng.ly/_astro/og.CzgLiFmi.png" alt="Why AI keeps getting smarter" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/ai-keeps-getting-smarter/">Why AI keeps getting smarter</a></b><br />
-      Two years ago the talk was that AI had hit a wall. It's still climbing. These are the five things that kept it going, and what each one actually bought.<br />
-      <sub>28 October 2026 · 9 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/llm/">#llm</a> <a href="https://blog.peng.ly/tags/machine-learning/">#machine-learning</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 66 posts are in the archive](https://blog.peng.ly/archive/)
+[All 67 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

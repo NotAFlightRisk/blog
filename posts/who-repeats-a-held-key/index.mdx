@@ -1,6 +1,6 @@
 ---
 title: Chromium and Firefox disagree about the key you're holding
-description: GNOME 49 and Plasma 6.5 took key repeat back from apps. Freeze an app while you hold a key, and Chromium types every letter when it wakes up. Firefox types one.
+description: GNOME 49 and Plasma 6.5 now handle key repeat themselves. If an app freezes while you're holding down a key, Chromium types every queued character when it wakes up, whereas Firefox types just one.
 date: 2026-12-20
 tags: [linux, wayland, opensource, firefox]
 ---
@@ -8,27 +8,25 @@ tags: [linux, wayland, opensource, firefox]
 import Matrix from '../../src/components/mdx/Matrix.astro';
 import frozen from './frozen.json';
 
-I held the A key down for three seconds in Chromium, then in Firefox, in the same GNOME session (a headless one, with a virtual keyboard). A fifth of a second in, I froze the browser with `kill -STOP`, and only let it carry on once the key was back up. Chromium woke up and typed 85 a's, about what it types when nothing's frozen. Firefox typed one.
+I held the A key down for three seconds in Chromium, then in Firefox, in the same GNOME session (a headless one, with a virtual keyboard). A fifth of a second in, I froze the browser with `kill -STOP`, and only let it carry on once the key was back up. Chromium woke up and typed 85 a's, about what it types when nothing's frozen. Firefox typed just one.
 
-Three seconds is nothing, though. After a minute frozen, a GTK4 app on the same desktop typed 1,976 a's when it woke. Hold Backspace through a hang like that and it'll take a lot more than one character with it.
+After being frozen for a minute, a GTK4 app on the same desktop typed 1,976 a's when it woke. Hold Backspace through a hang like that and it'll delete a lot more than one character.
 
-Plasma 6.5 does the same as GNOME. GNOME 48 gave both browsers one letter, and so does Sway. It comes down to who's doing the repeating, and on GNOME and Plasma that changed in autumn 2025.
+Plasma 6.5 does the same thing as GNOME. GNOME 48 gave both browsers one letter, and Sway still does. It comes down to who's doing the repeating, and GNOME and Plasma changed that in autumn 2025.
 
-## X repeats for the app, Wayland made the app do it
+## X repeats keys for the app, Wayland makes the app do it
 
-It isn't your keyboard, by the way. Plenty of laptop keyboards do repeat a held key in hardware, and the kernel makes up repeats for the rest, but [libinput](https://gitlab.freedesktop.org/libinput/libinput/-/blob/main/src/evdev-fallback.c), which reads the keyboard for X and for Wayland desktops, throws every one of them away. They only reach the text console, which is why `kbdrate` changes the repeat speed there and nowhere else.
-
-On X, the X server does the repeating, and every app gets a steady stream of key events. Freeze an app and the events queue up for it, so it types the lot when it wakes. An xterm I froze on GNOME's Xwayland typed every a.
+On X, the X server does the repeating, and every app gets a steady stream of key events. If you freeze an app, the events queue up for it, so it types the lot when it wakes. An xterm I froze on GNOME's Xwayland typed every queued a.
 
 Wayland handed the job to the apps. The compositor sends a press, a release and your repeat settings, and the app runs its own timer. When someone asked why [in 2024](https://gitlab.freedesktop.org/wayland/wayland/-/merge_requests/368), the answer was efficiency: there's no need to wake the compositor up for every repeat when the app can keep time itself.
 
-But a frozen app's timer is frozen too. By the time it wakes, the release is already waiting, so the app sees a key that went down and came straight back up. GTK3, GTK4, Qt and Chromium each typed a single a on GNOME 48. SDL, which a lot of games use, is the exception. It checks the timestamps on the press and the release, and types every repeat that should have happened in between, so it typed every a too.
+But freezing the app freezes its timer too. By the time it wakes, the release is already waiting, so the app sees a key that went down and came straight back up. GTK3, GTK4, Qt and Chromium each typed just one a on GNOME 48. SDL, which a lot of games use, is the exception. SDL checks the timestamps on the press and the release, then types every repeat that should have happened in between, so it typed every a too.
 
-## Then the desktop took it back
+## Then the desktop took repeating back
 
-Wayland 1.24 came out in July 2025 with a new key state, `repeated`, in [version 10](https://gitlab.freedesktop.org/wayland/wayland/-/blob/1.24.0/protocol/wayland.xml) of the seat (the bit of the protocol that hands out keyboards). It was added for remote desktop. Over a bad connection, a key's release can arrive late, and an app running its own timer keeps typing the key until it does.
+Wayland 1.24 came out in July 2025 with a new key state, `repeated`, in [version 10](https://gitlab.freedesktop.org/wayland/wayland/-/blob/1.24.0/protocol/wayland.xml) of the seat (the bit of the protocol that hands out keyboards). The new state was added for remote desktop. Over a bad connection, a key's release can arrive late, so an app running its own timer keeps typing the key until the release arrives.
 
-With version 10, the compositor can tell an app that its repeat rate is 0, which means "don't, I'll do it", and then send the repeats itself, the way X always did. GNOME 49 and Plasma 6.5 do that for any app that asks for version 10. Here's a GTK4 app on GNOME going through the same freeze, trimmed to fit:
+With version 10, the compositor can tell an app that its repeat rate is 0, meaning "don't repeat it, I'll do it", and then send the repeats itself, the way X always did. GNOME 49 and Plasma 6.5 repeat keys this way for any app that asks for version 10. Here's a GTK4 app on GNOME going through the same freeze, trimmed to fit:
 
 ```txt title="WAYLAND_DEBUG=1"
 [04:20:49.28] repeat_info(0, 0)
@@ -41,24 +39,16 @@ With version 10, the compositor can tell an app that its repeat rate is 0, which
 [04:20:53.78] key(176, 2185857392, 30, 0)
 ```
 
-The time on the left is when the app read each event. In the brackets come a counter, the time GNOME sent it in milliseconds, the key (30 is A), and then 1 for pressed, 2 for repeated or 0 for released. The press arrived at 04:20:50 and the app froze straight after. Nothing more came in till it woke at 04:20:53, and then 83 repeats and the release turned up in one go, still stamped about 30 ms apart.
+The last number on each line is 1 for pressed, 2 for repeated and 0 for released. The press arrived at 04:20:50 and the app froze straight after. Nothing more came in until it woke at 04:20:53, and then 83 repeats and the release all turned up at once.
 
-Only apps that ask for version 10 get this. GTK 4.20, Qt 6.11, Chromium 143 and SDL 3.4 ask. GTK3 stops at version 5, and Firefox still uses GTK3 on Linux, so it keeps its own timer. Sway's wlroots only offers version 9, so every app there still does too.
+Only apps that ask for version 10 get their repeats from the desktop, which means GTK4, Qt, Chromium and SDL in their latest versions. GTK3 doesn't ask for version 10, and Firefox still uses GTK3 on Linux, so Firefox keeps its own timer. Sway doesn't offer version 10 yet, so every app there still repeats for itself.
 
-<Matrix title="How many a's each app typed after a frozen three-second hold" data={frozen}>
-  All means the same as an unfrozen hold, about 85 on GNOME and 62 on Plasma, which repeats a bit slower. I ran GNOME's mutter 48.7 and 51.0, and Plasma's KWin 6.7.4, with Chromium 156 and, on the newer two, Qt 6.11.
+<Matrix title="How many a's each app typed when frozen during a three-second hold" data={frozen}>
+  All means the app typed as many a's as it would during an unfrozen hold: about 85 on GNOME and 62 on Plasma, which repeats a bit slower.
 </Matrix>
-
-To check an app, close it and start it again with Wayland's debug output on:
-
-```sh
-WAYLAND_DEBUG=1 firefox 2>&1 | grep -m1 'bind.*wl_seat'
-```
-
-The number after `"wl_seat"` is the version it asked for. Firefox asks for 5.
 
 ## So which one's right?
 
-The burst is what you'd have typed if the app hadn't hung, and it's what X always did, so the new apps have a point. Blocking a GTK or Qt app's main thread, which is closer to a real hang than `kill -STOP`, gave the same counts on Plasma.
+The burst matches what you'd have typed if the app hadn't hung, and X always behaved this way, so the new apps have a point. Blocking a GTK or Qt app's main thread, which is closer to a real hang than `kill -STOP`, gave the same counts on Plasma.
 
-You can see the split on real keyboards too, from the other side. In December 2025, someone on Plasma [found](https://bugs.kde.org/show_bug.cgi?id=513268) that with Bounce Keys on (an accessibility setting that ignores a key pressed twice too quickly), holding a key typed one letter in Brave and Chromium, while Firefox, Steam and GTK apps repeated fine. The apps that repeat for themselves never noticed, but KWin's own repeats were going through the bounce filter, which took each one for a second press. A [Krita user](https://bugs.kde.org/show_bug.cgi?id=516820) hit the same thing with the brush size shortcuts, and KWin 6.6.4 [lets repeats through](https://invent.kde.org/plasma/kwin/-/merge_requests/8916).
+You can see the same split with real keyboards too. In December 2025, someone on Plasma [found](https://bugs.kde.org/show_bug.cgi?id=513268) that with Bounce Keys on (an accessibility setting that ignores a key pressed twice too quickly), holding a key produced one letter in Brave and Chromium, while Firefox, Steam and GTK apps repeated normally. The apps that repeat for themselves never noticed, but KWin's own repeats went through the bounce filter, which treated each repeat as a second press. KWin 6.6.4 [lets those repeats through](https://invent.kde.org/plasma/kwin/-/merge_requests/8916).

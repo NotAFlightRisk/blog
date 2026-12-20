@@ -1,0 +1,20 @@
+[
+  {
+    "App": "Firefox and GTK3 apps",
+    "GNOME 48": "1",
+    "GNOME 49+": "1",
+    "Plasma 6.5+": "1"
+  },
+  {
+    "App": "GTK4, Qt and Chromium",
+    "GNOME 48": "1",
+    "GNOME 49+": "all",
+    "Plasma 6.5+": "all"
+  },
+  {
+    "App": "SDL 3 games",
+    "GNOME 48": "all",
+    "GNOME 49+": "all",
+    "Plasma 6.5+": "all"
+  }
+]

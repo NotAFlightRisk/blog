@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/will-signal-leave-canada/"><img src="https://blog.peng.ly/_astro/og.CN5Yi_31.png" alt="Will Signal leave Canada? 21 threats to quit, and no exits" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/will-signal-leave-canada/">Will Signal leave Canada? 21 threats to quit, and no exits</a></b><br />
+      Canada just passed the kind of law Signal and WhatsApp said they'd leave over. I went through every time a messaging app has said that, and why none of them ever went.<br />
+      <sub>21 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/encryption/">#encryption</a> <a href="https://blog.peng.ly/tags/canada/">#canada</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/who-repeats-a-held-key/"><img src="https://blog.peng.ly/_astro/og.7hQdxEaE.png" alt="Chromium and Firefox disagree about the key you're holding" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>30 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/tmux/">#tmux</a> <a href="https://blog.peng.ly/tags/ssh/">#ssh</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/pinning-doesnt-pin-the-code/"><img src="https://blog.peng.ly/_astro/og.IYenUCjm.png" alt="Pinning your embedding model doesn't pin its code" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/pinning-doesnt-pin-the-code/">Pinning your embedding model doesn't pin its code</a></b><br />
-      You pinned your embedding model to a commit, so why's it running code from another repo's main?<br />
-      <sub>29 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/python/">#python</a> <a href="https://blog.peng.ly/tags/hugging-face/">#hugging-face</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 67 posts are in the archive](https://blog.peng.ly/archive/)
+[All 68 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

@@ -1,0 +1,66 @@
+---
+title: Will Signal leave Canada? 21 threats to quit, and no exits
+description: Canada just passed the kind of law Signal and WhatsApp said they'd leave over. I went through every time a messaging app has said that, and why none of them ever went.
+date: 2026-12-21
+tags: [privacy, security, encryption, canada]
+---
+
+import Matrix from '../../src/components/mdx/Matrix.astro';
+import Quote from '../../src/components/mdx/Quote.astro';
+import threats from './threats.json';
+
+Canada's lawful access bill, C-22, [became law](https://www.parl.ca/legisinfo/en/bill/45-1/c-22) last Wednesday. Signal had [said](https://citizenlab.ca/signal-warns-it-would-pull-out-of-canada-if-made-to-comply-with-lawful-access-bill/) it'd leave Canada rather than comply, Meta said it'd have to [consider pulling WhatsApp](https://www.iphoneincanada.ca/2026/11/17/meta-warns-whatsapp-could-leave-canada-over-spy-bill/), and DuckDuckGo [promised](https://www.iphoneincanada.ca/2026/05/29/duckduckgo-canada-vpn-bill-c22/) to pull its VPN. This morning Signal and WhatsApp are both still in the Canadian App Store, and DuckDuckGo still [sells its VPN](https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/) to Canadians.
+
+So are they about to go? Apps have made this threat plenty of times before, so I went back through every one I could find. A messaging or email app has told a country it'd leave over a surveillance law 21 times, starting with Google threatening to switch Gmail off in Germany in 2007. None of them left.
+
+You can't tell from that whether they were bluffing, though, because almost none of them were ever asked to do the thing they'd refused.
+
+<Matrix title="21 threats to leave a country, and what came of them" data={threats}>
+  Every threat I could find by a messaging or email app, found by searching for each law and for "threatens to leave", not by picking ones I liked. There'll be some I missed. "Not yet" means the law is still being argued over.
+</Matrix>
+
+Ten of them never got a law. The [EARN IT Act](https://www.wired.com/story/signal-earn-it-ransomware-security-news/) died in the US, French MPs [voted the backdoor clause out](https://techradar.com/computing/cyber-security/france-rejects-controversial-encryption-backdoor-provision), and India's final telecoms law left messaging apps out, or so the government says. Chat Control in the EU, Sweden's [data retention bill](https://www.theregister.com/2025/02/26/signal_will_withdraw_from_sweden/) and Switzerland's [surveillance rules](https://www.bluewin.ch/en/news/federal-government-goes-over-the-books-on-telecommunications-surveillance-li.3092130) are all still stuck. Eight more passed, and then nobody sent the order. Only three ever got one.
+
+## Australia's had this law since 2018
+
+Australia passed a law with the same kind of power in 2018, so Canada's senators asked Australia's officials how it went. The government there can send a company a "technical capability notice", which makes it build a way in that it didn't have before. That's exactly the sort of thing Signal and WhatsApp say they'll never do.
+
+Three weeks before C-22 passed, Senator Hay asked whether anyone had actually left Australia since then. Andrew Warnes from Australia's Home Affairs department [said](https://sencanada.ca/en/content/sen/committee/451/secd/33ev-57986-e) "No provider has left Australia since 2018 that I am aware of." Earlier in the same session he'd said why:
+
+<Quote by="Andrew Warnes, to Canada's national security committee, 23 November 2026" href="https://sencanada.ca/en/content/sen/committee/451/secd/33ev-57986-e">
+  In the seven years since we've had this framework, we have never issued a technical capability notice asking companies to build a new capability.
+</Quote>
+
+99% of Australia's requests were voluntary, and the only compulsory ones were three notices asking companies for things they could already do. So in seven years, no company there has been made to choose.
+
+The UK is going the same way, just slower. Signal and WhatsApp said they'd leave over the Online Safety Act in 2023, and Proton [said](https://proton.me/blog/online-safety-bill-encryption) it would sooner be barred than comply. It passed anyway, with the power to make apps scan messages. The government only [set the accuracy standards](https://www.gov.uk/government/publications/minimum-standards-of-accuracy-in-the-detection-of-terrorism-and-csea-content/minimum-standards-of-accuracy-in-the-detection-of-terrorism-and-csea-content) that scanning tech has to meet this September, and as far as I can find, nobody's been sent a notice yet.
+
+## When the order did land
+
+Three times a government actually sent the order, and still nobody left.
+
+In 2015 Pakistan demanded access to BlackBerry's servers for business customers, and BlackBerry said it'd leave the country. It pushed the date back a month, and on New Year's Eve it [said](https://techcrunch.com/2016/01/04/blackberry-cancels-plan-to-exit-pakistan-after-government-drops-monitoring-request) Pakistan had dropped the demand and it was staying.
+
+In 2023 a Brazilian court wanted data on two neo-Nazi groups that Telegram said it couldn't hand over. Pavel Durov [said](https://9to5mac.com/2023/04/27/telegram-may-leave-brazil-banned/) Telegram might leave Brazil, like it had already left China, Iran and Russia. Those three blocked Telegram, mind. It didn't leave them. The court had Telegram pulled from the app stores, and an appeals court [lifted that](https://www.engadget.com/brazilian-court-lifts-nationwide-telegram-ban-put-in-place-over-data-demand-183423449.html) three days later, while keeping a fine of about $200,000 a day.
+
+The UK is the one where the government didn't blink. In 2023 Apple said it'd pull iMessage and FaceTime from the UK rather than weaken them for the proposed changes to the Investigatory Powers Act. In 2025 it got a secret order under that act about iCloud instead, and it [switched off Advanced Data Protection](https://support.apple.com/122234) for new users in the UK. Everything else stayed, including iMessage and FaceTime, which are still end-to-end encrypted there.
+
+## Losing a messenger looks like a block
+
+People do lose their messaging apps, just not this way. Russia [blocked Telegram](https://en.wikipedia.org/wiki/Blocking_of_Telegram_in_Russia) from 2018 to 2020 for refusing to hand over its keys. Brazilian judges [blocked WhatsApp](https://techcrunch.com/2016/05/02/brazil-orders-cell-phone-carriers-to-block-whatsapp-for-72-hours) three times in 2015 and 2016. China had Apple [take WhatsApp and Signal](https://www.washingtonpost.com/technology/2024/04/19/apple-whatsapp-threads-china/) out of its App Store in 2024. In each of those, the government took the app away. None of them left on their own.
+
+## VPNs actually go
+
+VPNs are where the exits are. In 2022 India told every VPN to keep logs about its users for five years. Norton [switched its VPN off](https://support.norton.com/sp/en/ca/home/current/solutions/v20220606192806760) inside India, and IPVanish [pulled its apps](https://www.techradar.com/vpn/vpn-services/vpns-are-disappearing-from-indias-app-stores-and-a-2022-law-may-be-the-culprit) there. Others, like [Proton](https://protonvpn.com/blog/servers-india) and ExpressVPN, took their servers out of India and kept selling "Indian" IP addresses from servers in other countries.
+
+India's rule was different from the others. It bound every VPN by a date, so nobody had to send anyone anything. Every messaging app in the table was waiting on an order to that one company, and almost none came.
+
+## What happens next in Canada
+
+C-22 can work [both ways](https://www.michaelgeist.ca/2026/10/years-of-uncertainty-bill-c-22s-missing-regulations-and-secret-ministerial-orders/). The minister can send one company an order, like Australia's, and the company can't say it got one unless the minister lets it. Or the cabinet can name a whole class of "core providers" in the law's schedule and set rules for all of them, including keeping metadata for up to six months, which is how India did it. For now that schedule is empty.
+
+Metadata is a big part of Signal's problem with C-22. It [only keeps](https://signal.org/bigbrother/) your phone number, when you joined and when you last connected, so keeping six months of who talked to whom would mean collecting things it never has. If messaging apps ever turn up in that schedule with a rule like that, it's the first time any of these threats gets properly tested.
+
+None of that starts soon. Most of C-22's police powers [start on 14 June 2027](https://www.justice.gc.ca/eng/csj-sjc/pl/c22/), and the part with the orders and core providers waits until the cabinet switches it on. The one to watch before then is DuckDuckGo, which promised to pull its VPN "if the bill passes". It has, and the VPN's still on sale.
+
+The one company that's actually leaving is Windscribe, a Toronto VPN, which is moving its head office abroad. Its [announcement](https://windscribe.com/blog/windscribe-is-leaving-canada/) has a section called "How This Affects Our Users", and the first line under it is "Realistically, it doesn't."

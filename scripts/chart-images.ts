@@ -39,7 +39,8 @@ if (process.argv.includes('--check')) {
     await page.goto(`${site.url}/${slug}/`);
     // the numbers stay as a real table in the feed, so the picture skips them
     await page.addStyleTag({
-      content: 'figure.chart { margin: 0; padding: var(--space-m); & details { display: none } }',
+      content: `header { position: static !important }
+        figure.chart { margin: 0; padding: var(--space-m); & details { display: none } }`,
     });
     await page.evaluate(() => document.fonts.ready);
     const figures = await page.locator('figure.chart').all();

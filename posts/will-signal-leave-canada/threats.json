@@ -1,0 +1,128 @@
+[
+  {
+    "Threat": "Gmail, Germany 2007",
+    "Law passed": true,
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "BlackBerry, Pakistan 2015",
+    "Law passed": true,
+    "Order sent": true,
+    "Left": false
+  },
+  {
+    "Threat": "Signal, US 2020",
+    "Law passed": false,
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Signal, India 2022",
+    "Law passed": false,
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Signal, UK 2023",
+    "Law passed": true,
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "WhatsApp, UK 2023",
+    "Law passed": true,
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Proton, UK 2023",
+    "Law passed": true,
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Apple, UK 2023",
+    "Law passed": true,
+    "Order sent": true,
+    "Left": false
+  },
+  {
+    "Threat": "Telegram, Brazil 2023",
+    "Law passed": true,
+    "Order sent": true,
+    "Left": false
+  },
+  {
+    "Threat": "Signal, EU 2024",
+    "Law passed": "not yet",
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "WhatsApp, India 2024",
+    "Law passed": true,
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Signal, EU 2025",
+    "Law passed": "not yet",
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Signal, Sweden 2025",
+    "Law passed": "not yet",
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "WhatsApp, Sweden 2025",
+    "Law passed": "not yet",
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Signal, France 2025",
+    "Law passed": false,
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Telegram, France 2025",
+    "Law passed": false,
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Signal, Australia 2025",
+    "Law passed": true,
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Proton, Switzerland 2025",
+    "Law passed": "not yet",
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Signal, UK 2026",
+    "Law passed": "not yet",
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "Signal, Canada 2026",
+    "Law passed": true,
+    "Order sent": false,
+    "Left": false
+  },
+  {
+    "Threat": "WhatsApp, Canada 2026",
+    "Law passed": true,
+    "Order sent": false,
+    "Left": false
+  }
+]

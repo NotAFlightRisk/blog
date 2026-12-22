@@ -1,0 +1,75 @@
+---
+title: Why Git is in an AI training set and Linux isn't
+description: The Stack v3 is meant to leave out GPL code. Git got in because the dataset thinks it hasn't got a licence, and it says the same about Terraform, React and nearly all MIT code.
+date: 2026-12-22
+tags: [ai, opensource, licensing, github]
+---
+
+import Chart from '../../src/components/mdx/Chart.astro';
+import Matrix from '../../src/components/mdx/Matrix.astro';
+import projects from './projects.json';
+import recognised from './recognised.json';
+
+Linus Torvalds started both Git and Linux, and both are under version 2 of the GPL. [The Stack v3](https://huggingface.co/datasets/HuggingFaceCode/stack-v3-train) is Hugging Face's dataset for training AI on code, with 173 million GitHub repos in it. It's only meant to take code with a permissive licence or no licence at all, so the GPL should be out. Linux isn't in there. Git is, 3,375 files of it.
+
+Git got in because the dataset thinks it hasn't got a licence. It works that out by scanning files like `LICENSE` and `COPYING`, and here's how the one in Linux starts:
+
+> The Linux Kernel is provided under: SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+
+That second half is a tag that's made for software to read. The one in Git has the full text of the GPL, but there's a note from Linus above it:
+
+> Note that the only valid version of the GPL as far as this project is concerned is \_this\_ particular version of the license (ie v2, not v2.2 or v3.x or whatever), unless explicitly otherwise stated.
+
+My best guess is that the note threw it. What I can say for sure is that Git is down as `no_license`. Normally [no licence](https://choosealicense.com/no-permission/) means that nobody else has permission to use your code. Here it means your code goes in.
+
+## It can't read your MIT licence
+
+The dataset lists which licences it found for every file. I looked up about 30 repos for each of nine permissive licences, to see how often it had found the right one.
+
+<Chart title="How often The Stack v3 recognised the licence" data={recognised} unit="%">
+  Out of the 28 to 31 repos per licence that I found in the dataset, going by the licence GitHub shows for them.
+</Chart>
+
+It didn't recognise a single one of the MIT repos, and MIT is the most popular licence on GitHub. The licences at the top are ones that everybody pastes in word for word. The ones at the bottom have a line for your name, so every copy is slightly different.
+
+It doesn't take much of a difference, either. If you got your Apache licence from GitHub, it was recognised. If you got it from [apache.org](https://www.apache.org/licenses/LICENSE-2.0.txt), it wasn't, and the only difference between those two files is a blank line at the top.
+
+So React is in there as 4,224 files with no licence. And in Hugging Face's [own totals](https://huggingface.co/datasets/HuggingFaceCode/stack-v3-train/blob/main/stats/full/stats_by_license.json), twice as many files are under the Boost licence as under MIT. On GitHub, [MIT repos](https://github.com/search?q=license%3Amit&type=repositories) outnumber [Boost ones](https://github.com/search?q=license%3Absl-1.0&type=repositories) by about 440 to 1.
+
+The dataset's page says that anyone using the code has to stick to its original licence, and that the list of licences is there to help you do it. For nearly all the MIT code, that list is empty.
+
+## Terraform hasn't got a licence either, apparently
+
+Most GPL code does get caught. I looked up 155 smaller repos under the GPL, AGPL, LGPL or MPL, and none of them were in the dataset. Some of the big projects got past it, though, and so did ones with a licence that isn't open source.
+
+Terraform and Vault use the Business Source License (BUSL), which is a form where you fill in who you are, what it covers and what you'll allow. HashiCorp filled it in to say you can't use Terraform or Vault to sell a rival to its paid versions. The dataset has both of them down as having no licence.
+
+<Matrix title="Who got left out, and who didn't" data={projects}>
+  The licences they had in July 2025, when the dataset copied them. All but nine of these files are marked as having no licence.
+</Matrix>
+
+I don't know where it goes wrong. Hugging Face uses a tool called ScanCode to find the licences, and when I ran the current version on the files from Git, React, Terraform and n8n, it found the right licence in all four.
+
+## Your "no AI" clause goes in too
+
+This is what I'd gone looking for in the first place. In the last few days [thousands of repos](https://mitncpulse.dev/) have switched to [MITNC](https://github.com/the-shop/mitnc), which is the MIT licence for everybody except Anthropic. That's newer than The Stack v3, but people have been adding "no AI training" to their licences for years, so I looked those up instead.
+
+I found 36 repos that had banned AI training by the time the dataset was made, weren't also under the GPL, and belong to somebody with code in there. 31 of the 36 are in it. Every one I could read is marked as having no licence, just like plain MIT would be.
+
+One of them is the [Anti-NN License](https://github.com/MasterLaplace/Anti-NN_LICENSE), short for anti-neural network, which somebody wrote for other people to use. It says you can't put anything it covers "in a neural network database". The whole text of it is in The Stack v3. So is this, from the licence of somebody else's repo:
+
+> If an AI is found to have been trained on this software or products derived from this software, the entire AI model is forfeit to required open-source and free distribution immediately after legal confirmation that the AI was indeed trained using the software.
+
+## One line it can read
+
+The tag in Linux's file comes from [SPDX](https://spdx.org/licenses/), which keeps a list of standard short names for licences. If you use MIT, you can put one in your README as a comment, where nobody will see it:
+
+```html title="README.md"
+<!-- SPDX-License-Identifier: MIT -->
+```
+
+I found 31 MIT repos in the dataset with that on a line of its own in the README, and all 31 were marked as MIT. Your code is in there either way, but at least it goes in with your licence attached.
+
+If you'd rather it wasn't in there at all, put your username into [Am I in The Stack?](https://huggingface.co/spaces/HuggingFaceCode/in-the-stack). It lists which of your repos they've got, and writes the removal request for you to send.
+
+And, _slightly_ related, but I also made a quick tool called [Have I Been Trained On?](https://haveibeentrainedon.peng.ly/), which does this for your writing instead of your code. Paste in a link to one of your blog posts, and it looks for your sentences in the text that open AI models were trained on.

@@ -1,0 +1,38 @@
+[
+  {
+    "Licence": "CC0",
+    "Recognised": 100
+  },
+  {
+    "Licence": "Unlicense",
+    "Recognised": 100
+  },
+  {
+    "Licence": "Boost",
+    "Recognised": 97
+  },
+  {
+    "Licence": "Apache-2.0",
+    "Recognised": 70
+  },
+  {
+    "Licence": "WTFPL",
+    "Recognised": 29
+  },
+  {
+    "Licence": "BSD-2-Clause",
+    "Recognised": 3
+  },
+  {
+    "Licence": "BSD-3-Clause",
+    "Recognised": 0
+  },
+  {
+    "Licence": "ISC",
+    "Recognised": 0
+  },
+  {
+    "Licence": "MIT",
+    "Recognised": 0
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "Project": "Linux",
+    "Licence": "GPL",
+    "Files in the set": "None"
+  },
+  {
+    "Project": "Nextcloud",
+    "Licence": "AGPL",
+    "Files in the set": "None"
+  },
+  {
+    "Project": "Git",
+    "Licence": "GPL",
+    "Files in the set": "3,375"
+  },
+  {
+    "Project": "Blender",
+    "Licence": "GPL",
+    "Files in the set": "10,849"
+  },
+  {
+    "Project": "WordPress",
+    "Licence": "GPL",
+    "Files in the set": "2,145"
+  },
+  {
+    "Project": "n8n",
+    "Licence": "Sustainable Use",
+    "Files in the set": "9,004"
+  },
+  {
+    "Project": "Vault",
+    "Licence": "BUSL",
+    "Files in the set": "6,788"
+  },
+  {
+    "Project": "Terraform",
+    "Licence": "BUSL",
+    "Files in the set": "3,769"
+  },
+  {
+    "Project": "Directus",
+    "Licence": "BUSL",
+    "Files in the set": "3,250"
+  }
+]

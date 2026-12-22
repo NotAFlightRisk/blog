@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/git-in-the-stack-linux-out/"><img src="https://blog.peng.ly/_astro/og.CV2Q-bXY.png" alt="Why Git is in an AI training set and Linux isn't" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/git-in-the-stack-linux-out/">Why Git is in an AI training set and Linux isn't</a></b><br />
+      The Stack v3 is meant to leave out GPL code. Git got in because the dataset thinks it hasn't got a licence, and it says the same about Terraform, React and nearly all MIT code.<br />
+      <sub>22 December 2026 · 5 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/licensing/">#licensing</a> <a href="https://blog.peng.ly/tags/github/">#github</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/will-signal-leave-canada/"><img src="https://blog.peng.ly/_astro/og.CN5Yi_31.png" alt="Will Signal leave Canada? 21 threats to quit, and no exits" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>31 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a> <a href="https://blog.peng.ly/tags/llm/">#llm</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/tmux-clipboard-reads/"><img src="https://blog.peng.ly/_astro/og.Dg2mAd5B.png" alt="That tmux clipboard tip lets servers read your last copy" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/tmux-clipboard-reads/">That tmux clipboard tip lets servers read your last copy</a></b><br />
-      Turned on tmux's set-clipboard to copy over SSH? The servers you log into can read your last copy back too, and your terminal never gets asked.<br />
-      <sub>30 October 2026 · 5 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/tmux/">#tmux</a> <a href="https://blog.peng.ly/tags/ssh/">#ssh</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 68 posts are in the archive](https://blog.peng.ly/archive/)
+[All 69 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

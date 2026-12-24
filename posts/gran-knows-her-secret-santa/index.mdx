@@ -1,0 +1,87 @@
+---
+title: Gran already knows who her Secret Santa is
+description: Two couples and Gran, no partners, and nobody twice. By the second Christmas Gran can work out exactly who's buying for her, and by the third there's no way left to draw the names.
+date: 2026-12-24
+tags: [privacy, javascript, opensource, christmas]
+---
+
+import Dots from '../../src/components/mdx/Dots.astro';
+import Draws from './Draws.astro';
+import families from './families.json';
+
+Here's one to try over Christmas dinner. Gran does Secret Santa with two couples, Dave and Sue, and Trish and Kev. Nobody can draw their own partner, nobody can get a name they've had before, and once the presents are open, everyone owns up.
+
+Last year Gran bought for Sue, Sue for Trish, Trish for Dave, Dave for Kev, and Kev for Gran. This year Gran's opened her slip, and it says Trish. Who's buying for Gran?
+
+<Draws />
+
+It's Dave, and she can work that out before anyone's been to the shops. With Gran buying for Trish, somebody else has to buy for Kev. It can't be Trish, because she's his partner. It can't be Dave, because he bought for Kev last year. So it's Sue. Now look at Dave. He can't have Sue, and Trish and Kev already have somebody buying for them, so the only name left for him is Gran.
+
+That isn't a lucky example, either. This family's first two Christmases can go 48 different ways, and Gran can name her Santa in every one of them. If she remembers the whole of last year's draw, her own slip gives her the whole of this year's.
+
+## It was only ever two people
+
+Even in the first year, with nothing to remember, Gran knows more than she should. Say her slip says Sue. Dave needs a present too, and it can't come from Sue, so it has to come from Trish or Kev. Whichever of those two isn't buying for Dave can't buy for their own partner, and Sue and Dave are both taken, so they must have Gran.
+
+It works the same way whoever's on her slip. Gran's Santa is always in the couple she isn't buying for, so she's down to two names as soon as she's read it. Somebody on Math StackExchange got their own Santa [down to one couple](https://math.stackexchange.com/questions/572314/what-am-i-getting-for-christmas-secret-santa-and-graph-theory) like this in 2013.
+
+In the second year, "nobody twice" gets rid of one of the two. In my example, all Gran had to remember was who gave Kev his present last Christmas, and she was sat in the room when he opened it.
+
+## There's no third year
+
+Dave, Sue, Trish and Kev can each only ever buy for three people, and one of the three is Gran. If they do this for three years and nobody gets the same name twice, all four of them have to have bought for Gran. But she only gets one present a year.
+
+So if your family's the same shape and you couldn't get the names to work this year, it wasn't the hat.
+
+Both rules are normal advice, and the draw sites will set them up for you. [Elfster's guide](https://www.elfster.com/blog/secret-santa-exclusions/) says that exclusions "exist to protect the one thing that makes Secret Santa fun: not knowing who has your name". In a big group that's fair enough. In a small family, every name you rule out is one fewer person who could be buying for you.
+
+If the only rule was that you can't draw yourself, five people would each guess their own Santa right 27% of the time, every year. Add both rules, and two couples and Gran start at 40% and go up to 73%. That's an average: Gran's always right in the second year, and the other four are right two times in three.
+
+<Dots title="How often you'd guess your own Santa" data={families} unit="%">
+  The average for everyone in the family, with both rules, if you remember last year's draw.
+</Dots>
+
+More people help, but they only buy you time. Three couples and Gran can't get past their fourth Christmas.
+
+## Let somebody have Sue again
+
+The fix is to drop "nobody twice" and keep "no partners". Somebody might end up buying for Sue two years running, but they'll cope. For two couples and Gran, that's a 40% guess every year for as long as you like, and Gran never gets better than 50/50.
+
+Only ruling out last year's name sounds like a fair compromise, and it does mean that you never run out of draws. But Gran still knows every year from the second one on, because last year was all she needed.
+
+Or you could keep both rules and never own up, not even to the person you bought for. That puts Gran back to 50/50 in the second year, but there still isn't a third.
+
+And if you're using a real hat, when somebody pulls out their partner or themselves, put **all** the slips back and start again. If they just swap theirs for another one, some draws become likelier than others. Somebody who watched the order you all drew in can use that, and in this family it takes the first year's 40% up to about 45%. Doing it properly means starting again six or seven times on average, so maybe have a drink first.
+
+## The last name in the hat
+
+Code gets this wrong too. This week I ran 14 of the Secret Santa packages on npm, all small hobby projects rather than the big draw sites. Three of them trip over the same thing. They pick names one at a time, and in about 13% of five-person draws, the last person's left holding their own.
+
+What happens next depends on the package. One loops forever, one throws an error, and one carries on and leaves somebody without a present. Two more go wrong in their own way: one gives people their own name in about one draw in six, and the other hasn't shuffled anything since Node 11, so everybody just buys for the next person on the list.
+
+It's the same answer as the hat. Shuffle all of them, check, and if anybody's got a bad one, start again:
+
+```js
+const partner = {
+  Dave: 'Sue', Sue: 'Dave',
+  Trish: 'Kev', Kev: 'Trish',
+};
+const people = [...Object.keys(partner), 'Gran'];
+
+const bad = (from, to) =>
+  from === to || to === partner[from];
+
+const shuffle = (names) => {
+  for (let i = names.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [names[i], names[j]] = [names[j], names[i]];
+  }
+  return names;
+};
+
+let draw;
+do draw = shuffle([...people]);
+while (people.some((from, i) => bad(from, draw[i])));
+```
+
+You could add "nobody twice" to `bad` as well. It'll work this year and next year, and the year after that it'll still be shuffling at Easter.

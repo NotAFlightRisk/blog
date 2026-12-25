@@ -1,0 +1,13 @@
+[
+  { "week from": "30 Nov", "share of normal": 100 },
+  { "week from": "7 Dec", "share of normal": 101 },
+  { "week from": "14 Dec", "share of normal": 104 },
+  { "week from": "21 Dec (Christmas)", "share of normal": 41 },
+  { "week from": "28 Dec (New Year)", "share of normal": 34 },
+  { "week from": "4 Jan", "share of normal": 76 },
+  { "week from": "11 Jan", "share of normal": 92 },
+  { "week from": "18 Jan", "share of normal": 99 },
+  { "week from": "25 Jan", "share of normal": 102 },
+  { "week from": "1 Feb", "share of normal": 112 },
+  { "week from": "8 Feb", "share of normal": 107 }
+]

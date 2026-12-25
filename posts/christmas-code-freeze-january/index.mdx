@@ -1,0 +1,54 @@
+---
+title: Do Christmas code freezes just save up outages for January?
+description: A code freeze is supposed to get you a quiet Christmas and a rough January. In seven winters of incidents from 81 status pages, I only found the quiet Christmas.
+date: 2026-12-25
+tags: [devops, sre, webdev, outages]
+---
+
+import Chart from '../../src/components/mdx/Chart.astro';
+import weeks from './weeks.json';
+
+A lot of companies have stopped shipping code until January. PagerDuty [asked 100 IT bosses](https://www.techtarget.com/news/ai-complicates-holiday-it-change-freezes-for-cios/886510/) at big American firms this month, and 46 of them said they'd frozen everything except emergency changes for the holidays.
+
+The argument against a freeze is that it doesn't get rid of any outages, it only delays them. Everybody's work piles up behind it, then goes out in one big rush in January. Niall Murphy, who co-wrote Google's book on keeping services running, [said last month](https://www.reworked.co/information-management/dont-let-vibe-coding-evade-the-holiday-code-freeze/) that "the post-freeze backlog usually generates outages of its own".
+
+That sounded right to me, so I went looking for the pile-up. Lots of services list their past incidents on a public status page. I picked 81 well-known ones, from GitHub and Discord to Duolingo and Ring, and downloaded their history back to the end of 2018, or as far as it went. If a freeze only delays outages, January should be busier than normal.
+
+<Chart title="Incidents posted each week, compared to a normal week" data={weeks} unit="%">
+  The seven winters before this one, added together. It counts incidents marked minor or worse, on weekdays that aren't American public holidays. 100% is a normal week for the same pages in autumn or spring.
+</Chart>
+
+It isn't. Christmas and New Year are both way down, the first week back is still quiet, and the rest of January is about normal.
+
+If those outages had only been delayed, they'd have to turn up later on top of the usual ones. Over the seven winters, the pages posted about 640 fewer incidents than normal between 21 December and 9 January. For the rest of January, they posted slightly fewer than normal again. February is a bit busier, but nowhere near busy enough to make up the difference.
+
+The closest I got to a pile-up was when I counted only the serious incidents. In most of the winters, there were a few more of those than normal in the third week of January. It came to about 20 extra altogether, after about 250 had gone missing over Christmas.
+
+I can't tell you which of the 81 had a freeze on, because their status pages don't say. But if freezes usually led to a rough January, I'd expect to see at least some of it here.
+
+<details>
+<summary>All 81 status pages</summary>
+
+Ably, Acquia, Airtable, Akamai, Asana, Atlassian (Jira), Box, Buildkite, Canva, CircleCI, Claude, Cloudinary, Cloudways, CockroachDB Cloud, Codecov, Coinbase, Confluent Cloud, Coursera, crates.io, DigiCert, DigitalOcean, Discord, Dropbox, Duo, Duolingo, Elastic, Epic Games, Expo, Figma, FreshBooks, GitHub, Grammarly, Gusto, Harvest, Honeycomb, HubSpot, Instructure, JumpCloud, Kinsta, Klaviyo, Kraken, LaunchDarkly, Linode, Mailgun, Mapbox, monday.com, MongoDB, Netlify, New Relic, ngrok, npm, 1Password, Optimizely, Pantheon, Postman, PubNub, Pusher, Python, Red Hat, Reddit, Render, Ring, RubyGems, Scaleway, Segment, Sentry, Snowflake, SparkPost, Squarespace, SurveyMonkey, Tidio, Toggl, Trello, Typeform, Ubiquiti, Udemy, UpCloud, Vercel, Vimeo, Webflow, Wikimedia.
+
+</details>
+
+## Maybe nobody was there to post them
+
+Status pages are written by people, and at Christmas a lot of those people are off work. Weekends seem to have the same problem. UptimeRobot [found](https://uptimerobot.com/reports/status-page-reporting-2026/) that status pages list 62% fewer incidents on a weekend day than on a weekday, but the failures picked up by its own automatic checks only drop by 7%. So some of the Christmas dip is probably just people not posting.
+
+I don't think that explains all of it, because the automatic counts go down at Christmas too. ThousandEyes counts network outages by machine, and I found its numbers for New Year week in [2021, 2022](https://www.networkworld.com/article/968540/covid-19-weekly-health-check-of-isps-cloud-providers-and-conferencing-services.html) and [2026](https://www.networkworld.com/article/4113326/2026-network-outage-report-and-internet-health-check.html). Each time, there were at least a quarter fewer outages than in a normal week that winter.
+
+## American services take American holidays off
+
+My best guess for the rest of the dip is that nobody's changing anything. Google's engineers [reckon](https://sre.google/sre-book/introduction/) that about 70% of outages come from somebody changing a system that was already running.
+
+You can see something similar on other American holidays, like Labor Day and the 4th of July. The 67 American services on my list post half as many incidents as normal on those days, while the 14 from other countries only drop by about a fifth. So I think it comes down to whether the engineers are at work. A lot of their customers have the day off as well, though, and I can't rule that out as the reason.
+
+## You might not need to freeze everything
+
+In the winter of 2023, Meta tried a freeze that didn't stop everybody. It [scored each change](https://trace.tennessee.edu/utk-comppubs/12) by how likely it was to cause an outage, and only held back the risky ones, which came to 16% of them. That meant 42% more changes went out than the year before, and Meta still had 52% fewer outages. Those are Meta's own numbers about its own tool, but I'd much rather have that than a month of nobody being allowed to merge anything.
+
+If you're on call this week, you'll probably be fine. Only 10 of the 81 services have posted an incident on a Christmas Day, not counting a few that were marked as having no impact. Epic Games is the unlucky one, because its players had trouble logging in on Christmas Day in both 2022 and [2025](https://status.epicgames.com/incidents/n9csh1ft7fkq).
+
+And Scaleway, a French hosting company, has had an incident open [since 18 December](https://status.scaleway.com/incidents/93zz387n2h99). It's called "fête de fin d'année / year-end holidays", and it's there to tell you that support is shut overnight on Christmas Eve and New Year's Eve.

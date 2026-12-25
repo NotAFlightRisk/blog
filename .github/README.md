@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/christmas-code-freeze-january/"><img src="https://blog.peng.ly/_astro/og.CQ3qREIW.png" alt="Do Christmas code freezes just save up outages for January?" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/christmas-code-freeze-january/">Do Christmas code freezes just save up outages for January?</a></b><br />
+      A code freeze is supposed to get you a quiet Christmas and a rough January. In seven winters of incidents from 81 status pages, I only found the quiet Christmas.<br />
+      <sub>25 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/devops/">#devops</a> <a href="https://blog.peng.ly/tags/sre/">#sre</a> <a href="https://blog.peng.ly/tags/webdev/">#webdev</a> <a href="https://blog.peng.ly/tags/outages/">#outages</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/git-in-the-stack-linux-out/"><img src="https://blog.peng.ly/_astro/og.CV2Q-bXY.png" alt="Why Git is in an AI training set and Linux isn't" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>1 November 2026 · 4 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/vscode/">#vscode</a> <a href="https://blog.peng.ly/tags/bash/">#bash</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/local-models-leak-through-the-ui/"><img src="https://blog.peng.ly/_astro/og.B5MZuZkB.png" alt="Your local model can't phone home. Your chat UI can" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/local-models-leak-through-the-ui/">Your local model can't phone home. Your chat UI can</a></b><br />
-      Running the model yourself doesn't keep a chat private if the web UI loads what it writes. Four of five self-hosted front-ends I tried sent my message out.<br />
-      <sub>31 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a> <a href="https://blog.peng.ly/tags/llm/">#llm</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 69 posts are in the archive](https://blog.peng.ly/archive/)
+[All 70 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

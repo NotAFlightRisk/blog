@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/fake-grandson-never-needed-ai/"><img src="https://blog.peng.ly/_astro/og.CF7ZjAza.png" alt="The fake grandson never needed an AI voice clone" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/fake-grandson-never-needed-ai/">The fake grandson never needed an AI voice clone</a></b><br />
+      Reports of fake relatives ringing Americans have dropped since voice cloning got cheap. The scam call to warn your parents about is the fake official.<br />
+      <sub>26 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/scams/">#scams</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/christmas-code-freeze-january/"><img src="https://blog.peng.ly/_astro/og.CQ3qREIW.png" alt="Do Christmas code freezes just save up outages for January?" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>2 November 2026 · 3 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/mcp/">#mcp</a> <a href="https://blog.peng.ly/tags/github/">#github</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/vscode-keeps-space-prefixed-commands/"><img src="https://blog.peng.ly/_astro/og.M1Rt917J.png" alt="VS Code remembers the commands you hid with a space" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/vscode-keeps-space-prefixed-commands/">VS Code remembers the commands you hid with a space</a></b><br />
-      A leading space keeps a command out of bash and zsh history. VS Code's terminal saves it anyway, and over Remote-SSH it lands on your laptop.<br />
-      <sub>1 November 2026 · 4 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/vscode/">#vscode</a> <a href="https://blog.peng.ly/tags/bash/">#bash</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 70 posts are in the archive](https://blog.peng.ly/archive/)
+[All 71 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

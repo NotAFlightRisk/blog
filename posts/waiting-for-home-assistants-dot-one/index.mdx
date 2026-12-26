@@ -1,0 +1,66 @@
+---
+title: Is it worth waiting for Home Assistant's .1 release?
+description: Under a third of the bugs I followed were fixed in the .1, and a finished fix can still miss it. Here's how to check if the next update breaks something you use.
+date: 2026-12-23
+tags: [home-assistant, self-hosting, opensource, github]
+---
+
+import Breakdown from '../../src/components/mdx/Breakdown.astro';
+import Timeline from '../../src/components/mdx/Timeline.astro';
+import fixes from './fixes.json';
+
+Ask anyone if it's safe to update Home Assistant yet, and they'll tell you to wait for the .1. The .0 comes out on the first Wednesday of the month, other people find the bugs, and a few days later you get a version with those bugs fixed.
+
+In October, it was the .1 that broke things. Some of TP-Link's older Kasa plugs [worked on 2026.10.0 and stopped on 2026.10.1](https://github.com/home-assistant/core/issues/185859), which came with a new version of the library that talks to them. The fix came out in 2026.11.0, three and a half weeks later. If you'd ignored the advice and stayed on the .0, your plugs were fine.
+
+That was one bad update, so I went to see what the .1 normally does for you.
+
+## Most fixes aren't in the .1
+
+I read the bugs that people reported in the first week of the October, November and December releases. I kept the ones where something had worked the month before, and where it did turn out to be Home Assistant that broke it. That left 52, and I looked up which release each one was fixed in.
+
+<Breakdown title="Which release fixed it" data={fixes}>
+  The 52 bugs, by the first release with a fix in it, as of 23 December. More than half of the ones that aren't out yet are from December, so they've had the least time.
+</Breakdown>
+
+All but three of them were reported before that month's .1 came out, and the .1 still didn't fix half of them in any month. If you held out for the last patch of the month instead, you'd get just under half.
+
+To be fair to the .1, it did get the big one. In November, [Alexa devices](https://github.com/home-assistant/core/issues/190478) kept dropping out every five minutes, which had more reports than anything else on my list. That was fixed five days later, in 2026.11.1. So waiting a few days is still a decent habit. It just doesn't tell you whether the thing that you use has been fixed.
+
+## A finished fix can miss the patch
+
+A patch release isn't everything that's been fixed so far. Fixes go into the code for a future monthly release, and they only get into this month's patches if someone also [adds them to a milestone](https://contributors.home-assistant.io/releases/guides/patch-releases/), which is GitHub's way of saying which version something is meant for.
+
+Here's what happened with [SleepIQ](https://github.com/home-assistant/core/issues/196244), which connects Sleep Number's smart beds:
+
+<Timeline>
+
+- **2 December** 2026.12.0 comes out, and some beds won't connect.
+- **3 December** One of the owners reports it, and a developer sends in a [fix](https://github.com/home-assistant/core/pull/196472) the same day.
+- **16 December** The fix is approved and merged, without a milestone.
+- **19 December** 2026.12.3 comes out, and the fix isn't in it.
+- **20 December** There's a [new bug report](https://github.com/home-assistant/core/issues/199247) from another owner, whose bed won't connect on 2026.12.3.
+
+</Timeline>
+
+Ten of the 52 went like that, with a fix that was finished before the month's last patch came out but wasn't in it. Sometimes there's a good reason. A fix for LIFX bulbs did have a milestone, but it was [taken off](https://github.com/home-assistant/core/pull/185640#issuecomment-6221156622) because the fix wouldn't merge cleanly into the patch. The other nine never had one, and I don't know if that was a decision or if nobody thought to ask.
+
+Asking does work. When the mop settings on [Roborock vacuums](https://github.com/home-assistant/core/issues/196594) broke in 2026.12.0, a developer noticed that there was already a fix, which had been merged a few days too late for that release. They asked if it could go in a patch. The fix got its milestone the next day, and it was in 2026.12.1 the day after that.
+
+## What to check before you update
+
+Most of these bugs only affect one integration, so what matters is whether it's one of yours. Search Home Assistant's [issues](https://github.com/home-assistant/core/issues) for the ones you'd really miss:
+
+```text
+is:issue label:"integration: sleepiq"
+```
+
+The name to use is the last part of the integration's address in the [docs](https://www.home-assistant.io/integrations/sleepiq/), and the newest reports come first.
+
+Don't just look at the open ones, which is all that GitHub shows you by default. An issue often gets closed as soon as its fix is merged, and that can be weeks before you can install it. The first SleepIQ report is closed, and those beds still don't connect.
+
+If there's a fix, open its pull request and look for a milestone in the sidebar, because that's the version to wait for. If it hasn't got one, it'll probably be next month. You can ask for it sooner on the pull request, and Home Assistant's guide says that something which worked last month and broke in this one is more likely to get picked.
+
+Make a backup right before you update, too. Somebody who went back from 2026.12.0 to 2026.11.3 found that [their pool controls wouldn't load](https://github.com/home-assistant/core/issues/197047), because the update had already changed how their devices were saved. I ran into the same sort of thing when I tried [rolling back 15 self-hosted apps](/old-tag-new-database/).
+
+The next patch, 2026.12.4, is due on 24 December. As of the 23rd, the SleepIQ fix isn't in its [milestone](https://github.com/home-assistant/core/milestone/850).

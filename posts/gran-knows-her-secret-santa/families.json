@@ -1,0 +1,27 @@
+[
+  {
+    "Family": "Two couples",
+    "First year": 50,
+    "Second year": 100
+  },
+  {
+    "Family": "Two couples and Gran",
+    "First year": 40,
+    "Second year": 73
+  },
+  {
+    "Family": "Three couples",
+    "First year": 30,
+    "Second year": 47
+  },
+  {
+    "Family": "Three couples and Gran",
+    "First year": 23,
+    "Second year": 32
+  },
+  {
+    "Family": "Four couples",
+    "First year": 18,
+    "Second year": 23
+  }
+]

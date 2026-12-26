@@ -1,0 +1,163 @@
+---
+const spots = {
+  Dave: [60, 45],
+  Sue: [60, 125],
+  Trish: [260, 45],
+  Kev: [260, 125],
+  Gran: [160, 205],
+  '?': [32, 205],
+} as const;
+type Name = keyof typeof spots;
+const width = (name: Name) => (name === '?' ? 40 : 72);
+
+const draws: { title: string; label: string; picks: [Name, Name][] }[] = [
+  {
+    title: 'Last year',
+    label:
+      'Last year: Gran bought for Sue, Sue for Trish, Trish for Dave, Dave for Kev and Kev for Gran.',
+    picks: [
+      ['Gran', 'Sue'],
+      ['Sue', 'Trish'],
+      ['Trish', 'Dave'],
+      ['Dave', 'Kev'],
+      ['Kev', 'Gran'],
+    ],
+  },
+  {
+    title: 'This year',
+    label: 'This year: Gran is buying for Trish, and a question mark is buying for Gran.',
+    picks: [
+      ['Gran', 'Trish'],
+      ['?', 'Gran'],
+    ],
+  },
+];
+
+// from the edge of one name to the edge of the next
+const line = ([from, to]: [Name, Name]) => {
+  const [x1, y1] = spots[from];
+  const [x2, y2] = spots[to];
+  const [dx, dy] = [x2 - x1, y2 - y1];
+  const reach = (name: Name) =>
+    Math.min((width(name) / 2 + 6) / Math.abs(dx || 1e-9), 23 / Math.abs(dy || 1e-9));
+  return {
+    x1: x1 + dx * reach(from),
+    y1: y1 + dy * reach(from),
+    x2: x2 - dx * reach(to),
+    y2: y2 - dy * reach(to),
+    class: from === '?' ? 'mystery' : undefined,
+  };
+};
+---
+
+<div class="draws">
+  {draws.map(({ title, label, picks }, index) => (
+    <figure>
+      <figcaption>{title}</figcaption>
+      <svg viewBox="0 0 320 232" role="img" aria-label={label}>
+        <marker
+          id={`santa-tip-${index}`}
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto"
+        >
+          <path d="M0 0 10 5 0 10z" />
+        </marker>
+        <rect class="couple" x="12" y="15" width="96" height="140" rx="12" />
+        <rect class="couple" x="212" y="15" width="96" height="140" rx="12" />
+        {picks.map((pick) => (
+          <line {...line(pick)} marker-end={`url(#santa-tip-${index})`} />
+        ))}
+        {(Object.keys(spots) as Name[])
+          .filter((name) => name !== '?' || picks.some(([from]) => from === name))
+          .map((name) => (
+            <g class:list={{ gran: name === 'Gran' }} transform={`translate(${spots[name]})`}>
+              <rect x={-width(name) / 2} y="-18" width={width(name)} height="36" rx="18" />
+              <text text-anchor="middle" dominant-baseline="central">
+                {name}
+              </text>
+            </g>
+          ))}
+      </svg>
+    </figure>
+  ))}
+  <p>Each grey box is a couple, and an arrow means "is buying for".</p>
+</div>
+
+<style>
+  .draws {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-l) var(--space-2xl);
+    margin-block: var(--space-xl);
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    margin-bottom: var(--space-s);
+    font-size: var(--text-large);
+    font-weight: var(--weight-title);
+    letter-spacing: var(--tracking-title);
+  }
+
+  p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-small);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .couple {
+    fill: var(--surface-hover);
+  }
+
+  line {
+    stroke: var(--text);
+    stroke-width: 2.5;
+
+    &.mystery {
+      stroke-dasharray: 6 5;
+    }
+  }
+
+  marker path {
+    fill: var(--text);
+  }
+
+  g {
+    & rect {
+      fill: var(--bg);
+      stroke: var(--text);
+      stroke-width: 2;
+    }
+
+    & text {
+      fill: var(--text);
+      font-size: 17px;
+      font-weight: var(--weight-strong);
+    }
+  }
+
+  .gran {
+    & rect {
+      fill: var(--accent);
+      stroke: var(--on-accent);
+    }
+
+    & text {
+      fill: var(--on-accent);
+    }
+  }
+</style>

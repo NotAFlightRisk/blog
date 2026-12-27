@@ -1,0 +1,71 @@
+---
+title: Deleting the last hour in Chrome can delete years of work
+description: If you've opened a site in the last hour, deleting that hour can take work you saved there long ago, and leave its tracking cookie behind. Firefox does it too.
+date: 2026-12-27
+tags: [privacy, chrome, firefox, browsers]
+---
+
+import Figure from '../../src/components/mdx/Figure.astro';
+import Matrix from '../../src/components/mdx/Matrix.astro';
+import penguin from './penguin.png';
+import gone from './gone.png';
+import dialog from './dialog.png';
+import left from './left.json';
+
+This morning I drew a penguin.
+
+<Figure src={penguin} alt="A line drawing of a penguin, made of ovals. Next to it is written: please do not delete me." />
+
+I drew him in [Excalidraw](https://excalidraw.com/), a whiteboard that saves your drawing in your browser, so you don't need an account. Then I left him alone for an hour.
+
+When the hour was up I opened Excalidraw again, but I didn't draw or click anything. Then I went to "Delete browsing data" in Chrome, picked "Last hour" and pressed the button. The penguin was an hour and four minutes old, so he should have been safe.
+
+<Figure src={gone} alt="Excalidraw's empty start screen, which says: Your drawings are saved in your browser's storage. Browser storage can be cleared unexpectedly. Save your work to a file regularly to avoid losing it.">
+  What I got when I went back. To be fair to Excalidraw, it does say that "browser storage can be cleared unexpectedly".
+</Figure>
+
+He'd have gone just the same if I'd drawn him last year.
+
+## Why your older work goes too
+
+Chrome doesn't know when you drew each thing. When it deletes the last hour, it only looks at when each site last changed anything it's saved in your browser. If that was in the last hour, [Chrome deletes everything the site had saved there](https://github.com/chromium/chromium/blob/161.0.8219.4/content/browser/storage_partition_impl.cc#L373), however old it is. (Sites have two main places to save things, localStorage and IndexedDB, and Chrome checks each of them separately.)
+
+I didn't change anything in that hour, but Excalidraw did. A lot of sites save some little thing as soon as you open them, like your settings or which version you've got. Once they've done that, Chrome treats all of your older work as if it was from the last hour too.
+
+I tried it on 12 more apps that keep things in your browser. I had a quick go on each one, waited the hour, opened it again without touching it, and deleted the last hour. Ten of them lost everything in the place where they keep your work or your settings, and those included tldraw, draw.io, vscode.dev, JS Paint and Wordle. The other two, Photopea and Universal Paperclips, were fine because they hadn't saved anything when I opened them.
+
+To check that age really makes no difference, I set a browser's clock back to December 2023 and saved something on a test site. Then I came back to today, saved one more thing, and deleted the last hour. Both of them were gone.
+
+If you're signed in to a site, your work's probably on its server and you won't lose it. It's the things without an account that you need to worry about, because your browser has the only copy.
+
+## The tracking cookie stays
+
+Here's the bit that annoyed me. [A Dark Room](https://adarkroom.doublespeakgames.com/) is a text adventure that keeps your saved game in the browser. It's also got Google Analytics, which gives you an ID and keeps it in a cookie. When I deleted the last hour, my save went (I'd only just started, luckily) and the ID stayed.
+
+That's because each cookie has its own date, which is when it was made, and Chrome [only deletes the ones made in the last hour](https://github.com/chromium/chromium/blob/161.0.8219.4/net/cookies/cookie_deletion_info.cc#L106). If a site saves the same ID again, [the cookie keeps its old date](https://github.com/chromium/chromium/blob/161.0.8219.4/net/cookies/cookie_monster.cc#L1609). So if a site gave you an ID last year and it's never changed, deleting the last hour won't touch it.
+
+Firefox 162 does both of these too. This is what the two browsers left behind on my test sites:
+
+<Matrix title="What's left after you delete the last hour" data={left}>
+  The work and the cookie were both more than an hour old. Chrome 161 and Firefox 162 gave the same answers.
+</Matrix>
+
+## Chrome's developers have known since 2014
+
+Somebody [asked about this](https://groups.google.com/a/chromium.org/g/chromium-html5/c/L-cM3lAkXNM) on a Chromium mailing list in February 2014. The developer who replied agreed that it "doesn't seem ideal, but it's not obvious what would be better".
+
+It came up [again in 2023](https://issues.chromium.org/issues/40275794), when somebody deleted their last hour and lost "critical work data". One of Chrome's developers called it "a very destructive action without seeming like one up front", but the bug was closed as "Won't Fix".
+
+It is a hard one to fix. Chrome can't pick the last hour's changes out of a site's database, so it has to delete all of it or none of it. If it kept your old work, it would also keep whatever you were trying to hide.
+
+But they could at least warn you. [Google's help page](https://support.google.com/chrome/answer/2392709?co=GENIE.Platform%3DDesktop) tells you to "choose a time range, like Last hour or All time" and then to select "Cookies and other site data". It never says that older things can go too, and that box is already ticked unless you've changed it before.
+
+## What to do instead
+
+If you only want to hide where you've been, untick "Cookies and other site data" before you press delete. I'd kept a copy of my browser's data from before, so I tried again with that box empty, and the penguin was fine.
+
+<Figure src={dialog} alt="The top of Chrome's Delete browsing data box, with Last hour picked. Browsing history is ticked, and Cookies and other site data isn't.">
+  Leave the second box empty and you'll keep your work.
+</Figure>
+
+If you know beforehand that you'll want to hide something, like a birthday present, use an Incognito window. And if there's a drawing or a saved game that you'd be sad to lose, save it to a file now and then, like Excalidraw says.

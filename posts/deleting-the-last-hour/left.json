@@ -1,0 +1,12 @@
+[
+  {
+    "On a site that...": "you didn't open",
+    "Your old work": "Still there",
+    "Its old ID cookie": "Still there"
+  },
+  {
+    "On a site that...": "you opened, and it saved something",
+    "Your old work": "Gone",
+    "Its old ID cookie": "Still there"
+  }
+]

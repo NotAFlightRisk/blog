@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/deleting-the-last-hour/"><img src="https://blog.peng.ly/_astro/og.BaBtALVj.png" alt="Deleting the last hour in Chrome can delete years of work" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/deleting-the-last-hour/">Deleting the last hour in Chrome can delete years of work</a></b><br />
+      If you've opened a site in the last hour, deleting that hour can take work you saved there long ago, and leave its tracking cookie behind. Firefox does it too.<br />
+      <sub>27 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/chrome/">#chrome</a> <a href="https://blog.peng.ly/tags/firefox/">#firefox</a> <a href="https://blog.peng.ly/tags/browsers/">#browsers</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/fake-grandson-never-needed-ai/"><img src="https://blog.peng.ly/_astro/og.CF7ZjAza.png" alt="The fake grandson never needed an AI voice clone" width="240" /></a>
     </td>
     <td valign="top">
@@ -500,19 +510,9 @@
       <sub>3 November 2026 · 4 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/uuid/">#uuid</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/whoever-takes-your-github-name/"><img src="https://blog.peng.ly/_astro/og.wLNLS7pI.png" alt="Whoever takes your old GitHub name gets your MCP namespace" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/whoever-takes-your-github-name/">Whoever takes your old GitHub name gets your MCP namespace</a></b><br />
-      Rename your GitHub account and whoever takes the old name can publish new versions of your MCP servers. 145 live ones sit under names nobody holds.<br />
-      <sub>2 November 2026 · 3 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/mcp/">#mcp</a> <a href="https://blog.peng.ly/tags/github/">#github</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 71 posts are in the archive](https://blog.peng.ly/archive/)
+[All 72 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

@@ -512,7 +512,7 @@
   </tr>
 </table>
 
-[All 72 posts are in the archive](https://blog.peng.ly/archive/)
+[Every post is in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---

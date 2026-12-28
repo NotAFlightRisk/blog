@@ -1,0 +1,70 @@
+---
+title: The report spam button can block your password resets
+description: Report an email as spam in Yahoo, AOL or Outlook.com, and the company behind it may stop sending you anything, including password resets and login codes.
+date: 2026-12-28
+tags: [privacy, security, email, passwords]
+---
+
+import Figure from '../../src/components/mdx/Figure.astro';
+import Quote from '../../src/components/mdx/Quote.astro';
+import nothing from './nothing.png';
+
+In August 2021, somebody told Plex's forum that their password reset emails weren't turning up. They'd looked in their spam folder, and they'd added both of Plex's addresses to their safe list. Someone from Plex looked into it, and found that Plex wasn't sending the emails at all:
+
+<Quote by="A Plex employee" href="https://forums.plex.tv/t/733803">emails were not sent to you because someone with access to your email marked an account info email as spam so the email server will not send more</Quote>
+
+Plex took their address off the list, and the reply came the same day: "Thanks, works now!"
+
+I found at least eight threads like that on Plex's forum. Each time, somebody couldn't get a password reset or a login email, and it turned out that Plex had stopped emailing them because of a spam report.
+
+Pressing "report spam" feels like it's between you and your inbox. But some mailboxes also tell the company that you pressed it, and the company's mail service may then stop emailing you for good.
+
+## Who finds out that I pressed it?
+
+If you're on Gmail or iCloud, nobody gets your name. [Neither of them](https://www.twilio.com/docs/sendgrid/concepts/reputation/spam-reports-and-fbls) tells companies who reported their emails.
+
+Yahoo does. It sends companies a report for each email that gets marked as spam, ["so that the sender can suppress that recipient from further campaigns"](https://senders.yahooinc.com/complaint-feedback-loop/). AOL is run by Yahoo, so it works the same way there. The company has to sign up for the reports, but SendGrid, one of the big mail services, [signs all of its customers up](https://www.twilio.com/docs/sendgrid/concepts/reputation/spam-reports-and-fbls).
+
+[Outlook.com](https://sendersupport.olc.protection.outlook.com/snds/FAQ) sends reports too. In June, Microsoft [started leaving your address out of them](https://www.postmastery.com/outlook-feedback-loop-is-transitioning-to-arf-recipient-address-no-longer-available/), but the report still has the email's ID in it, and that can be enough for a mail service to work out who it was sent to.
+
+## Why would that stop my password reset?
+
+A lot of companies pay a mail service, like SendGrid or Amazon SES, to send their email. If too many people report a company's emails as spam, then the rest of its emails [can end up in spam folders](https://senders.yahooinc.com/faqs/) too. So once you've reported one, the mail service adds you to a "suppression list", which is a list of people it won't email again.
+
+The trouble is that the list can cover much more than the email you reported. At SendGrid, [Amazon SES](https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html) and [Resend](https://resend.com/docs/dashboard/emails/email-suppressions), it normally covers everything that the company sends from the same account. So if you report the newsletter, you can lose the password resets and the login codes as well.
+
+It doesn't have to work like that. PostHog keeps the two apart, and its docs promise that ["someone who reported your newsletter still gets their password reset"](https://posthog.com/docs/workflows/email/suppression).
+
+## Would anybody tell me?
+
+Probably not. When a website asks Amazon SES to email somebody who's on the list, SES ["accepts the message, but doesn't send it"](https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html). So the website tells you to check your inbox, and there's nothing in your inbox or your spam folder, because nothing was sent.
+
+<Figure src={nothing} alt="Two panels. The first is what the website says: Check your inbox, we've just sent you a login code. The second is what its mail service did: login code to you@yahoo.com, not sent, reported us as spam in March.">
+  You only get to see the one on the left. (I made this company up.)
+</Figure>
+
+The flashcard site AnkiWeb is the only one I found that owns up to it. If you're on its list, it says: ["We were unable to deliver your email, as you appear to have (perhaps accidentally) marked one of our emails as spam in the past."](https://forums.ankiweb.net/t/71010)
+
+## Can I undo it?
+
+Pressing "not spam" probably won't do it. Somebody [on itch.io](https://itch.io/post/11117545/view-in-topic) told Outlook that an email wasn't spam, and they still weren't getting any more, so an admin had to ask the mail service to let them back in.
+
+You'll need to write to the company's support, and it helps to use the right words. Ask them to "check if my address is on your mail service's suppression list, and take it off".
+
+Next time you're sick of a company's newsletter, look for a switch in your account settings first. Unsubscribing is usually fine, but even that can go wrong. SendGrid has a type of unsubscribe link that stops every email from the company, ["including non-promotional ones like password resets"](https://www.twilio.com/docs/sendgrid/ui/sending-email/index-suppressions).
+
+So keep the spam button for strangers.
+
+## What if it's my site?
+
+Then you might have users who are locked out, and they can't log in to tell you. Your mail service's dashboard should have a page for suppressions, so look there for spam reports from people who have an account with you.
+
+You can also tell your mail service to ignore spam reports when somebody asks for a password reset. In SendGrid, you turn on [`bypass_spam_management`](https://www.twilio.com/docs/sendgrid/ui/sending-email/index-suppressions) for that email. In Amazon SES, you send it with [a configuration set](https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list-config-level.html) that overrides the list.
+
+GitLab uses Mailgun, and it had users who couldn't reset their password because Mailgun had them down as a spam report. They were "effectively locked out of their account", so [in January 2023](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/108257) GitLab added a header to its password reset emails:
+
+```ruby title="app/mailers/devise_mailer.rb"
+headers['X-Mailgun-Suppressions-Bypass'] = 'true'
+```
+
+Just don't put it on the newsletter.

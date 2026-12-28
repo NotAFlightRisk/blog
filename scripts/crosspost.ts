@@ -30,7 +30,7 @@ const source = (slug: string) =>
 // deleted posts, drafts and quiet ones stay where they are
 const wanted = [...new Set(touched)].filter((slug) => {
   const file = source(slug);
-  return file && !/^(draft|quiet): true$/m.test(readFileSync(file, 'utf8'));
+  return file && !/^(draft|quiet): true\b/m.test(readFileSync(file, 'utf8'));
 });
 
 async function dev(path: string, init: RequestInit = {}) {

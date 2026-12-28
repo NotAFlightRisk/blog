@@ -3,7 +3,7 @@ import rss from '@astrojs/rss';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
 import { render } from 'astro:content';
-import { absolute, chartUrl, getPosts, postUrl, type Post } from '../lib/posts';
+import { absolute, chartUrl, getPosts, isLoud, postUrl, type Post } from '../lib/posts';
 import { site } from '../site';
 
 const container = await AstroContainer.create({
@@ -36,7 +36,7 @@ async function html(post: Post) {
 const feedSize = 20;
 
 export async function GET() {
-  const posts = (await getPosts()).slice(0, feedSize);
+  const posts = (await getPosts()).filter(isLoud).slice(0, feedSize);
   return rss({
     title: site.name,
     description: site.description,

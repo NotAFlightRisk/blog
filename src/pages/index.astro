@@ -2,11 +2,11 @@
 import Intro from '../components/Intro.astro';
 import PostList from '../components/PostList.astro';
 import Base from '../layouts/Base.astro';
-import { absolute, getPosts } from '../lib/posts';
+import { absolute, getPosts, isLoud } from '../lib/posts';
 import { latest, person, site } from '../site';
 
 const posts = await getPosts();
-const shown = posts.slice(0, latest);
+const shown = posts.filter(isLoud).slice(0, latest);
 const url = absolute('/');
 const schema = [
   { '@type': 'WebSite', name: site.name, url, inLanguage: site.lang },
@@ -26,7 +26,7 @@ const schema = [
   <Intro title="Blog">
     {site.description}. Follow along with <a href="/subscribe/">RSS</a>.
   </Intro>
-  {posts.length ? <PostList posts={shown} featured priority /> : <p>Nothing here yet. Noot.</p>}
+  {shown.length ? <PostList posts={shown} featured priority /> : <p>Nothing here yet. Noot.</p>}
   {posts.length > shown.length && (
     <p class="more">
       <a class="button raised" href="/archive/">

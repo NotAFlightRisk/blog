@@ -27,10 +27,10 @@ const touched = named.length
       .map((path) => path.split('/')[1]);
 const source = (slug: string) =>
   ['mdx', 'md'].map((ext) => `posts/${slug}/index.${ext}`).find(existsSync);
-// deleted posts and drafts stay where they are
+// deleted posts, drafts and quiet ones stay where they are
 const wanted = [...new Set(touched)].filter((slug) => {
   const file = source(slug);
-  return file && !/^draft: true$/m.test(readFileSync(file, 'utf8'));
+  return file && !/^(draft|quiet): true\b/m.test(readFileSync(file, 'utf8'));
 });
 
 async function dev(path: string, init: RequestInit = {}) {

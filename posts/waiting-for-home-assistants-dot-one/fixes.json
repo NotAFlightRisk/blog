@@ -1,0 +1,18 @@
+[
+  {
+    "release": "The .1",
+    "bugs": 15
+  },
+  {
+    "release": "A later patch that month",
+    "bugs": 10
+  },
+  {
+    "release": "A later month's release",
+    "bugs": 13
+  },
+  {
+    "release": "Not out yet",
+    "bugs": 14
+  }
+]

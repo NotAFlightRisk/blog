@@ -11,6 +11,8 @@ export async function getPosts() {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+export const isLoud = (post: Post) => !post.data.quiet;
+
 export const postUrl = (post: Post) => `/${post.id}/`;
 export const rawUrl = (post: Post) => `/${post.id}.md`;
 export const pdfUrl = (post: Post) => `/${post.id}.pdf`;

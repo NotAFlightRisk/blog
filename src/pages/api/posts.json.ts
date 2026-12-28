@@ -1,9 +1,9 @@
 import { isoDate, readingTime } from '../../lib/format';
-import { absolute, getPosts, ogUrl, postUrl } from '../../lib/posts';
+import { absolute, getPosts, isLoud, ogUrl, postUrl } from '../../lib/posts';
 
-// every post, newest first, for anything else that wants to list them (peng.ly, mostly)
+// every post but the quiet ones, newest first, for anything that wants a list (peng.ly, mostly)
 export async function GET() {
-  const posts = (await getPosts()).map((post) => ({
+  const posts = (await getPosts()).filter(isLoud).map((post) => ({
     slug: post.id,
     title: post.data.title,
     description: post.data.description,

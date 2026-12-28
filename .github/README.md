@@ -12,6 +12,36 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/deleting-the-last-hour/"><img src="https://blog.peng.ly/_astro/og.BaBtALVj.png" alt="Deleting the last hour in Chrome can delete years of work" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/deleting-the-last-hour/">Deleting the last hour in Chrome can delete years of work</a></b><br />
+      If you've opened a site in the last hour, deleting that hour can take work you saved there long ago, and leave its tracking cookie behind. Firefox does it too.<br />
+      <sub>27 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/chrome/">#chrome</a> <a href="https://blog.peng.ly/tags/firefox/">#firefox</a> <a href="https://blog.peng.ly/tags/browsers/">#browsers</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
+      <a href="https://blog.peng.ly/fake-grandson-never-needed-ai/"><img src="https://blog.peng.ly/_astro/og.CF7ZjAza.png" alt="The fake grandson never needed an AI voice clone" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/fake-grandson-never-needed-ai/">The fake grandson never needed an AI voice clone</a></b><br />
+      Reports of fake relatives ringing Americans have dropped since voice cloning got cheap. The scam call to warn your parents about is the fake official.<br />
+      <sub>26 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/scams/">#scams</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
+      <a href="https://blog.peng.ly/christmas-code-freeze-january/"><img src="https://blog.peng.ly/_astro/og.CQ3qREIW.png" alt="Do Christmas code freezes just save up outages for January?" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/christmas-code-freeze-january/">Do Christmas code freezes just save up outages for January?</a></b><br />
+      A code freeze is supposed to get you a quiet Christmas and a rough January. In seven winters of incidents from 81 status pages, I only found the quiet Christmas.<br />
+      <sub>25 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/devops/">#devops</a> <a href="https://blog.peng.ly/tags/sre/">#sre</a> <a href="https://blog.peng.ly/tags/webdev/">#webdev</a> <a href="https://blog.peng.ly/tags/outages/">#outages</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/git-in-the-stack-linux-out/"><img src="https://blog.peng.ly/_astro/og.CV2Q-bXY.png" alt="Why Git is in an AI training set and Linux isn't" width="240" /></a>
     </td>
     <td valign="top">
@@ -480,39 +510,9 @@
       <sub>3 November 2026 · 4 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/uuid/">#uuid</a></sub>
     </td>
   </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/whoever-takes-your-github-name/"><img src="https://blog.peng.ly/_astro/og.wLNLS7pI.png" alt="Whoever takes your old GitHub name gets your MCP namespace" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/whoever-takes-your-github-name/">Whoever takes your old GitHub name gets your MCP namespace</a></b><br />
-      Rename your GitHub account and whoever takes the old name can publish new versions of your MCP servers. 145 live ones sit under names nobody holds.<br />
-      <sub>2 November 2026 · 3 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/mcp/">#mcp</a> <a href="https://blog.peng.ly/tags/github/">#github</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/vscode-keeps-space-prefixed-commands/"><img src="https://blog.peng.ly/_astro/og.M1Rt917J.png" alt="VS Code remembers the commands you hid with a space" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/vscode-keeps-space-prefixed-commands/">VS Code remembers the commands you hid with a space</a></b><br />
-      A leading space keeps a command out of bash and zsh history. VS Code's terminal saves it anyway, and over Remote-SSH it lands on your laptop.<br />
-      <sub>1 November 2026 · 4 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/vscode/">#vscode</a> <a href="https://blog.peng.ly/tags/bash/">#bash</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/local-models-leak-through-the-ui/"><img src="https://blog.peng.ly/_astro/og.B5MZuZkB.png" alt="Your local model can't phone home. Your chat UI can" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/local-models-leak-through-the-ui/">Your local model can't phone home. Your chat UI can</a></b><br />
-      Running the model yourself doesn't keep a chat private if the web UI loads what it writes. Four of five self-hosted front-ends I tried sent my message out.<br />
-      <sub>31 October 2026 · 6 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a> <a href="https://blog.peng.ly/tags/self-hosting/">#self-hosting</a> <a href="https://blog.peng.ly/tags/llm/">#llm</a></sub>
-    </td>
-  </tr>
 </table>
 
-[All 69 posts are in the archive](https://blog.peng.ly/archive/)
+[All 72 posts are in the archive](https://blog.peng.ly/archive/)
 <!-- posts-end -->
 
 ---
@@ -520,7 +520,7 @@
 
 ## About
 
-The writing bit of [peng.ly](https://peng.ly). It's a static [Astro](https://astro.build) site with hardly any JavaScript (the theme toggle, plus search, copy buttons and the contents' place marker where they're used), and every post also comes as full-text RSS, plain Markdown, a PDF and an [llms.txt](https://blog.peng.ly/llms.txt) entry. There's a JSON list of the lot at [`/api/posts.json`](https://blog.peng.ly/api/posts.json) too.
+The writing bit of [peng.ly](https://peng.ly). It's a static [Astro](https://astro.build) site with hardly any JavaScript (the theme toggle, plus search, copy buttons and the contents' place marker where they're used), and every post also comes as full-text RSS, plain Markdown, a PDF and an [llms.txt](https://blog.peng.ly/llms.txt) entry. There's a JSON list of them at [`/api/posts.json`](https://blog.peng.ly/api/posts.json) too.
 
 <p align="center">
   <img src="screenshot.png" alt="A post on the blog, in the light and dark themes" width="800" />
@@ -543,7 +543,7 @@ tags: [meta, astro]
 ---
 ```
 
-`updated`, `draft`, `featured` and `cover` are optional, and an `.mdx` post can use the callouts, figures, videos, charts, stats, timelines and the rest in `src/components/mdx/`. The build checks every post, so a missing field or a typo in one stops it with a message saying what's wrong. The home page shows the 50 newest posts (the count lives in `src/site.ts`), and any marked `featured: true` get a bigger preview.
+`updated`, `draft`, `featured`, `quiet` and `cover` are optional, and an `.mdx` post can use the callouts, figures, videos, charts, stats, timelines and the rest in `src/components/mdx/`. The build checks every post, so a missing field or a typo in one stops it with a message saying what's wrong. The home page shows the 50 newest posts (the count lives in `src/site.ts`), and any marked `featured: true` get a bigger preview. A post marked `quiet: true` stays off the home page, the RSS feed, the JSON list and DEV, but it's still in the archive, tags, search and sitemap.
 
 Since feed readers and email clients can't draw the charts, the RSS feed swaps each one for a picture. So after adding or changing a chart, run `npm run charts` and commit the PNGs it drops in the post's `charts/` folder. CI fails if a post's charts and pictures don't add up.
 

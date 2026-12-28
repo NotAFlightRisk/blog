@@ -52,7 +52,7 @@ const list = [
   '<table>',
   ...shown.map(row),
   '</table>',
-  ...(more ? ['', `[All ${posts.length} posts are in the archive](${site.url}/archive/)`] : []),
+  ...(more ? ['', `[Every post is in the archive](${site.url}/archive/)`] : []),
 ].join('\n');
 
 function fill(text: string, name: string, content: string) {

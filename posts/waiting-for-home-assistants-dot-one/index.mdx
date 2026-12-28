@@ -2,7 +2,9 @@
 title: Is it worth waiting for Home Assistant's .1 release?
 description: Under a third of the bugs I followed were fixed in the .1, and a finished fix can still miss it. Here's how to check if the next update breaks something you use.
 date: 2026-12-23
+updated: 2026-12-28
 tags: [home-assistant, self-hosting, opensource, github]
+quiet: true
 ---
 
 import Breakdown from '../../src/components/mdx/Breakdown.astro';
@@ -63,4 +65,4 @@ If there's a fix, open its pull request and look for a milestone in the sidebar,
 
 Make a backup right before you update, too. Somebody who went back from 2026.12.0 to 2026.11.3 found that [their pool controls wouldn't load](https://github.com/home-assistant/core/issues/197047), because the update had already changed how their devices were saved. I ran into the same sort of thing when I tried [rolling back 15 self-hosted apps](/old-tag-new-database/).
 
-The next patch, 2026.12.4, is due on 24 December. As of the 23rd, the SleepIQ fix isn't in its [milestone](https://github.com/home-assistant/core/milestone/850).
+The next patch, [2026.12.4](https://github.com/home-assistant/core/releases/tag/2026.12.4), came out on 28 December, and the SleepIQ fix isn't in that one either.

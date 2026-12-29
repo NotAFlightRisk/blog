@@ -1,0 +1,102 @@
+[
+  {
+    "quarter": "Jan 22",
+    "The 200": 18.9,
+    "New accounts": 1
+  },
+  {
+    "quarter": "Apr 22",
+    "The 200": 19.1,
+    "New accounts": 1
+  },
+  {
+    "quarter": "Jul 22",
+    "The 200": 18.6,
+    "New accounts": 0.8
+  },
+  {
+    "quarter": "Oct 22",
+    "The 200": 18,
+    "New accounts": 0.9
+  },
+  {
+    "quarter": "Jan 23",
+    "The 200": 18.3,
+    "New accounts": 0.8
+  },
+  {
+    "quarter": "Apr 23",
+    "The 200": 16.4,
+    "New accounts": 0.8
+  },
+  {
+    "quarter": "Jul 23",
+    "The 200": 16.7,
+    "New accounts": 0.8
+  },
+  {
+    "quarter": "Oct 23",
+    "The 200": 16.5,
+    "New accounts": 0.8
+  },
+  {
+    "quarter": "Jan 24",
+    "The 200": 16.1,
+    "New accounts": 1.1
+  },
+  {
+    "quarter": "Apr 24",
+    "The 200": 14.9,
+    "New accounts": 1.4
+  },
+  {
+    "quarter": "Jul 24",
+    "The 200": 15.4,
+    "New accounts": 1.8
+  },
+  {
+    "quarter": "Oct 24",
+    "The 200": 16.1,
+    "New accounts": 3.6
+  },
+  {
+    "quarter": "Jan 25",
+    "The 200": 15.6,
+    "New accounts": 4.7
+  },
+  {
+    "quarter": "Apr 25",
+    "The 200": 15.8,
+    "New accounts": 9.5
+  },
+  {
+    "quarter": "Jul 25",
+    "The 200": 15.6,
+    "New accounts": 8.6
+  },
+  {
+    "quarter": "Oct 25",
+    "The 200": 12,
+    "New accounts": 7.8
+  },
+  {
+    "quarter": "Jan 26",
+    "The 200": 10.4,
+    "New accounts": 12.7
+  },
+  {
+    "quarter": "Apr 26",
+    "The 200": 11.1,
+    "New accounts": 6.4
+  },
+  {
+    "quarter": "Jul 26",
+    "The 200": 9.4,
+    "New accounts": 3.8
+  },
+  {
+    "quarter": "Oct 26",
+    "The 200": 8.8,
+    "New accounts": 2
+  }
+]

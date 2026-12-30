@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/em-dash-fans-are-going-off-it/"><img src="https://blog.peng.ly/_astro/og.DpVeAAez.png" alt="Even the em dash's biggest fans are going off it" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/em-dash-fans-are-going-off-it/">Even the em dash's biggest fans are going off it</a></b><br />
+      Most of the people who loved the em dash on Hacker News before ChatGPT have cut back, typically by a third, and they haven't swapped it for another dash.<br />
+      <sub>29 December 2026 · 4 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/chatgpt/">#chatgpt</a> <a href="https://blog.peng.ly/tags/writing/">#writing</a> <a href="https://blog.peng.ly/tags/data/">#data</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/deleting-the-last-hour/"><img src="https://blog.peng.ly/_astro/og.BaBtALVj.png" alt="Deleting the last hour in Chrome can delete years of work" width="240" /></a>
     </td>
     <td valign="top">
@@ -498,16 +508,6 @@
       <b><a href="https://blog.peng.ly/git-bash-reads-your-screen/">Can the server you SSH into read your screen?</a></b><br />
       If you SSH from Git Bash, WezTerm or Debian's xterm, the server can read what's on your screen, even a file you'd already closed. Here's how to check yours.<br />
       <sub>4 November 2026 · 3 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/ssh/">#ssh</a> <a href="https://blog.peng.ly/tags/windows/">#windows</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/wikipedias-old-uuid/"><img src="https://blog.peng.ly/_astro/og.B22ErCKg.png" alt="Wikipedia dropped this UUID in 2014. Now it's everywhere" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/wikipedias-old-uuid/">Wikipedia dropped this UUID in 2014. Now it's everywhere</a></b><br />
-      Wikipedia's old example UUID is in 300,000 GitHub files, nearly all added since 2025. Which AI models hand it out, and the app that signed logins with it.<br />
-      <sub>3 November 2026 · 4 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/uuid/">#uuid</a></sub>
     </td>
   </tr>
 </table>

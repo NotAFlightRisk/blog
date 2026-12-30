@@ -1,0 +1,57 @@
+---
+title: Microsoft Word says half of these dissertations took ten minutes
+description: Some universities see a short editing time in Word as a sign that you didn't write your essay. I checked 376 old dissertations, and half of them would look guilty.
+date: 2026-12-30
+tags: [ai, chatgpt, education, data]
+---
+
+import Waffle from '../../src/components/mdx/Waffle.astro';
+import times from './times.json';
+
+Find something you wrote in Word ages ago, open it, and go to `File --> Info`. Over on the right there's a Total Editing Time, which is meant to be [how many minutes](<https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2003/aa223715(v=office.11)>) the document has been open for editing since you created it. Does it look right to you?
+
+It matters if you're a student, because some universities check that number when they think somebody else wrote your essay. The University of Aberdeen [tells its staff](https://www.abdn.ac.uk/staffnet/education/assessment/academic-integrity/contract-cheating/) that if it's "only a few minutes, this is a good indication that the work has been completed by someone other than the student". Last December, a student [asked Microsoft's forum](https://learn.microsoft.com/en-us/answers/a/12407375) why Word said 0 to 5 minutes for an assignment that had taken them hours, because "my university is asking me why the time is like this".
+
+So I tried it on some work that can't have come from ChatGPT. Lots of universities put their students' dissertations online, and some of those are Word files. I picked 376 at random from 20 of these online libraries, all last saved before ChatGPT came out, and looked at the editing time in each one.
+
+<Waffle title="How long Word says 376 dissertations took" data={times}>
+  Each square is about four dissertations. They're all at least 1,000 words long.
+</Waffle>
+
+Half of the dissertations say ten minutes or less, and 73 say zero. The typical one in that half is about 12,000 words long.
+
+Some of those students might've paid somebody, because you could buy an essay long before you could ask a chatbot for one. But I don't think half of them did.
+
+These are the copies that went online, though, and some of them were saved again on the way. The same few names keep turning up as the last person to save a file, so I'm guessing they're university staff, and nearly all of their files say ten minutes or less. Without those files, it's still about four in ten. I also tried 153 files from computing classes at Virginia Tech, which were mostly uploaded within a week of being saved, and 70 of those say ten minutes or less.
+
+## Created at 11:07, finished at 11:07
+
+One of the zeros is a Dutch master's dissertation from 2022. It has 63 pages and 25,077 words, and according to Word it was created on 21 July at 11:07 and last saved on 21 July at 11:07.
+
+You can get the same thing by using Save As. Charles Kenyon, a volunteer who's answered a lot of questions about this on Microsoft's forum, [showed it in 2023](https://addbalance.com/articles/The%20lack%20of%20forensic%20value%20of%20the%20document%20'statistics'%20kept%20and%20reported%20by%20Microsoft%20Word.htm) with a 33,554-word document of his own:
+
+|              | Before         | After Save As |
+| ------------ | -------------- | ------------- |
+| Created      | 11 July, 15:53 | 9 Nov, 20:03  |
+| Last saved   | 8 Nov, 13:29   | 9 Nov, 20:03  |
+| Editing time | 26,141 minutes | 0 minutes     |
+
+Every word is still there, but Word thinks it's a new document, so the clock starts again. (It might not always do this, because Office Watch [says](https://office-watch.com/2023/dont-trust-total-editing-time-in-word/) that Save As keeps the time.) If you're about to hand in your dissertation, saving a clean copy with a sensible name is a pretty normal thing to do.
+
+I think most of the zeros and other low numbers are fresh copies like that. Of the 187 dissertations that say ten minutes or less, 139 were created and last saved in the same minute, and nearly all of the 139 say 0 or 1. Out of the 189 with a longer editing time, only three were created and saved in the same minute.
+
+Word also remembers when a document was last printed. I found a printing date in 54 of the 139, and according to Word, 52 of them were printed before they were created.
+
+## A long time doesn't prove much
+
+If you go for lunch and leave your essay open on the screen, Word counts your lunch. When Office Watch left an empty document open and didn't type a letter, Word said it had been edited for 22 minutes. Then somebody else opened the same document in Word online, just to look at it, and the editing time went up to 4,294,964,990 minutes, which is over 8,000 years.
+
+Cheats don't always have a low number, either. For [her PhD](https://pure.southwales.ac.uk/ws/portalfiles/portal/15727327/Understanding_academic_integrity_and_plagiarism_in_the_digital_age_Clare_Johnson_librarycopy.pdf#page=145), Clare Johnson looked inside ten files from students who'd been found guilty of plagiarism. Nine of them had about an hour and a half or more on the clock.
+
+If somebody asks about yours, show them the version history. Word [keeps one](https://support.microsoft.com/en-us/office/view-previous-versions-of-office-files-5c1e076f-a9c9-41b8-8ace-f77b9642e2c2) if you save your work in OneDrive, and Google Docs does it by itself, so they can see the essay getting written. If you're the one asking, that's the thing to ask for.
+
+## Your university can reset it as well
+
+Northampton's [guide](https://www.northampton.ac.uk/wp-content/uploads/sites/2/2018/02/Contract-Cheating-Some-things-to-look-for.pdf) warns its staff not to save an essay while they're checking it, because that resets the properties. It also says that "an entirely honest assignment" could show some of the same signs. Aberdeen's page doesn't mention either of those.
+
+The same month as that student, somebody who works at a university [asked Microsoft's forum](https://learn.microsoft.com/en-us/answers/a/12442867) for help too. They check the editing time when they suspect plagiarism, but the university now wants a security label on every document. Once they've downloaded a student's essay and added the label, the editing time says zero.

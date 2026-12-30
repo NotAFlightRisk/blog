@@ -543,7 +543,7 @@ tags: [meta, astro]
 ---
 ```
 
-`updated`, `draft`, `featured`, `quiet` and `cover` are optional, and an `.mdx` post can use the callouts, figures, videos, charts, stats, timelines and the rest in `src/components/mdx/`. The build checks every post, so a missing field or a typo in one stops it with a message saying what's wrong. The home page shows the 50 newest posts (the count lives in `src/site.ts`), and any marked `featured: true` get a bigger preview. A post marked `quiet: true` stays off the home page, the RSS feed, the JSON list and DEV, but it's still in the archive, tags, search and sitemap.
+`updated`, `draft`, `featured`, `quiet` and `cover` are optional, and an `.mdx` post can use the callouts, figures, videos, charts, stats, timelines and the rest in `src/components/mdx/`. The build checks every post, so a missing field or a typo in one stops it with a message saying what's wrong. The home page shows up to 50 of the newest posts (the count lives in `src/site.ts`), and any marked `featured: true` get a row to themselves. If the rest don't fill their rows, up to five of the oldest wait in the archive. A post marked `quiet: true` stays off the home page, the RSS feed, the JSON list and DEV, but it's still in the archive, tags, search and sitemap.
 
 Since feed readers and email clients can't draw the charts, the RSS feed swaps each one for a picture. So after adding or changing a chart, run `npm run charts` and commit the PNGs it drops in the post's `charts/` folder. CI fails if a post's charts and pictures don't add up.
 

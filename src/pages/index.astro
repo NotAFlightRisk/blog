@@ -3,10 +3,11 @@ import Intro from '../components/Intro.astro';
 import PostList from '../components/PostList.astro';
 import Base from '../layouts/Base.astro';
 import { absolute, getPosts, isLoud } from '../lib/posts';
+import { fillRows } from '../lib/rank';
 import { latest, person, site } from '../site';
 
 const posts = await getPosts();
-const shown = posts.filter(isLoud).slice(0, latest);
+const shown = fillRows(posts.filter(isLoud).slice(0, latest));
 const url = absolute('/');
 const schema = [
   { '@type': 'WebSite', name: site.name, url, inLanguage: site.lang },

@@ -15,3 +15,10 @@ export function related<T extends Ranked>(post: T, posts: T[], count = 3) {
     .sort((a, b) => shared(b) - shared(a) || apart(a) - apart(b))
     .slice(0, count);
 }
+
+// featured posts get a row each, so the rest have to divide into rows of two or three
+export function fillRows<T extends { data: { featured: boolean } }>(posts: T[]) {
+  const small = posts.filter(({ data }) => !data.featured);
+  const spare = small.slice(small.length - (small.length % 6));
+  return posts.filter((post) => !spare.includes(post));
+}

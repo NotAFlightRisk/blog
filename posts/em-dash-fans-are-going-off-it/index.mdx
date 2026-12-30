@@ -1,0 +1,55 @@
+---
+title: Even the em dash's biggest fans are going off it
+description: Most of the people who loved the em dash on Hacker News before ChatGPT have cut back, typically by a third, and they haven't swapped it for another dash.
+date: 2026-12-29
+tags: [ai, chatgpt, writing, data]
+---
+
+import Chart from '../../src/components/mdx/Chart.astro';
+import share from './share.json';
+
+There's [a leaderboard](https://www.gally.net/miscellaneous/hn-em-dash-user-leaderboard-v2.html) of the Hacker News users who posted the most em dashes before ChatGPT came out. Somebody made it in August 2025, when one long dash was enough to make people suspect that a chatbot had written your comment, so a place on that list was a pretty good alibi.
+
+I wondered whether the people with an alibi are still using em dashes. The leaderboard goes by total, which favours anyone who posts a lot, so I made my own list of the 200 regulars who used the most em dashes for the amount they wrote in 2021 and 2022. Then I counted the dashes in everything they've posted since.
+
+<Chart title="Hacker News comments with an em dash in them" data={share} type="line" unit="%">
+  The 200 are the regulars who used em dashes the most in 2021 and 2022, in any three months when they posted at least 10 comments. New accounts are ones in their first month of commenting. Everybody counts the same, however much they post.
+</Chart>
+
+For almost three years after ChatGPT came out, the 200 only drifted down a little. Then in autumn 2025 they started cutting back. At the end of 2024, about 16% of the average fan's comments had an em dash in them, and now it's about 9%.
+
+Some of that is because their comments have got shorter, which leaves less room for a dash. But even for the same number of words, the typical fan has used about a third fewer em dashes this year than they did between 2023 and the middle of 2025. About half of the ones I could compare are on the leaderboard too, and the alibi doesn't seem to have made any difference. Four in five of those have cut back, the same as everybody else on my list.
+
+## The rise was mostly new accounts
+
+If you've seen a chart of em dashes lately, it probably only went up. On Hacker News that was true for a while, and the other line on my chart is why. For the first three months of 2026, somebody who'd only just started commenting was as likely to use an em dash as the people who'd loved it the most. Viktor Löfgren, who runs Marginalia Search, [spotted it at the time](https://www.marginalia.nu/weird-ai-crap/hn/) and thinks a lot of the new accounts are bots.
+
+Then it dropped, and new accounts are down to 2% now. Hacker News [doesn't allow generated comments](https://news.ycombinator.com/newsguidelines.html), and [somebody who got caught](https://news.ycombinator.com/item?id=50685061) says they're removed automatically. Removed comments don't show up in my count, so I can't tell you how many people have stopped and how many have just been thrown out.
+
+## They didn't swap it for another dash
+
+I'd have guessed that the 200 had moved to a hyphen with a space either side, because that's what I use. They haven't. For the same number of words, the average fan uses about as many spaced hyphens, en dashes and old typewriter double hyphens as before, and their commas and semicolons have hardly changed either. I think they're just writing the sentence another way.
+
+Sales emails went differently. Gong, which makes software for sales teams, [went through 27.4 million of them](https://www.gong.io/blog/em-dash-sales-emails) and found that em dashes are down 46% since June 2025, but people still use the spaced hyphen about as much as they did before. As Gong puts it, "They stopped using the one that gives them away."
+
+## Is it because of AI?
+
+Some of it would've happened anyway. If you pick people from when they were using the most dashes, they'll usually use fewer later on. So I did the whole thing again with the 200 biggest fans from 2017 and 2018, and followed them until just before ChatGPT came out. The typical one cut back by 12%, not a third.
+
+It's not just a few people quitting, either. I could compare 101 of the 200 before and after, and 59 of them have cut their em dashes by at least a quarter. Only 10 haven't used one at all this year.
+
+I can't prove why they did it, but other people have said why they did. "AI ruined them for me," somebody wrote in [a Hacker News thread](https://news.ycombinator.com/item?id=49034747) this summer. "I used to use them all the time. Now, whenever I do, I get called out for using AI." And Lia Erisson, a student who writes for McGill University's science office, [gave them up](https://www.mcgill.ca/oss/article/critical-thinking-student-contributors-technology/why-did-llms-steal-our-em-dashes) when AI detectors came along, because "I was not willing to risk being flagged."
+
+If you comment on Hacker News, you can check whether you've done it too. ClickHouse has a public copy of the comments, so just swap in your own username:
+
+```sh
+curl 'https://sql-clickhouse.clickhouse.com/?user=demo' --data-binary "
+  SELECT toYear(time) AS year, count() AS comments,
+    round(100 * countIf(text LIKE '%—%') / count(), 1) AS percent_with_em_dash
+  FROM hackernews.hackernews
+  WHERE by = 'YOUR_USERNAME' AND type = 'comment'
+  GROUP BY year ORDER BY year
+  FORMAT PrettyCompact"
+```
+
+If you have, that's a bit sad, really. You were there first, and [it doesn't look like anybody asked](/did-anyone-vote-for-the-em-dash/) the chatbots to join in.

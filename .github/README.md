@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/kids-making-fewer-scratch-projects/"><img src="https://blog.peng.ly/_astro/og.B4q0iiYR.png" alt="Kids are making far fewer Scratch projects. Is it AI?" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/kids-making-fewer-scratch-projects/">Kids are making far fewer Scratch projects. Is it AI?</a></b><br />
+      Children have started far fewer projects since Scratch stopped updating its charts in 2024. It might be AI, but Roblox looks just as guilty.<br />
+      <sub>31 December 2026 · 3 min read · <a href="https://blog.peng.ly/tags/ai/">#ai</a> <a href="https://blog.peng.ly/tags/programming/">#programming</a> <a href="https://blog.peng.ly/tags/education/">#education</a> <a href="https://blog.peng.ly/tags/data/">#data</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/word-editing-time-says-zero/"><img src="https://blog.peng.ly/_astro/og.CAjfXbsa.png" alt="Microsoft Word says half of these dissertations took ten minutes" width="240" /></a>
     </td>
     <td valign="top">
@@ -498,16 +508,6 @@
       <b><a href="https://blog.peng.ly/ubuntu-kernel-fix-wait/">Ubuntu 24.04 gets kernel fixes two months after Debian</a></b><br />
       Ubuntu 24.04 took a median 64 days to ship kernel CVE fixes this year, and Debian 13 often had them before the CVE was public. Here's where the weeks go.<br />
       <sub>5 November 2026 · 4 min read · <a href="https://blog.peng.ly/tags/linux/">#linux</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/ubuntu/">#ubuntu</a> <a href="https://blog.peng.ly/tags/debian/">#debian</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/git-bash-reads-your-screen/"><img src="https://blog.peng.ly/_astro/og.BWFkhhaM.png" alt="Can the server you SSH into read your screen?" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/git-bash-reads-your-screen/">Can the server you SSH into read your screen?</a></b><br />
-      If you SSH from Git Bash, WezTerm or Debian's xterm, the server can read what's on your screen, even a file you'd already closed. Here's how to check yours.<br />
-      <sub>4 November 2026 · 3 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/ssh/">#ssh</a> <a href="https://blog.peng.ly/tags/windows/">#windows</a> <a href="https://blog.peng.ly/tags/privacy/">#privacy</a></sub>
     </td>
   </tr>
 </table>

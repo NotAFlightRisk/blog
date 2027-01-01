@@ -5,13 +5,13 @@ import sharp from 'sharp';
 import { site } from '../site';
 import { penguinSvg } from './penguin';
 
-// satori wants plain hex and woff, so the share card keeps its own little palette
+// satori wants plain hex and a static font, so the share card keeps its own little palette
 const ink = '#151b23';
 const require = createRequire(import.meta.url);
 const font = (weight: 400 | 800) =>
   readFile(
     require.resolve(
-      `@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-${weight}-normal.woff`,
+      `@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-${weight}-normal.woff2`,
     ),
   ).then((data) => ({ name: 'Bricolage', data, weight, style: 'normal' as const }));
 

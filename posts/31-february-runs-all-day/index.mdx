@@ -8,13 +8,13 @@ tags: [github, github-actions, devops, opensource]
 import Calendar from './Calendar.astro';
 import runs from './runs.json';
 
-There's a job on GitHub that's set to run on 31 February. The whole point of the date is that the job never runs. But when I looked just after four this morning, it had already run 20 times since midnight.
+There's [a job on GitHub](https://github.com/leynos/shared-actions/blob/83b707c0c485efa9d5012cfc8293f67abb9ca480/.github/workflows/test-mutation-cargo.yml#L5) that's set to run on 31 February. The whole point of the date is that the job never runs. But when I looked just after four this morning, it had already run 20 times since midnight.
 
 ## How to say never
 
 A schedule on GitHub is a short line in a format called cron. `0 0 1 1 *` means midnight on 1 January, every year. Cron doesn't have a word for "never", so if you've got a job that you only want to start by hand, or one that you'd like to switch off for a while, the usual trick is to give it a date that doesn't exist. `0 0 31 2 *` is midnight on 31 February, and [the top answer on Stack Overflow](https://stackoverflow.com/questions/8324306/a-cron-job-that-will-never-execute) has suggested that date since 2012.
 
-I found eight public projects that have tried this on GitHub since June, and it didn't work for any of them. One had a job that ran once a day, until it was set to 30 February so that it'd never run:
+I found eight public projects that have tried this on GitHub since June, and it didn't work for any of them. One had [a job](https://github.com/kemdict/uptime/actions/workflows/update-template.yml?query=event%3Aschedule) that ran once a day, until it was [set to 30 February](https://github.com/kemdict/uptime/commit/60c2fdd5385d2fdb1ef6bb1066f688b73878c456) so that it'd never run:
 
 <Calendar
   title="One job, before and after it was set to never run"
@@ -27,17 +27,17 @@ I found eight public projects that have tried this on GitHub since June, and it 
 
 On 15 August, that job ran 58 times.
 
-Five of the eight projects were trying to switch off a daily job like this one, and every one of those jobs ran more often afterwards. The busiest job I found ran 159 times on the Saturday before Christmas.
+Five of the eight projects were trying to switch off a daily job like this one, and every one of those jobs ran more often afterwards. The busiest job I found is the one from the start of this post, which ran [159 times](https://github.com/leynos/shared-actions/actions/workflows/test-mutation-cargo.yml?query=event%3Aschedule+created%3A2026-12-19) on the Saturday before Christmas.
 
 Three of the projects put a stop to it within a day or so, and another took ten weeks. The other four are still going, and they haven't missed a day.
 
 ## It isn't stuck on the old schedule
 
-I thought that GitHub might've just missed the change, and was still using the old schedule. But three of the jobs were brand new, so they'd never had an old schedule. And I found another project that moved two daily jobs to 29 February, which won't come round until 2028, and those two haven't run since.
+I thought that GitHub might've just missed the change, and was still using the old schedule. But three of the jobs were brand new, so they'd never had an old schedule. And I found another project that moved [two daily jobs](https://github.com/EpicCodeCrafters/dance-cup-common/tree/3304c1b335af18ec24e76eb4c955235a9b3c9e4e/.github/workflows) to 29 February, which won't come round until 2028, and those two haven't run since.
 
 So GitHub's fine with a date that's years away. But if the date doesn't exist, the job always seems to be due, and it goes off whenever GitHub gets round to looking. For the busiest ones, that's about every ten minutes.
 
-GitHub doesn't say why, so this is a guess. There's a popular bit of code for reading these schedules, called [robfig/cron](https://github.com/robfig/cron), and Kubernetes uses it too (with a check to stop this from happening). If you ask robfig/cron when the next 31 February is, it looks five years ahead, gives up, and hands back an empty date. In Go, the language it's written in, an empty date is 1 January in the year 1. So if GitHub's using something similar, then each time it checks the job, it finds one that's 2,026 years late, and runs it.
+GitHub doesn't say why, so this is a guess. There's a popular bit of code for reading these schedules, called [robfig/cron](https://github.com/robfig/cron), and Kubernetes uses it too (with [a check](https://github.com/kubernetes/kubernetes/blob/v1.35.0/pkg/controller/cronjob/utils.go#L125-L131) to stop this from happening). If you ask robfig/cron when the next 31 February is, it [looks five years ahead](https://github.com/robfig/cron/blob/v3.0.1/spec.go#L87-L93), gives up, and hands back an empty date. In Go, the language it's written in, an empty date is 1 January in the year 1. So if GitHub's using something similar, then each time it checks the job, it finds one that's 2,026 years late, and runs it.
 
 Which would mean that 31 February has been New Year's Day all along.
 
@@ -53,7 +53,7 @@ At midnight, while you were trying to remember the second verse of Auld Lang Syn
 
 I picked 140 of them on New Year's Eve, to see how many would turn up. GitHub had already switched 59 of them off. GitHub [does this](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) to the schedules in any public project where nothing's happened for 60 days, which is fair enough. But when I looked up when each of the 59 had been switched off, it was always on a 1 January, some of them as far back as 2022.
 
-It looks like GitHub only checks if a project's gone quiet when one of its jobs is due. (I looked at some jobs set for Sundays as well, and those get switched off on Sundays.) So a New Year's job waits all year, finally gets its go, and is switched off for being too quiet. By just after four this morning, 26 of the 74 that were still on had gone off, and GitHub had switched off eight of those within a second of them starting. Six of those eight failed as well, so that was their big day. Another one opened its pull request 14 seconds after it had been switched off.
+It looks like GitHub only checks if a project's gone quiet when one of its jobs is due. (I looked at some jobs set for Sundays as well, and those get switched off on Sundays.) So a New Year's job waits all year, finally gets its go, and is switched off for being too quiet. Of the 74 that were still on, 70 went off today, and GitHub switched off 23 of those within a second of them starting. Twelve of those 23 failed as well, so that was their big day. Another one opened [its pull request](https://github.com/jdav-dev/csv_sniffer/pull/32) 14 seconds after it had been switched off.
 
 So the job that should never run goes off all day, and the one that should run every year might only get one go. If you've got a yearly job, check that it's still on:
 

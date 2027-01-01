@@ -12,6 +12,16 @@
 <table>
   <tr>
     <td width="240">
+      <a href="https://blog.peng.ly/31-february-runs-all-day/"><img src="https://blog.peng.ly/_astro/og.D1oFvWYU.png" alt="On GitHub, every day is 31 February" width="240" /></a>
+    </td>
+    <td valign="top">
+      <b><a href="https://blog.peng.ly/31-february-runs-all-day/">On GitHub, every day is 31 February</a></b><br />
+      People set a job for 31 February so that it'll never run, and GitHub runs it all day. Some jobs meant for New Year's Day go off once, then get switched off.<br />
+      <sub>1 January 2027 · 5 min read · <a href="https://blog.peng.ly/tags/github/">#github</a> <a href="https://blog.peng.ly/tags/github-actions/">#github-actions</a> <a href="https://blog.peng.ly/tags/devops/">#devops</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="240">
       <a href="https://blog.peng.ly/kids-making-fewer-scratch-projects/"><img src="https://blog.peng.ly/_astro/og.B4q0iiYR.png" alt="Kids are making far fewer Scratch projects. Is it AI?" width="240" /></a>
     </td>
     <td valign="top">
@@ -498,16 +508,6 @@
       <b><a href="https://blog.peng.ly/npm-worms-few-accounts/">npm's worms ride a few big accounts, not your dependencies</a></b><br />
       I counted who published every package in npm's six worm outbreaks. Most came down to a handful of big accounts, and hardly any spread down the dependency tree.<br />
       <sub>7 November 2026 · 6 min read · <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/npm/">#npm</a> <a href="https://blog.peng.ly/tags/javascript/">#javascript</a> <a href="https://blog.peng.ly/tags/opensource/">#opensource</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="240">
-      <a href="https://blog.peng.ly/ubuntu-kernel-fix-wait/"><img src="https://blog.peng.ly/_astro/og.B88LJvdp.png" alt="Ubuntu 24.04 gets kernel fixes two months after Debian" width="240" /></a>
-    </td>
-    <td valign="top">
-      <b><a href="https://blog.peng.ly/ubuntu-kernel-fix-wait/">Ubuntu 24.04 gets kernel fixes two months after Debian</a></b><br />
-      Ubuntu 24.04 took a median 64 days to ship kernel CVE fixes this year, and Debian 13 often had them before the CVE was public. Here's where the weeks go.<br />
-      <sub>5 November 2026 · 4 min read · <a href="https://blog.peng.ly/tags/linux/">#linux</a> <a href="https://blog.peng.ly/tags/security/">#security</a> <a href="https://blog.peng.ly/tags/ubuntu/">#ubuntu</a> <a href="https://blog.peng.ly/tags/debian/">#debian</a></sub>
     </td>
   </tr>
 </table>

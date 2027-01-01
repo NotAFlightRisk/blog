@@ -9,6 +9,7 @@ const charts = [
   'Scatter',
   'Matrix',
   'Accounts',
+  'Calendar',
 ];
 
 // a prop's value, whether it's a "string" or an {expression}, minus any .src on the end

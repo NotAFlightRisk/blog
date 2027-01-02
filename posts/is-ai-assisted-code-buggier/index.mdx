@@ -1,0 +1,60 @@
+---
+title: Is AI-assisted code buggier? Ask the Linux kernel
+description: Linux developers were asked to label the changes that AI helped with. I checked how often those changes were blamed for a bug, and compared them with the rest.
+date: 2027-01-02
+tags: [ai, linux, opensource, git]
+---
+
+import Dots from '../../src/components/mdx/Dots.astro';
+import blamed from './blamed.json';
+
+For most of last year, if AI helped you with a change to the Linux kernel, you were meant to add a line to your commit message that said so. Most people just named the tool and the model, or put `Assisted-by: LLM`. A few gave a bit more detail:
+
+- `Assisted-by: gregkh_clanker_t1000`
+- `Assisted-by: LOLLM # finding obvious bugs`
+- `Assisted-by: LLM (initial analysis, but incorrect conclusion with too many burnt tokens)`
+- `Assisted-by: Claude:claude-fable-5 # Wrote Apollo DN3000 emulator using QEMU`
+
+In October, the kernel's maintainers broadly [agreed to drop the label](https://lwn.net/Articles/1099594/). Too many people were leaving it off, so it didn't tell reviewers much, and one developer had already complained that ["it's not clear why we want to collect this info in the first place"](https://www.theregister.com/ai-and-ml/2026/10/14/linux-kernel-devs-drop-obligatory-confession-of-ai-tool-usage/5303140).
+
+I can think of a reason. When Linux developers fix a bug, they're also meant to add [a `Fixes:` line](https://docs.kernel.org/process/submitting-patches.html#describe-your-changes) that names the change which caused it. So the kernel has been writing down which changes AI helped with, and which changes turned out to have a bug in them. I couldn't find anybody who'd put the two together, so I did.
+
+## The labelled changes weren't blamed more often
+
+From March to October, about 6,500 changes said that AI had helped. Within two months, 1.8% of them had been blamed for a bug. For the other 64,400 changes, it was 2.4%.
+
+One of the labelled ones got the speaker working on a mini PC. It was taken out again eight weeks later, after somebody reported that it had broken something on their computer. The ID that the change used to recognise the mini PC wasn't unique to it.
+
+The gap between 1.8% and 2.4% doesn't mean that AI makes code safer. Half of the labelled changes were bug fixes, compared with 29% of the rest, and a bug fix is less likely to cause a new bug than a new feature is. So you have to compare like with like:
+
+<Dots title="Linux changes blamed for a bug within two months" data={blamed} unit="%">
+  Changes from March to October 2026. Newcomers are email addresses with no kernel changes from 2023 to 2025. The labelled side is always a bit lower, but each of those gaps is small enough to be luck.
+</Dots>
+
+I also allowed for the part of the kernel, the month, and how many changes the author had made before, all at once. That put a labelled change somewhere between about 40% less likely to be blamed for a bug and 10% more likely. The range is that wide because only 114 of the labelled changes were blamed at all. So I can't tell you that AI helped, but if it made things worse, it wasn't by much.
+
+One figure that gets quoted a lot is that AI pull requests have [1.7 times as many issues](https://www.coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report). That's from CodeRabbit, which sells an AI code reviewer, and it counted the issues in pull requests. I counted the bugs that got past Linux's reviewers. So we could both be right, if AI does make more mistakes and the reviewers are catching them.
+
+## Newcomers with AI did about as well as newcomers without it
+
+LWN, which has covered the kernel for decades, [says that many of the new contributors](https://lwn.net/Articles/1100241/) "do not really understand the code they are using LLMs to modify". So I expected the newcomers to do badly, and the experts to be making up for them.
+
+That isn't what happened. Newcomers sent in 39% of the labelled changes, and 1.7% of those changes were blamed for a bug. For newcomers who didn't use the label, it was 2%.
+
+The labelled changes weren't all typo fixes, either. On average, they were about a third bigger than similar changes without a label.
+
+## What about the people who didn't say?
+
+This is the big hole in my numbers. One maintainer reckons that [90% of contributors](https://lwn.net/Articles/1099594/) are using AI now, and another [takes the label off](https://lwn.net/Articles/1083275/) anything they accept. So there's plenty of AI in the unlabelled changes as well, and the people who own up to it might be the more careful ones.
+
+If all of that hidden AI code was falling apart, though, I'd expect the unlabelled changes to be getting worse. They've got better. From 2023 to 2025, 3.4% of the kernel's changes were blamed for a bug within two months, and last year's unlabelled ones, from March to October, were down to 2.4%.
+
+Some of October's bugs might not have been fixed yet, but there won't be many. In each of the last three years, more than 90% of them had turned up by now. LWN [noticed a similar drop](https://lwn.net/Articles/1100241/), and thinks it might be because a lot of the kernel's changes are now checked by an AI reviewer before they go in.
+
+## It's still the Linux kernel
+
+Two months isn't long, as some kernel bugs aren't found for years. And every one of these changes was sent in by a person, who [takes full responsibility for it](https://docs.kernel.org/process/coding-assistants.html), and then had to get past a maintainer. So this can't tell you what happens if you let an agent loose on your own project and merge whatever it comes up with.
+
+It can't tell you what the AI did, either, because most of the labels don't say. The Apollo one is on [a fix for a workstation from the 1980s](https://github.com/torvalds/linux/commit/6cdbe63badcb524c88f2c8b3cee08f2ffc099a1b), and all that Claude gets the credit for is writing an emulator to stand in for the real thing.
+
+And [the commit that got rid of the label](https://github.com/torvalds/linux/commit/1e035297ffdadf2184c3c773b8c098e372324aaf) doesn't say if AI helped.
